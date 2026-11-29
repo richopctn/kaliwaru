@@ -779,7 +779,6 @@ window.KALIWARU_VOD_PLAYLIST = "#EXTM3U url=\"\"\n\n\n##########################
     }
     function warningOf(m) {
       if (!m.urls.length) return 'Belum ada link stream';
-      if (!m.urls.some(isDirect) && m.urls.every(isHls)) return 'Perlu proxy HLS';
       if (!m.urls.some(isDirect) && m.urls.some(isMkv)) return 'Format MKV · pemutar eksternal';
       return '';
     }
