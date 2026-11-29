@@ -394,7 +394,6 @@
     }
     .placeholder strong{font-size:17px}
     .placeholder .intro-title{font-size:clamp(18px,2.4vw,26px);font-weight:850;color:#fff;line-height:1.25}
-    .intro-play{font-size:15px;padding:12px 26px}
     .load-spinner{
       width:34px;height:34px;border-radius:50%;border:3px solid rgba(255,255,255,.16);
       border-top-color:var(--accent);animation:spin .8s linear infinite
@@ -845,7 +844,6 @@
           <strong class="intro-title" id="placeholderTitle">Menyiapkan film...</strong>
           <p id="placeholderText">Sedang memuat sumber stream.</p>
           <div class="placeholder-actions">
-            <button class="btn btn-primary intro-play" id="introPlay" hidden>▶ Putar film</button>
             <button class="btn" id="retryBtn" hidden>↻ Coba lagi</button>
             <button class="btn" id="openExtBtn" hidden>↗ Buka langsung</button>
           </div>
@@ -1199,7 +1197,6 @@ window.KALIWARU_VOD_PLAYLIST = "#EXTM3U url=\"\"\n\n\n##########################
       ph.classList.remove('ready', 'error');
       if (kind) ph.classList.add(kind);
       $('loadSpinner').hidden = false;
-      $('introPlay').hidden = true;
       $('retryBtn').hidden = true;
       $('openExtBtn').hidden = true;
       $('playerControls').hidden = true;
@@ -1213,40 +1210,30 @@ window.KALIWARU_VOD_PLAYLIST = "#EXTM3U url=\"\"\n\n\n##########################
       $('placeholderTitle').textContent = title;
       $('placeholderText').textContent = text;
     }
-    function markReady() {
-      const ph = $('placeholder'), m = state.list[state.current];
-      ph.classList.remove('error');
-      ph.classList.add('ready');
+    function markReady(statusText) {
+      const ph = $('placeholder'), v = $('video');
+      ph.hidden = true;
+      ph.classList.remove('ready', 'error');
       $('loadSpinner').hidden = true;
-      $('introPlay').hidden = false;
-      $('placeholderTitle').textContent = m ? m.name : 'Siap diputar';
-      $('placeholderText').textContent = 'Tekan ▶ untuk mulai menonton.';
-      $('playerControls').hidden = true;
-      setStatus('Siap · tekan ▶', 'ready');
-      wakeControls();
-    }
-    function startVideo() {
-      const v = $('video');
-      $('placeholder').hidden = true;
-      $('placeholder').classList.remove('ready', 'error');
       $('playerControls').hidden = false;
       $('playPauseBtn').textContent = '❚❚';
-      setStatus('Memutar…', 'loading');
+      setStatus(statusText || 'Siap', 'ready');
       v.play().then(() => {
         wakeControls();
       }).catch(() => {
-        setStatus('Tekan ▶ untuk memutar', 'ready');
-        $('placeholder').hidden = false;
-        $('placeholder').classList.add('ready');
-        $('introPlay').hidden = false;
-        $('playerControls').hidden = true;
+        const m = state.list[state.current];
+        setStatus('Ketuk video untuk memutar', 'ready');
+        ph.hidden = false;
+        ph.classList.add('ready');
+        $('loadSpinner').hidden = true;
+        $('placeholderTitle').textContent = m ? m.name : 'Siap diputar';
+        $('placeholderText').textContent = 'Auto-play diblokir browser. Ketuk layar video atau tombol ▶ di kontrol.';
         $('playPauseBtn').textContent = '▶';
       });
     }
     function togglePlay() {
       const v = $('video');
       if (!v.src && !state.hls) return;
-      if (!$('placeholder').hidden && !$('introPlay').hidden) { startVideo(); return; }
       if (v.paused) {
         v.play().catch(() => {});
         $('playPauseBtn').textContent = '❚❚';
@@ -1321,7 +1308,6 @@ window.KALIWARU_VOD_PLAYLIST = "#EXTM3U url=\"\"\n\n\n##########################
       $('placeholder').classList.remove('ready');
       $('placeholder').classList.add('error');
       $('loadSpinner').hidden = true;
-      $('introPlay').hidden = true;
       $('playerControls').hidden = true;
       $('retryBtn').hidden = false;
       $('openExtBtn').hidden = false;
@@ -1376,10 +1362,11 @@ window.KALIWARU_VOD_PLAYLIST = "#EXTM3U url=\"\"\n\n\n##########################
         (isHls(directUrl) ? (viaProxy ? 'HLS via proxy' : 'HLS') : 'video langsung'));
       setStatus('Memuat...', 'loading');
       let ready = false;
+      const readyStatus = isHls(directUrl) ? (viaProxy ? 'HLS via proxy' : 'HLS siap') : 'Siap';
       const onReady = () => {
         if (token !== state.loadToken || ready) return;
         ready = true;
-        markReady();
+        markReady(readyStatus);
       };
 
       if (isHls(directUrl)) {
@@ -1616,7 +1603,6 @@ window.KALIWARU_VOD_PLAYLIST = "#EXTM3U url=\"\"\n\n\n##########################
         if (m) toggleFav(m.id);
       });
       $('retryBtn').addEventListener('click', () => { state.tried.clear(); playSource(state.source, true); });
-      $('introPlay').addEventListener('click', startVideo);
       $('playPauseBtn').addEventListener('click', togglePlay);
       $('video').addEventListener('click', togglePlay);
       $('stagePrevBtn').addEventListener('click', () => step(-1));
