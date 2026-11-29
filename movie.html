@@ -194,6 +194,29 @@
     .notice::before{
       content:"✦";position:absolute;left:16px;top:13px;color:var(--accent2);font-size:16px
     }
+    .app-update{
+      display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+      margin-top:14px;padding:13px 16px;border-radius:14px;
+      border:1px solid rgba(245,158,11,.32);
+      background:linear-gradient(90deg,rgba(245,158,11,.14),rgba(245,158,11,.05));
+      color:#fde68a;font-size:12.5px;line-height:1.6
+    }
+    .app-update[hidden]{display:none}
+    .app-update-icon{font-size:17px;flex:none}
+    .app-update-text{flex:1 1 260px;min-width:0}
+    .app-update-text b{color:#fff}
+    .app-update-link{
+      flex:none;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;
+      padding:8px 13px;border-radius:10px;text-decoration:none;
+      background:linear-gradient(135deg,#f59e0b,#ea580c);color:#1b1204;font-weight:850;font-size:12px;
+      box-shadow:0 6px 18px rgba(245,158,11,.22)
+    }
+    .app-update-link:hover{filter:brightness(1.08)}
+    .app-update-close{
+      flex:none;width:28px;height:28px;border-radius:9px;border:1px solid var(--line-soft);
+      background:rgba(15,23,42,.5);color:#cbd5e1;font-size:16px;cursor:pointer;display:grid;place-items:center
+    }
+    .app-update-close:hover{color:#fff;border-color:rgba(245,158,11,.5)}
     .catalog{margin-top:32px}
     .catalog-head{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:14px}
     .eyebrow{font-size:10px;letter-spacing:2px;color:var(--accent);font-weight:850}
@@ -647,6 +670,9 @@
     :root[data-theme="light"] .hero-stats b{color:var(--txt)}
     :root[data-theme="light"] .hero-poster{border-color:rgba(15,23,42,.12);background:#e2e8f0;box-shadow:0 26px 60px rgba(15,23,42,.18)}
     :root[data-theme="light"] .notice{color:#6d28d9;background:linear-gradient(90deg,rgba(124,58,237,.09),rgba(124,58,237,.04));border-color:rgba(124,58,237,.18)}
+    :root[data-theme="light"] .app-update{color:#92400e;background:linear-gradient(90deg,rgba(245,158,11,.14),rgba(245,158,11,.05));border-color:rgba(217,119,6,.28)}
+    :root[data-theme="light"] .app-update-text b{color:#7c2d12}
+    :root[data-theme="light"] .app-update-close{background:rgba(255,255,255,.82);color:#64748b}
     :root[data-theme="light"] .result-count{background:rgba(15,23,42,.05)}
     :root[data-theme="light"] .chip-toggle{color:var(--txt)}
     :root[data-theme="light"] .chip-toggle:hover{color:var(--txt)}
@@ -760,6 +786,13 @@
       </div>
       <div class="hero-poster" id="heroPosterBox" role="button" tabindex="0" title="Lihat film berikutnya" aria-label="Lihat film berikutnya" hidden><img id="heroPoster" alt="" referrerpolicy="no-referrer"></div>
     </section>
+
+    <div class="app-update" id="appUpdate" role="status">
+      <span class="app-update-icon" aria-hidden="true">🆕</span>
+      <div class="app-update-text"><b>Versi terbaru aplikasi sudah tersedia.</b> Segera update agar pemutaran lebih lancar dan stabil di HP/Android TV.</div>
+      <a class="app-update-link" id="appUpdateLink" href="https://singkat.in/kaliwarunet-movie" target="_blank" rel="noopener noreferrer">⬇ Update Sekarang</a>
+      <button class="app-update-close" id="appUpdateClose" aria-label="Tutup info update" title="Tutup">×</button>
+    </div>
 
     <div class="notice" id="notice">
       Klik kartu film untuk menonton. Gagal putar? Coba sumber lain atau Buka langsung. File .mkv perlu pemutar eksternal.
@@ -1784,6 +1817,7 @@ window.KALIWARU_VOD_PLAYLIST = "#EXTM3U url=\"\"\n\n\n##########################
         $('donateOverlay').hidden = true;
         $('aboutOverlay').hidden = false;
       });
+      $('appUpdateClose').addEventListener('click', () => { $('appUpdate').hidden = true; });
       $('donateBtn').addEventListener('click', () => {
         const qr = $('donateOverlay').querySelector('.qris-img');
         if (qr && !qr.getAttribute('src')) qr.src = qr.dataset.src;
