@@ -1660,24 +1660,67 @@ window.KALIWARU_VOD_PLAYLIST = "#EXTM3U url=\"\"\n\n\n##########################
           try { api.unlock(); } catch (_) {}
         }
       };
+      const fsElement = () => document.fullscreenElement || document.webkitFullscreenElement ||
+        document.mozFullScreenElement || document.msFullscreenElement;
+      const requestFullscreen = (el) => {
+        const fn = el.requestFullscreen || el.webkitRequestFullscreen ||
+          el.mozRequestFullScreen || el.msRequestFullscreen;
+        if (!fn) return Promise.reject(new Error('Fullscreen tidak didukung'));
+        try {
+          const p = fn.call(el);
+          return p && typeof p.then === 'function' ? p : Promise.resolve();
+        } catch (e) { return Promise.reject(e); }
+      };
+      const exitFullscreen = () => {
+        const fn = document.exitFullscreen || document.webkitExitFullscreen ||
+          document.mozCancelFullScreen || document.msExitFullscreen;
+        if (!fn) return;
+        try {
+          const p = fn.call(document);
+          if (p && typeof p.catch === 'function') p.catch(() => {});
+        } catch (_) {}
+      };
       const syncFullBtn = () => {
-        const on = !!(document.fullscreenElement || $('video').webkitDisplayingFullscreen);
+        const on = !!(fsElement() || $('video').webkitDisplayingFullscreen);
         $('fullBtn').textContent = on ? '×' : '⛶';
         $('fullBtn').title = on ? 'Keluar layar penuh' : 'Layar penuh';
+        $('fullBtn').setAttribute('aria-label', on ? 'Keluar layar penuh' : 'Layar penuh');
+      };
+      const enterFullscreen = () => {
+        const v = $('video');
+        const hasReq = v.requestFullscreen || v.webkitRequestFullscreen ||
+          v.mozRequestFullScreen || v.msRequestFullscreen;
+        if (!hasReq && v.webkitEnterFullscreen) {
+          try { v.webkitEnterFullscreen(); } catch (_) {}
+          lockLandscape();
+          syncFullBtn();
+          return;
+        }
+        requestFullscreen(hasReq ? v : $('player')).then(() => {
+          lockLandscape();
+          syncFullBtn();
+        }).catch(() => {
+          toast('Browser tidak mengizinkan layar penuh. Coba tombol fullscreen bawaan video.');
+        });
       };
       $('fullBtn').addEventListener('click', () => {
         const v = $('video');
-        if (v.requestFullscreen) {
-          v.requestFullscreen().then(() => { lockLandscape(); syncFullBtn(); }).catch(() => {});
-        } else if (v.webkitEnterFullscreen) {
-          v.webkitEnterFullscreen();
-          lockLandscape();
+        if (fsElement() || v.webkitDisplayingFullscreen) {
+          if (v.webkitDisplayingFullscreen && v.webkitExitFullscreen) {
+            try { v.webkitExitFullscreen(); } catch (_) {}
+          } else {
+            exitFullscreen();
+          }
           syncFullBtn();
+          return;
         }
+        enterFullscreen();
       });
-      document.addEventListener('fullscreenchange', () => {
-        if (document.fullscreenElement) lockLandscape(); else unlockOrientation();
-        syncFullBtn();
+      ['fullscreenchange', 'webkitfullscreenchange', 'mozfullscreenchange', 'MSFullscreenChange'].forEach(type => {
+        document.addEventListener(type, () => {
+          if (fsElement()) lockLandscape(); else unlockOrientation();
+          syncFullBtn();
+        });
       });
       $('video').addEventListener('webkitbeginfullscreen', () => { lockLandscape(); syncFullBtn(); });
       $('video').addEventListener('webkitendfullscreen', () => { unlockOrientation(); syncFullBtn(); });
