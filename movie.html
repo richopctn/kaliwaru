@@ -332,6 +332,14 @@
     .stage{position:relative;aspect-ratio:16/9;background:#000;overflow:hidden}
     .stage video{width:100%;height:100%;display:block;background:#000;object-fit:contain}
     video:fullscreen,video:-webkit-full-screen{width:100vw;height:100vh;background:#000;object-fit:contain}
+    #player:fullscreen,#player:-webkit-full-screen{padding:10px;background:#05070d}
+    #player:fullscreen .player-shell{width:100%;max-width:none;border-radius:16px}
+    #player:fullscreen .stage{height:calc(var(--fs-h,100vh) - 196px);aspect-ratio:auto;min-height:0}
+    #player.forced-landscape{
+      --fs-h:100vw;inset:auto;top:50%;left:50%;width:100vh;height:100vw;padding:10px 12px;
+      transform:translate(-50%,-50%) rotate(90deg);transform-origin:center center;background:#05070d
+    }
+    #player.forced-landscape .player-head h3{max-width:none}
     .placeholder{
       position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;
       padding:20px;text-align:center;color:var(--muted);
@@ -1438,6 +1446,19 @@ window.KALIWARU_VOD_PLAYLIST = "#EXTM3U url=\"\"\n\n\n##########################
       state.loadToken++;
       clearTimeout(state.idleTimer);
       document.querySelector('.player-shell').classList.remove('idle');
+      $('player').classList.remove('forced-landscape');
+      const fs = document.fullscreenElement || document.webkitFullscreenElement ||
+        document.mozFullScreenElement || document.msFullscreenElement;
+      if (fs) {
+        const exit = document.exitFullscreen || document.webkitExitFullscreen ||
+          document.mozCancelFullScreen || document.msExitFullscreen;
+        if (exit) {
+          try {
+            const p = exit.call(document);
+            if (p && typeof p.catch === 'function') p.catch(() => {});
+          } catch (_) {}
+        }
+      }
       $('player').hidden = true;
       document.body.classList.remove('no-scroll');
       stopPlayback();
@@ -1638,23 +1659,27 @@ window.KALIWARU_VOD_PLAYLIST = "#EXTM3U url=\"\"\n\n\n##########################
       const orientationApi = () => screen.orientation || screen.mozOrientation || screen.webkitOrientation;
       const isPhone = () => /Android|iPhone|iPod|Mobile/i.test(navigator.userAgent) ||
         (matchMedia('(pointer:coarse)').matches && Math.min(screen.width, screen.height) <= 820);
-      const lockLandscape = () => {
-        if (!isPhone()) return;
+      const lockLandscape = (onFail) => {
+        if (!isPhone()) { if (onFail) onFail(); return; }
         const api = orientationApi();
-        if (!api || typeof api.lock !== 'function') return;
+        if (!api || typeof api.lock !== 'function') { if (onFail) onFail(); return; }
+        let settled = false;
+        const fail = () => { if (!settled) { settled = true; if (onFail) onFail(); } };
+        const ok = () => { settled = true; };
         const tryLock = (type) => {
           try {
             const p = api.lock(type);
-            if (p && typeof p.catch === 'function') {
-              p.catch(() => { if (type === 'landscape-primary') tryLock('landscape'); });
-            }
+            if (p && typeof p.then === 'function') {
+              p.then(ok, () => { if (type === 'landscape-primary') tryLock('landscape'); else fail(); });
+            } else ok();
           } catch (_) {
-            if (type === 'landscape-primary') tryLock('landscape');
+            if (type === 'landscape-primary') tryLock('landscape'); else fail();
           }
         };
         tryLock('landscape-primary');
       };
       const unlockOrientation = () => {
+        $('player').classList.remove('forced-landscape');
         const api = orientationApi();
         if (api && typeof api.unlock === 'function') {
           try { api.unlock(); } catch (_) {}
@@ -1688,6 +1713,26 @@ window.KALIWARU_VOD_PLAYLIST = "#EXTM3U url=\"\"\n\n\n##########################
       };
       const enterFullscreen = () => {
         const v = $('video');
+        const p = $('player');
+        const failMsg = 'Browser tidak mengizinkan layar penuh. Coba tombol fullscreen bawaan video.';
+        if (isPhone()) {
+          requestFullscreen(p).then(() => {
+            lockLandscape(() => p.classList.add('forced-landscape'));
+            syncFullBtn();
+          }).catch(() => {
+            const hasReq = v.requestFullscreen || v.webkitRequestFullscreen ||
+              v.mozRequestFullScreen || v.msRequestFullscreen;
+            if (hasReq) {
+              requestFullscreen(v).then(() => { lockLandscape(); syncFullBtn(); })
+                .catch(() => toast(failMsg));
+            } else if (v.webkitEnterFullscreen) {
+              try { v.webkitEnterFullscreen(); } catch (_) {}
+              lockLandscape();
+              syncFullBtn();
+            } else toast(failMsg);
+          });
+          return;
+        }
         const hasReq = v.requestFullscreen || v.webkitRequestFullscreen ||
           v.mozRequestFullScreen || v.msRequestFullscreen;
         if (!hasReq && v.webkitEnterFullscreen) {
@@ -1696,16 +1741,15 @@ window.KALIWARU_VOD_PLAYLIST = "#EXTM3U url=\"\"\n\n\n##########################
           syncFullBtn();
           return;
         }
-        requestFullscreen(hasReq ? v : $('player')).then(() => {
+        requestFullscreen(hasReq ? v : p).then(() => {
           lockLandscape();
           syncFullBtn();
-        }).catch(() => {
-          toast('Browser tidak mengizinkan layar penuh. Coba tombol fullscreen bawaan video.');
-        });
+        }).catch(() => toast(failMsg));
       };
       $('fullBtn').addEventListener('click', () => {
         const v = $('video');
         if (fsElement() || v.webkitDisplayingFullscreen) {
+          $('player').classList.remove('forced-landscape');
           if (v.webkitDisplayingFullscreen && v.webkitExitFullscreen) {
             try { v.webkitExitFullscreen(); } catch (_) {}
           } else {
