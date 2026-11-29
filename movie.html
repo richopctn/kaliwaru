@@ -746,7 +746,6 @@
         <p id="heroDesc">Memuat katalog film...</p>
         <div class="hero-actions">
           <button class="btn btn-primary" id="heroPlay">▶ Putar Film</button>
-          <button class="btn" id="downloadBtn">⬇ Unduh Playlist</button>
           <a class="btn btn-app" id="downloadAppBtn" href="https://kaliwarunet.my.id/download" target="_blank" rel="noopener noreferrer">📲 Download App</a>
           <button class="btn btn-donate" id="donateBtn" aria-haspopup="dialog" title="Dukung pengembangan web">❤ Donasi</button>
         </div>
@@ -1783,17 +1782,6 @@ window.KALIWARU_VOD_PLAYLIST = "#EXTM3U url=\"\"\n\n\n##########################
         $('aboutOverlay').hidden = true;
         $('donateOverlay').hidden = false;
         $('donateClose').focus();
-      });
-      $('downloadBtn').addEventListener('click', () => {
-        const blob = new Blob([window.KALIWARU_VOD_PLAYLIST || ''], { type: 'application/vnd.apple.mpegurl;charset=utf-8' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = 'vod27.m3u';
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-        setTimeout(() => URL.revokeObjectURL(url), 1000);
       });
       $('aboutClose').addEventListener('click', () => { $('aboutOverlay').hidden = true; });
       $('aboutOverlay').addEventListener('click', e => { if (e.target === $('aboutOverlay')) $('aboutOverlay').hidden = true; });
