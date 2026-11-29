@@ -959,6 +959,7 @@ window.KALIWARU_VOD_PLAYLIST = "#EXTM3U url=\"\"\n\n\n##########################
     const $ = (id) => document.getElementById(id);
     const FAV_KEY = 'kaliwaru.net.movie.favorites';
     const THEME_KEY = 'kaliwaru.net.movie.theme';
+    const UPDATE_KEY = 'kaliwaru.net.movie.appUpdateDownloaded';
     const PAGE = 24;
 
     function currentTheme() { return document.documentElement.dataset.theme === 'light' ? 'light' : 'dark'; }
@@ -976,6 +977,11 @@ window.KALIWARU_VOD_PLAYLIST = "#EXTM3U url=\"\"\n\n\n##########################
       if (save) { try { localStorage.setItem(THEME_KEY, theme); } catch (_) {} }
     }
     applyTheme(currentTheme(), false);
+
+    // Banner update tidak muncul lagi setelah tombol unduhnya pernah diklik.
+    try {
+      if (localStorage.getItem(UPDATE_KEY) === '1' && $('appUpdate')) $('appUpdate').hidden = true;
+    } catch (_) {}
 
     const state = {
       all: [], list: [], query: '', chip: 'all', sort: 'default',
@@ -1818,6 +1824,10 @@ window.KALIWARU_VOD_PLAYLIST = "#EXTM3U url=\"\"\n\n\n##########################
         $('aboutOverlay').hidden = false;
       });
       $('appUpdateClose').addEventListener('click', () => { $('appUpdate').hidden = true; });
+      $('appUpdateLink').addEventListener('click', () => {
+        try { localStorage.setItem(UPDATE_KEY, '1'); } catch (_) {}
+        $('appUpdate').hidden = true;
+      });
       $('donateBtn').addEventListener('click', () => {
         const qr = $('donateOverlay').querySelector('.qris-img');
         if (qr && !qr.getAttribute('src')) qr.src = qr.dataset.src;
