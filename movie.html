@@ -150,8 +150,12 @@
     .hero-poster{
       position:absolute;right:7%;top:50%;transform:translateY(-50%);width:168px;height:236px;
       border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,.16);
-      box-shadow:0 26px 60px rgba(0,0,0,.62),0 0 0 6px rgba(255,255,255,.025);background:#111827;z-index:1
+      box-shadow:0 26px 60px rgba(0,0,0,.62),0 0 0 6px rgba(255,255,255,.025);background:#111827;z-index:1;
+      cursor:pointer;transition:opacity .3s ease,transform .3s ease,box-shadow .2s ease
     }
+    .hero-poster:hover{box-shadow:0 30px 68px rgba(0,0,0,.7),0 0 0 6px rgba(255,255,255,.04)}
+    .hero-poster:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+    .hero-poster.swap{opacity:0;transform:translateY(-50%) scale(.97)}
     .hero-poster img{width:100%;height:100%;object-fit:cover}
 
     .notice{
@@ -569,7 +573,7 @@
           <span><b id="statCollections">0</b> seri</span>
         </div>
       </div>
-      <div class="hero-poster" id="heroPosterBox" hidden><img id="heroPoster" alt="" referrerpolicy="no-referrer"></div>
+      <div class="hero-poster" id="heroPosterBox" role="button" tabindex="0" title="Lihat film berikutnya" aria-label="Lihat film berikutnya" hidden><img id="heroPoster" alt="" referrerpolicy="no-referrer"></div>
     </section>
 
     <div class="notice" id="notice">
@@ -1130,18 +1134,50 @@ window.KALIWARU_VOD_PLAYLIST = "#EXTM3U url=\"\"\n\n\n##########################
     }
 
     /* -------------------------- INIT -------------------------- */
+    let heroTimer = null;
+
     function initHero() {
-      const featured = state.all.find(m => m.logo && m.urls.length) || state.all[0];
-      if (!featured) return;
-      $('heroDesc').textContent = featured.name + ' — ' + [featured.year, featured.collection !== 'Lainnya' ? featured.collection : ''].filter(Boolean).join(' · ') + '. Klik kartu film untuk mulai menonton.';
+      let pool = state.all.filter(m => m.logo && m.urls.length);
+      if (!pool.length) pool = state.all.slice();
+      if (!pool.length) return;
+      let idx = 0;
+
+      const current = () => pool[idx % pool.length];
+      const render = () => {
+        const m = current();
+        const sub = [m.year, m.collection !== 'Lainnya' ? m.collection : ''].filter(Boolean).join(' · ');
+        $('heroDesc').textContent = m.name + (sub ? ' — ' + sub : '') + '. Klik kartu film untuk mulai menonton.';
+        if (m.logo) {
+          $('heroPoster').src = m.logo;
+          $('heroPosterBox').hidden = false;
+        } else {
+          $('heroPosterBox').hidden = true;
+        }
+      };
+      const step = (dir) => {
+        if (pool.length < 2) return;
+        const box = $('heroPosterBox');
+        box.classList.add('swap');
+        clearTimeout(box._swapTimer);
+        box._swapTimer = setTimeout(() => {
+          idx = (idx + dir + pool.length) % pool.length;
+          render();
+          box.classList.remove('swap');
+        }, 180);
+      };
+
+      render();
       $('statFilms').textContent = state.all.length;
       $('statSources').textContent = state.all.reduce((n, m) => n + m.urls.length, 0);
       $('statCollections').textContent = new Set(state.all.map(m => m.collection).filter(c => c !== 'Lainnya')).size;
-      if (featured.logo) {
-        $('heroPoster').src = featured.logo;
-        $('heroPosterBox').hidden = false;
-      }
+
+      $('heroPosterBox').addEventListener('click', () => step(1));
+      $('heroPosterBox').addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); step(1); }
+      });
+
       $('heroPlay').onclick = () => {
+        const featured = current();
         let i = state.list.findIndex(m => m.id === featured.id);
         if (i < 0) {
           state.chip = 'all';
@@ -1154,6 +1190,9 @@ window.KALIWARU_VOD_PLAYLIST = "#EXTM3U url=\"\"\n\n\n##########################
         }
         openPlayer(i >= 0 ? i : 0);
       };
+
+      clearInterval(heroTimer);
+      if (pool.length > 1) heroTimer = setInterval(() => step(1), 6000);
     }
 
     function bind() {
