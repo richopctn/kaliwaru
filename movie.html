@@ -364,7 +364,85 @@
     .home-btn{background:rgba(251,191,36,.13);border-color:rgba(251,191,36,.42);color:#fde68a}
     .status{
       flex:1;text-align:center;font-size:11px;color:#a9b7cd;padding:7px 12px;border-radius:999px;
-      background:rgba(148,163,184,.07);border:1px solid var(--line-soft)
+      background:rgba(148,163,184,.07);border:1px solid var(--line-soft);transition:color .2s,background .2s,border-color .2s
+    }
+    .status.loading{color:#fcd34d;background:rgba(251,191,36,.12);border-color:rgba(251,191,36,.35)}
+    .status.error{color:#fca5a5;background:rgba(248,113,113,.12);border-color:rgba(248,113,113,.4)}
+    .status.ready{color:#86efac;background:rgba(52,211,153,.12);border-color:rgba(52,211,153,.35)}
+
+    /* ---------- pemutar: glow, intro, kontrol ---------- */
+    #player::before{
+      content:"";position:absolute;inset:6% 10%;z-index:0;pointer-events:none;
+      background-image:var(--player-poster,none);background-size:cover;background-position:center;
+      filter:blur(80px) saturate(145%);opacity:.28;transform:scale(1.06)
+    }
+    #player .player-shell{z-index:1}
+    .player-head,.sources,.player-bar,.player-controls{transition:opacity .28s,transform .28s}
+    .player-shell.idle .player-head,.player-shell.idle .sources,.player-shell.idle .player-bar,
+    .player-shell.idle .player-controls{opacity:0;transform:translateY(-6px);pointer-events:none}
+
+    .placeholder{transition:background .25s,opacity .25s}
+    .placeholder.ready{background:radial-gradient(circle at 50% 32%,rgba(32,26,51,.86),rgba(3,6,12,.94) 72%)}
+    .placeholder.error{background:radial-gradient(circle at 50% 32%,rgba(72,20,32,.82),rgba(3,6,12,.95) 72%)}
+    .intro-poster{
+      width:104px;height:146px;object-fit:cover;border-radius:13px;
+      border:1px solid rgba(255,255,255,.22);box-shadow:0 22px 50px rgba(0,0,0,.55);background:#111827
+    }
+    .placeholder strong{font-size:17px}
+    .placeholder .intro-title{font-size:clamp(18px,2.4vw,26px);font-weight:850;color:#fff;line-height:1.25}
+    .intro-play{font-size:15px;padding:12px 26px}
+    .load-spinner{
+      width:34px;height:34px;border-radius:50%;border:3px solid rgba(255,255,255,.16);
+      border-top-color:var(--accent);animation:spin .8s linear infinite
+    }
+    @keyframes spin{to{transform:rotate(360deg)}}
+    .placeholder.ready .load-spinner,.placeholder.error .load-spinner{display:none}
+
+    .src{display:inline-flex;align-items:center;gap:7px}
+    .src-index{
+      width:19px;height:19px;border-radius:6px;display:grid;place-items:center;font-size:9px;font-weight:900;
+      background:rgba(148,163,184,.16);color:#cbd5e1
+    }
+    .src-host{max-width:190px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .src-tag{
+      font-size:8px;letter-spacing:.5px;font-weight:900;border-radius:5px;padding:2px 5px;
+      background:rgba(148,163,184,.14);color:#cbd5e1
+    }
+    .src.hls .src-tag{color:#67e8f9;background:rgba(34,211,238,.12)}
+    .src.mkv .src-tag{color:#fca5a5;background:rgba(248,113,113,.12)}
+    .src.active .src-index{background:var(--accent);color:#1b1204}
+    .src.failed{opacity:.5;border-style:dashed}
+    .src.failed .src-tag{color:#fca5a5;background:rgba(248,113,113,.12)}
+
+    .player-controls{
+      position:absolute;left:0;right:0;bottom:0;z-index:8;padding:34px 14px 10px;
+      background:linear-gradient(180deg,transparent,rgba(3,6,12,.86));
+      opacity:1;transform:none
+    }
+    .seek{
+      width:100%;height:6px;margin:0;appearance:none;-webkit-appearance:none;border:0;border-radius:99px;outline:none;cursor:pointer;
+      background:linear-gradient(90deg,var(--accent) 0 var(--played,0%),rgba(255,255,255,.34) var(--played,0%) var(--buffered,0%),rgba(255,255,255,.16) var(--buffered,0%) 100%)
+    }
+    .seek::-webkit-slider-thumb{
+      appearance:none;-webkit-appearance:none;width:14px;height:14px;border-radius:50%;
+      background:#fff;border:3px solid var(--accent);box-shadow:0 2px 10px rgba(0,0,0,.5)
+    }
+    .seek::-moz-range-thumb{width:10px;height:10px;border-radius:50%;background:#fff;border:3px solid var(--accent)}
+    .control-row{display:flex;align-items:center;gap:9px;margin-top:9px;flex-wrap:wrap}
+    .control-btn{
+      min-width:34px;height:32px;padding:0 9px;border-radius:9px;border:1px solid var(--line-soft);
+      background:rgba(15,23,42,.62);color:#e2e8f5;font-size:12px;font-weight:800;
+      display:inline-grid;place-items:center;backdrop-filter:blur(6px)
+    }
+    .control-btn:hover{border-color:rgba(251,191,36,.6);color:#fde68a}
+    .control-btn.main{width:40px;height:40px;border-radius:50%;font-size:15px;background:var(--accent);color:#1b1204;border-color:transparent}
+    .control-time{font-size:11px;font-variant-numeric:tabular-nums;color:#dbe4f3;white-space:nowrap}
+    .control-spacer{flex:1 1 auto}
+    .volume-wrap{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:#dbe4f3}
+    .volume-input{width:82px;height:4px;accent-color:var(--accent);cursor:pointer}
+    .speed-select{
+      border:1px solid var(--line-soft);border-radius:8px;background:rgba(15,23,42,.72);color:#e2e8f5;
+      padding:5px 7px;font-size:11px;font-weight:750;outline:none;cursor:pointer
     }
 
     /* ---------- modal / toast ---------- */
@@ -414,6 +492,10 @@
       .player-bar{flex-wrap:wrap;padding:10px 12px}
       .status{order:3;flex-basis:100%}
       .nav-btn{padding:8px 11px}
+      .player-controls{padding:24px 10px 8px}
+      .control-row{gap:7px}
+      .control-btn{min-width:31px;height:30px;padding:0 7px}
+      .volume-input{width:62px}
       .foot{gap:8px}
     }
     @media (max-width:420px){
@@ -482,6 +564,14 @@
       .player-bar{padding:16px 22px}
       .nav-btn{padding:13px 22px;font-size:15px;border-radius:14px}
       .status{font-size:14px;padding:10px 18px}
+      .player-controls{padding:40px 22px 14px}
+      .control-btn{min-width:46px;height:44px;font-size:15px;border-radius:13px}
+      .control-btn.main{width:52px;height:52px}
+      .control-time{font-size:14px}
+      .volume-input{width:120px}
+      .speed-select{font-size:14px;padding:8px 10px}
+      .player-shell.idle .player-head,.player-shell.idle .sources,.player-shell.idle .player-bar,
+      .player-shell.idle .player-controls{opacity:1;transform:none;pointer-events:auto}
       .modal{width:min(680px,100%);border-radius:28px}
       .modal-head{padding:22px 28px}
       .modal-head h3{font-size:22px}
@@ -490,7 +580,8 @@
       .toast{font-size:16px;padding:14px 26px;bottom:36px}
       .movie-card:focus-visible,.chip:focus-visible,.chip-toggle:focus-visible,
       .btn:focus-visible,.icon-btn:focus-visible,.pill-btn:focus-visible,
-      .src:focus-visible,.nav-btn:focus-visible{
+      .src:focus-visible,.nav-btn:focus-visible,.control-btn:focus-visible,
+      .seek:focus-visible,.volume-input:focus-visible,.speed-select:focus-visible{
         outline:3px solid var(--accent);outline-offset:4px;transform:scale(1.04);
         box-shadow:0 18px 46px rgba(0,0,0,.55)
       }
@@ -579,6 +670,26 @@
     :root[data-theme="light"] .nav-btn:hover{border-color:rgba(217,119,6,.55)}
     :root[data-theme="light"] .home-btn{background:rgba(217,119,6,.12);border-color:rgba(217,119,6,.38);color:#b45309}
     :root[data-theme="light"] .status{color:#64748b;background:rgba(15,23,42,.04)}
+    :root[data-theme="light"] .status.loading{color:#b45309;background:rgba(217,119,6,.12);border-color:rgba(217,119,6,.35)}
+    :root[data-theme="light"] .status.error{color:#e11d48;background:rgba(225,29,72,.10);border-color:rgba(225,29,72,.3)}
+    :root[data-theme="light"] .status.ready{color:#059669;background:rgba(5,150,105,.10);border-color:rgba(5,150,105,.3)}
+    :root[data-theme="light"] #player::before{opacity:.16}
+    :root[data-theme="light"] .placeholder.ready{background:radial-gradient(circle at 50% 32%,rgba(255,255,255,.94),rgba(226,232,240,.96) 72%)}
+    :root[data-theme="light"] .placeholder.error{background:radial-gradient(circle at 50% 32%,rgba(255,241,242,.96),rgba(226,232,240,.96) 72%)}
+    :root[data-theme="light"] .intro-poster{border-color:rgba(15,23,42,.16);box-shadow:0 22px 50px rgba(15,23,42,.2)}
+    :root[data-theme="light"] .load-spinner{border-color:rgba(15,23,42,.14);border-top-color:#d97706}
+    :root[data-theme="light"] .src-index{background:rgba(15,23,42,.08);color:#475569}
+    :root[data-theme="light"] .src.hls .src-tag{color:#0891b2;background:rgba(8,145,178,.10)}
+    :root[data-theme="light"] .src.mkv .src-tag{color:#e11d48;background:rgba(225,29,72,.10)}
+    :root[data-theme="light"] .src.active .src-index{background:#d97706;color:#fff}
+    :root[data-theme="light"] .player-controls{background:linear-gradient(180deg,transparent,rgba(248,250,252,.94))}
+    :root[data-theme="light"] .control-btn{background:rgba(255,255,255,.9);border-color:rgba(15,23,42,.10);color:#334155}
+    :root[data-theme="light"] .control-btn:hover{color:#b45309;border-color:rgba(217,119,6,.5)}
+    :root[data-theme="light"] .control-btn.main{background:#d97706;color:#fff;border-color:transparent}
+    :root[data-theme="light"] .control-time{color:#334155}
+    :root[data-theme="light"] .volume-wrap{color:#334155}
+    :root[data-theme="light"] .speed-select{background:rgba(255,255,255,.92);border-color:rgba(15,23,42,.10);color:#334155}
+    :root[data-theme="light"] .seek{background:linear-gradient(90deg,#d97706 0 var(--played,0%),rgba(15,23,42,.24) var(--played,0%) var(--buffered,0%),rgba(15,23,42,.10) var(--buffered,0%) 100%)}
     :root[data-theme="light"] .modal{background:#fff;border-color:var(--line)}
     :root[data-theme="light"] .modal-body{color:#475569}
     :root[data-theme="light"] .modal-body code{background:#f1f5f9;color:#b45309}
@@ -699,12 +810,34 @@
           <button class="icon-btn" id="playerClose" title="Tutup pemutar" aria-label="Tutup">×</button>
         </div>
       </div>
-      <div class="stage">
-        <video id="video" playsinline controls preload="metadata"></video>
+      <div class="stage" id="stage">
+        <video id="video" playsinline preload="metadata"></video>
+        <div class="player-controls" id="playerControls" hidden>
+          <input class="seek" id="seek" type="range" min="0" max="100" step="0.1" value="0"
+                 aria-label="Posisi film" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <div class="control-row">
+            <button class="control-btn main" id="playPauseBtn" title="Putar/Jeda" aria-label="Putar atau jeda">▶</button>
+            <button class="control-btn" id="rewBtn" title="Mundur 10 detik" aria-label="Mundur 10 detik">↶10</button>
+            <button class="control-btn" id="ffBtn" title="Maju 10 detik" aria-label="Maju 10 detik">10↷</button>
+            <button class="control-btn" id="stagePrevBtn" title="Film sebelumnya" aria-label="Film sebelumnya">‹</button>
+            <button class="control-btn" id="stageNextBtn" title="Film berikutnya" aria-label="Film berikutnya">›</button>
+            <span class="control-time" id="timeLabel">0:00 / 0:00</span>
+            <span class="control-spacer"></span>
+            <label class="volume-wrap" title="Volume">🔊 <input class="volume-input" id="volume" type="range" min="0" max="1" step="0.05" value="1" aria-label="Volume"></label>
+            <select class="speed-select" id="speed" title="Kecepatan putar" aria-label="Kecepatan putar">
+              <option value="0.5">0.5×</option><option value="0.75">0.75×</option>
+              <option value="1" selected>1×</option><option value="1.25">1.25×</option>
+              <option value="1.5">1.5×</option><option value="2">2×</option>
+            </select>
+          </div>
+        </div>
         <div class="placeholder" id="placeholder">
-          <strong id="placeholderTitle">Menyiapkan film...</strong>
+          <span class="load-spinner" id="loadSpinner" aria-hidden="true"></span>
+          <img class="intro-poster" id="placeholderPoster" alt="" hidden referrerpolicy="no-referrer">
+          <strong class="intro-title" id="placeholderTitle">Menyiapkan film...</strong>
           <p id="placeholderText">Sedang memuat sumber stream.</p>
           <div class="placeholder-actions">
+            <button class="btn btn-primary intro-play" id="introPlay" hidden>▶ Putar film</button>
             <button class="btn" id="retryBtn" hidden>↻ Coba lagi</button>
             <button class="btn" id="openExtBtn" hidden>↗ Buka langsung</button>
           </div>
@@ -712,9 +845,9 @@
       </div>
       <div class="sources" id="sources"></div>
       <div class="player-bar">
-        <button class="nav-btn" id="prevBtn">‹ Sebelumnya</button>
+        <button class="nav-btn" id="prevBtn" title="Film sebelumnya">‹ Sebelumnya</button>
         <div class="status" id="status">Siap</div>
-        <button class="nav-btn" id="nextBtn">Berikutnya ›</button>
+        <button class="nav-btn" id="nextBtn" title="Film berikutnya">Berikutnya ›</button>
         <button class="nav-btn" id="fullBtn" title="Layar penuh">⛶</button>
       </div>
     </div>
@@ -782,7 +915,7 @@ window.KALIWARU_VOD_PLAYLIST = "#EXTM3U url=\"\"\n\n\n##########################
       all: [], list: [], query: '', chip: 'all', sort: 'default',
       favorites: new Set(readFavs()), limit: PAGE,
       current: -1, source: 0, hls: null,
-      tried: new Set(), originalUrl: '',
+      tried: new Set(), originalUrl: '', loadToken: 0, idleTimer: null,
       proxy: /^http:$/.test(location.protocol) &&
              /(^|\.)(localhost|127\.0\.0\.1)$|^192\.168\.|^10\.|^172\.(1[6-9]|2\d|3[01])\./.test(location.hostname)
     };
@@ -1024,14 +1157,130 @@ window.KALIWARU_VOD_PLAYLIST = "#EXTM3U url=\"\"\n\n\n##########################
       v.removeAttribute('src');
       v.load();
     }
+    function setStatus(text, kind) {
+      const el = $('status');
+      el.classList.remove('loading', 'error', 'ready');
+      if (kind) el.classList.add(kind);
+      el.textContent = text;
+    }
+    function resetControls() {
+      clearTimeout(state.idleTimer);
+      document.querySelector('.player-shell').classList.remove('idle');
+      $('playerControls').hidden = true;
+      $('seek').value = 0;
+      $('seek').style.setProperty('--played', '0%');
+      $('seek').style.setProperty('--buffered', '0%');
+      $('seek').setAttribute('aria-valuenow', '0');
+      $('timeLabel').textContent = '0:00 / 0:00';
+      $('playPauseBtn').textContent = '▶';
+    }
+    function wakeControls() {
+      const shell = document.querySelector('.player-shell');
+      shell.classList.remove('idle');
+      clearTimeout(state.idleTimer);
+      if ($('player').hidden || !$('placeholder').hidden || $('video').paused) return;
+      state.idleTimer = setTimeout(() => shell.classList.add('idle'), 2800);
+    }
+    function showIntro(m, title, text, kind) {
+      const ph = $('placeholder');
+      ph.hidden = false;
+      ph.classList.remove('ready', 'error');
+      if (kind) ph.classList.add(kind);
+      $('loadSpinner').hidden = false;
+      $('introPlay').hidden = true;
+      $('retryBtn').hidden = true;
+      $('openExtBtn').hidden = true;
+      $('playerControls').hidden = true;
+      if (m && m.logo) {
+        $('placeholderPoster').src = m.logo;
+        $('placeholderPoster').hidden = false;
+      } else {
+        $('placeholderPoster').removeAttribute('src');
+        $('placeholderPoster').hidden = true;
+      }
+      $('placeholderTitle').textContent = title;
+      $('placeholderText').textContent = text;
+    }
+    function markReady() {
+      const ph = $('placeholder'), m = state.list[state.current];
+      ph.classList.remove('error');
+      ph.classList.add('ready');
+      $('loadSpinner').hidden = true;
+      $('introPlay').hidden = false;
+      $('placeholderTitle').textContent = m ? m.name : 'Siap diputar';
+      $('placeholderText').textContent = 'Tekan ▶ untuk mulai menonton.';
+      $('playerControls').hidden = true;
+      setStatus('Siap · tekan ▶', 'ready');
+      wakeControls();
+    }
+    function startVideo() {
+      const v = $('video');
+      $('placeholder').hidden = true;
+      $('placeholder').classList.remove('ready', 'error');
+      $('playerControls').hidden = false;
+      $('playPauseBtn').textContent = '❚❚';
+      setStatus('Memutar…', 'loading');
+      v.play().then(() => {
+        wakeControls();
+      }).catch(() => {
+        setStatus('Tekan ▶ untuk memutar', 'ready');
+        $('placeholder').hidden = false;
+        $('placeholder').classList.add('ready');
+        $('introPlay').hidden = false;
+        $('playerControls').hidden = true;
+        $('playPauseBtn').textContent = '▶';
+      });
+    }
+    function togglePlay() {
+      const v = $('video');
+      if (!v.src && !state.hls) return;
+      if (!$('placeholder').hidden && !$('introPlay').hidden) { startVideo(); return; }
+      if (v.paused) {
+        v.play().catch(() => {});
+        $('playPauseBtn').textContent = '❚❚';
+        wakeControls();
+      } else {
+        v.pause();
+        $('playPauseBtn').textContent = '▶';
+        clearTimeout(state.idleTimer);
+        document.querySelector('.player-shell').classList.remove('idle');
+      }
+    }
+    function updateProgress() {
+      const v = $('video');
+      if (!v || !Number.isFinite(v.duration) || v.duration <= 0) return;
+      const played = Math.max(0, Math.min(100, v.currentTime / v.duration * 100));
+      let buffered = 0;
+      if (v.buffered && v.buffered.length) {
+        for (let i = 0; i < v.buffered.length; i++) {
+          if (v.buffered.start(i) <= v.currentTime && v.buffered.end(i) >= v.currentTime) {
+            buffered = v.buffered.end(i) / v.duration * 100;
+            break;
+          }
+        }
+      }
+      buffered = Math.max(played, Math.min(100, buffered));
+      const seek = $('seek');
+      seek.value = played;
+      seek.style.setProperty('--played', played + '%');
+      seek.style.setProperty('--buffered', buffered + '%');
+      seek.setAttribute('aria-valuenow', String(Math.round(played)));
+      $('timeLabel').textContent = fmtTime(v.currentTime) + ' / ' + fmtTime(v.duration);
+      if (!$('placeholder').hidden) return;
+      setStatus(fmtTime(v.currentTime) + ' / ' + fmtTime(v.duration), v.paused ? 'ready' : '');
+    }
     function renderSources(m) {
       if (!m.urls.length) {
         $('sources').innerHTML = '<span class="muted" style="padding:4px;font-size:12px">Film ini belum memiliki tautan stream.</span>';
         return;
       }
-      $('sources').innerHTML = m.urls.map((u, i) =>
-        '<button class="src" data-src="' + i + '" title="' + esc(u) + '">Sumber ' + (i + 1) + ' · ' + esc(hostOf(u)) + '</button>'
-      ).join('');
+      $('sources').innerHTML = m.urls.map((u, i) => {
+        const f = fmtOf([u]);
+        return '<button class="src ' + f.cls + '" data-src="' + i + '" title="' + esc(u) + '">' +
+          '<span class="src-index">' + (i + 1) + '</span>' +
+          '<span class="src-host">' + esc(hostOf(u)) + '</span>' +
+          '<span class="src-tag">' + f.label + '</span></button>';
+      }).join('');
       $('sources').querySelectorAll('.src').forEach(b => {
         b.addEventListener('click', () => playSource(Number(b.dataset.src), true));
       });
@@ -1054,8 +1303,14 @@ window.KALIWARU_VOD_PLAYLIST = "#EXTM3U url=\"\"\n\n\n##########################
       } else if (/pixeldrain|sharepoint/i.test(url)) {
         extra = ' Tautan pixeldrain/SharePoint bisa sudah mati atau berubah. Coba sumber lain, atau buka langsung.';
       }
-      $('status').textContent = 'Gagal memuat';
+      setStatus('Gagal memuat', 'error');
+      state.loadToken++;
       $('placeholder').hidden = false;
+      $('placeholder').classList.remove('ready');
+      $('placeholder').classList.add('error');
+      $('loadSpinner').hidden = true;
+      $('introPlay').hidden = true;
+      $('playerControls').hidden = true;
       $('retryBtn').hidden = false;
       $('openExtBtn').hidden = false;
       $('openExtBtn').textContent = '↗ Buka langsung (disarankan)';
@@ -1078,6 +1333,8 @@ window.KALIWARU_VOD_PLAYLIST = "#EXTM3U url=\"\"\n\n\n##########################
     function handleFailure(message, url) {
       const m = state.list[state.current];
       state.tried.add(state.source);
+      const failedBtn = $('sources').querySelector('.src[data-src="' + state.source + '"]');
+      if (failedBtn) failedBtn.classList.add('failed');
       if (m && state.tried.size < m.urls.length) {
         const next = m.urls.findIndex((_, i) => !state.tried.has(i));
         if (next >= 0) { playSource(next, false); return; }
@@ -1089,24 +1346,29 @@ window.KALIWARU_VOD_PLAYLIST = "#EXTM3U url=\"\"\n\n\n##########################
       manual = manual !== false;
       const m = state.list[state.current];
       if (!m || !m.urls[index]) return;
+      const token = ++state.loadToken;
       state.source = index;
       state.originalUrl = m.urls[index];
       state.tried.add(index);
-      $('sources').querySelectorAll('.src').forEach((b, i) => b.classList.toggle('active', i === index));
+      $('sources').querySelectorAll('.src').forEach((b, i) => {
+        b.classList.toggle('active', i === index);
+        if (i !== index) b.classList.remove('failed');
+      });
       const directUrl = m.urls[index];
       const viaProxy = state.proxy || !!effectiveProxy();
       const url = isHls(directUrl) ? proxied(directUrl) : directUrl;
       const v = $('video');
       stopPlayback();
-      $('placeholder').hidden = false;
-      $('placeholderTitle').textContent = 'Menyiapkan film...';
-      $('placeholderText').textContent = 'Memuat ' + esc(hostOf(directUrl)) + ' · ' +
-        (isHls(directUrl) ? (viaProxy ? 'HLS via proxy' : 'HLS') : 'video langsung');
-      $('retryBtn').hidden = true;
-      $('openExtBtn').hidden = true;
-      $('openExtBtn').textContent = '↗ Buka langsung';
-      $('openExtBtn').classList.remove('btn-primary');
-      $('status').textContent = 'Memuat...';
+      resetControls();
+      showIntro(m, 'Menyiapkan film...', 'Memuat ' + esc(hostOf(directUrl)) + ' · ' +
+        (isHls(directUrl) ? (viaProxy ? 'HLS via proxy' : 'HLS') : 'video langsung'));
+      setStatus('Memuat...', 'loading');
+      let ready = false;
+      const onReady = () => {
+        if (token !== state.loadToken || ready) return;
+        ready = true;
+        markReady();
+      };
 
       if (isHls(directUrl)) {
         const nativeHls = v.canPlayType('application/vnd.apple.mpegurl');
@@ -1114,21 +1376,18 @@ window.KALIWARU_VOD_PLAYLIST = "#EXTM3U url=\"\"\n\n\n##########################
           // Safari/iOS/Android TV biasanya bisa memutar HLS lewat <video> langsung.
           // Tidak pakai XHR hls.js, jadi tidak terkena blokir CORS.
           v.src = url;
-          v.addEventListener('error', () => handleFailure('HLS tidak dapat dimuat oleh browser.', directUrl), { once: true });
-          v.play().catch(() => {});
-          $('placeholder').hidden = true;
-          $('status').textContent = viaProxy ? 'HLS native via proxy' : 'HLS native';
+          v.addEventListener('error', () => {
+            if (token === state.loadToken) handleFailure('HLS tidak dapat dimuat oleh browser.', directUrl);
+          }, { once: true });
+          v.addEventListener('loadedmetadata', onReady, { once: true });
+          v.addEventListener('canplay', onReady, { once: true });
         } else if (window.Hls && Hls.isSupported()) {
           const hls = new Hls({ enableWorker: false, capLevelToPlayerSize: true, lowLatencyMode: false });
           state.hls = hls;
           hls.on(Hls.Events.MEDIA_ATTACHED, () => hls.loadSource(url));
-          hls.on(Hls.Events.MANIFEST_PARSED, () => {
-            $('placeholder').hidden = true;
-            $('status').textContent = viaProxy ? 'HLS via proxy' : 'HLS siap';
-            v.play().catch(() => {});
-          });
+          hls.on(Hls.Events.MANIFEST_PARSED, onReady);
           hls.on(Hls.Events.ERROR, (_e, d) => {
-            if (!d || !d.fatal) return;
+            if (!d || !d.fatal || token !== state.loadToken) return;
             let hint = '';
             if (!viaProxy && location.protocol === 'file:') {
               hint = ' Buka lewat jalankan.bat lalu http://localhost:8100 agar HLS lewat proxy lokal.';
@@ -1145,12 +1404,11 @@ window.KALIWARU_VOD_PLAYLIST = "#EXTM3U url=\"\"\n\n\n##########################
       }
 
       v.src = url;
-      v.addEventListener('loadeddata', () => {
-        $('placeholder').hidden = true;
-        $('status').textContent = 'Siap';
-        v.play().catch(() => {});
+      v.addEventListener('loadeddata', onReady, { once: true });
+      v.addEventListener('canplay', onReady, { once: true });
+      v.addEventListener('error', () => {
+        if (token === state.loadToken) handleFailure('Format/host tidak didukung browser (misalnya .mkv atau tautan unduhan).', directUrl);
       }, { once: true });
-      v.addEventListener('error', () => handleFailure('Format/host tidak didukung browser (misalnya .mkv atau tautan unduhan).', directUrl), { once: true });
     }
     function openPlayer(index) {
       if (index < 0 || !state.list[index]) return;
@@ -1158,23 +1416,32 @@ window.KALIWARU_VOD_PLAYLIST = "#EXTM3U url=\"\"\n\n\n##########################
       const m = state.list[index];
       $('playerTitle').textContent = m.name;
       $('playerMeta').textContent = [m.year, m.collection !== 'Lainnya' ? m.collection : '', m.group].filter(Boolean).join(' · ');
+      $('player').style.setProperty('--player-poster', m.logo ? 'url("' + m.logo.replace(/"/g, '%22') + '")' : 'none');
+      const len = state.list.length;
+      const prev = state.list[(index - 1 + len) % len];
+      const next = state.list[(index + 1) % len];
+      $('stagePrevBtn').title = 'Film sebelumnya: ' + prev.name;
+      $('stageNextBtn').title = 'Film berikutnya: ' + next.name;
+      $('prevBtn').title = $('stagePrevBtn').title;
+      $('nextBtn').title = $('stageNextBtn').title;
       $('player').hidden = false;
       document.body.classList.add('no-scroll');
       renderSources(m);
       updatePlayerFav();
       state.tried.clear();
+      resetControls();
       if (!m.urls.length) {
-        $('status').textContent = 'Tanpa sumber';
-        $('placeholder').hidden = false;
-        $('placeholderTitle').textContent = 'Belum ada tautan stream';
-        $('placeholderText').textContent = 'Entri ini di playlist tidak memiliki URL. Gunakan tombol film berikutnya / sebelumnya.';
-        $('retryBtn').hidden = true;
-        $('openExtBtn').hidden = true;
+        state.loadToken++;
+        setStatus('Tanpa sumber', 'error');
+        showIntro(m, 'Belum ada tautan stream', 'Entri ini di playlist tidak memiliki URL. Gunakan tombol film berikutnya / sebelumnya.', 'error');
         return;
       }
       playSource(0, false);
     }
     function closePlayer() {
+      state.loadToken++;
+      clearTimeout(state.idleTimer);
+      document.querySelector('.player-shell').classList.remove('idle');
       $('player').hidden = true;
       document.body.classList.remove('no-scroll');
       stopPlayback();
@@ -1337,8 +1604,42 @@ window.KALIWARU_VOD_PLAYLIST = "#EXTM3U url=\"\"\n\n\n##########################
         if (m) toggleFav(m.id);
       });
       $('retryBtn').addEventListener('click', () => { state.tried.clear(); playSource(state.source, true); });
+      $('introPlay').addEventListener('click', startVideo);
+      $('playPauseBtn').addEventListener('click', togglePlay);
+      $('video').addEventListener('click', togglePlay);
+      $('stagePrevBtn').addEventListener('click', () => step(-1));
+      $('stageNextBtn').addEventListener('click', () => step(1));
       $('prevBtn').addEventListener('click', () => step(-1));
       $('nextBtn').addEventListener('click', () => step(1));
+      const seekBy = (sec) => {
+        const v = $('video');
+        if (Number.isFinite(v.duration)) v.currentTime = Math.max(0, Math.min(v.duration, v.currentTime + sec));
+      };
+      $('rewBtn').addEventListener('click', () => seekBy(-10));
+      $('ffBtn').addEventListener('click', () => seekBy(10));
+      $('seek').addEventListener('input', e => {
+        const v = $('video');
+        if (Number.isFinite(v.duration) && v.duration > 0) {
+          v.currentTime = v.duration * (Number(e.target.value) / 100);
+          updateProgress();
+        }
+      });
+      $('volume').addEventListener('input', e => { $('video').volume = Number(e.target.value); });
+      $('speed').addEventListener('change', e => { $('video').playbackRate = Number(e.target.value); });
+      $('video').addEventListener('progress', updateProgress);
+      $('video').addEventListener('play', () => {
+        $('playPauseBtn').textContent = '❚❚';
+        setStatus('Memutar…', 'loading');
+        wakeControls();
+      });
+      $('video').addEventListener('pause', () => {
+        $('playPauseBtn').textContent = '▶';
+        clearTimeout(state.idleTimer);
+        document.querySelector('.player-shell').classList.remove('idle');
+      });
+      $('player').addEventListener('mousemove', wakeControls);
+      $('player').addEventListener('touchstart', wakeControls, { passive: true });
+      $('player').addEventListener('focusin', wakeControls);
       $('fullBtn').addEventListener('click', () => {
         const v = $('video');
         if (v.requestFullscreen) v.requestFullscreen().catch(() => {});
@@ -1382,19 +1683,14 @@ window.KALIWARU_VOD_PLAYLIST = "#EXTM3U url=\"\"\n\n\n##########################
       $('aboutClose').addEventListener('click', () => { $('aboutOverlay').hidden = true; });
       $('aboutOverlay').addEventListener('click', e => { if (e.target === $('aboutOverlay')) $('aboutOverlay').hidden = true; });
       $('player').addEventListener('click', e => { if (e.target === $('player')) closePlayer(); });
-      $('video').addEventListener('timeupdate', () => {
-        const v = $('video');
-        if (v.duration && Number.isFinite(v.duration)) {
-          $('status').textContent = fmtTime(v.currentTime) + ' / ' + fmtTime(v.duration);
-        }
-      });
+      $('video').addEventListener('timeupdate', updateProgress);
 
       document.addEventListener('keydown', e => {
         const tag = document.activeElement && document.activeElement.tagName;
         if (tag === 'INPUT' || tag === 'SELECT') return;
         if (!$('player').hidden) {
           if (e.key === 'Escape') closePlayer();
-          else if (e.key === ' ') { e.preventDefault(); const v = $('video'); if (v.paused) v.play().catch(() => {}); else v.pause(); }
+          else if (e.key === ' ') { e.preventDefault(); togglePlay(); }
           else if (e.key === 'ArrowRight') step(1);
           else if (e.key === 'ArrowLeft') step(-1);
           else if (e.key.toLowerCase() === 'f') $('fullBtn').click();
