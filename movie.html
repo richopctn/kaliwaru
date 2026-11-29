@@ -150,6 +150,11 @@
       border-color:rgba(167,139,250,.5);color:#ddd6fe;box-shadow:0 8px 24px rgba(167,139,250,.14)
     }
     .btn-app:hover{border-color:var(--accent2);color:#fff}
+    .btn-donate{
+      background:linear-gradient(135deg,rgba(244,63,94,.24),rgba(251,191,36,.1));
+      border-color:rgba(244,63,94,.52);color:#fecdd3;box-shadow:0 8px 24px rgba(244,63,94,.14)
+    }
+    .btn-donate:hover{border-color:#fb7185;color:#fff}
     .hero-stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
     .hero-stats span{
       display:inline-flex;align-items:baseline;gap:6px;padding:7px 12px;border-radius:999px;
@@ -457,6 +462,11 @@
     .modal-body{padding:20px;font-size:13px;line-height:1.75;color:#cbd5e1}
     .modal-body p{margin:0 0 12px}
     .modal-body code{background:#0b1220;border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:11px;color:#fcd34d}
+    .qris-img{
+      display:block;width:min(240px,70vw);height:auto;margin:2px auto 14px;padding:8px;
+      background:#fff;border:1px solid var(--line);border-radius:14px
+    }
+    .donate-note{text-align:center;font-weight:750;color:#fda4af}
     .toast{
       position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:300;
       background:rgba(30,41,59,.96);border:1px solid #3b4a63;border-radius:999px;padding:11px 19px;
@@ -629,6 +639,8 @@
     :root[data-theme="light"] .btn-primary{background:linear-gradient(135deg,#f59e0b,#ea580c 58%,#c2410c);color:#fff;border-color:transparent;box-shadow:0 10px 28px rgba(234,88,12,.28),inset 0 1px 0 rgba(255,255,255,.35)}
     :root[data-theme="light"] .btn-app{background:linear-gradient(135deg,rgba(124,58,237,.12),rgba(217,119,6,.08));border-color:rgba(124,58,237,.32);color:#6d28d9;box-shadow:0 8px 24px rgba(124,58,237,.10)}
     :root[data-theme="light"] .btn-app:hover{color:#5b21b6}
+    :root[data-theme="light"] .btn-donate{background:linear-gradient(135deg,rgba(244,63,94,.10),rgba(217,119,6,.08));border-color:rgba(225,29,72,.32);color:#be123c;box-shadow:0 8px 24px rgba(225,29,72,.10)}
+    :root[data-theme="light"] .btn-donate:hover{color:#9f1239;border-color:rgba(225,29,72,.6)}
     :root[data-theme="light"] .hero-stats span{background:rgba(255,255,255,.78);color:#64748b}
     :root[data-theme="light"] .hero-stats b{color:var(--txt)}
     :root[data-theme="light"] .hero-poster{border-color:rgba(15,23,42,.12);background:#e2e8f0;box-shadow:0 26px 60px rgba(15,23,42,.18)}
@@ -693,6 +705,7 @@
     :root[data-theme="light"] .modal{background:#fff;border-color:var(--line)}
     :root[data-theme="light"] .modal-body{color:#475569}
     :root[data-theme="light"] .modal-body code{background:#f1f5f9;color:#b45309}
+    :root[data-theme="light"] .donate-note{color:#be123c}
     :root[data-theme="light"] .toast{background:rgba(255,255,255,.97);border-color:var(--line);color:var(--txt)}
     :root[data-theme="light"] .chips{box-shadow:0 12px 30px rgba(15,23,42,.10)}
     :root[data-theme="light"] .play-overlay{background:rgba(255,255,255,.92);color:#b45309;border-color:rgba(217,119,6,.38)}
@@ -735,6 +748,7 @@
           <button class="btn btn-primary" id="heroPlay">▶ Putar Film</button>
           <button class="btn" id="downloadBtn">⬇ Unduh Playlist</button>
           <a class="btn btn-app" id="downloadAppBtn" href="https://kaliwarunet.my.id/download" target="_blank" rel="noopener noreferrer">📲 Download App</a>
+          <button class="btn btn-donate" id="donateBtn" aria-haspopup="dialog" title="Dukung pengembangan web">❤ Donasi</button>
         </div>
         <div class="hero-dots" id="heroDots" aria-label="Pilih film unggulan"></div>
         <div class="hero-stats">
@@ -878,6 +892,21 @@
           <button class="btn" id="proxyClear">Hapus</button>
         </div>
         <p class="muted" id="proxyState" style="font-size:11px;margin-top:8px"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== DONASI ===================== -->
+  <div class="overlay" id="donateOverlay" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="donateTitle">
+      <div class="modal-head">
+        <h3 id="donateTitle">❤ Donasi kaliwaru.net movie</h3>
+        <button class="icon-btn" id="donateClose" aria-label="Tutup">×</button>
+      </div>
+      <div class="modal-body">
+        <img class="qris-img" src="qris.jpeg" alt="QRIS donasi kaliwaru.net" referrerpolicy="no-referrer">
+        <p class="donate-note">Donasi seikhlasnya agar web streaming film ini selalu update.</p>
+        <p class="muted" style="text-align:center;font-size:11px;margin:0">Terima kasih atas dukungannya ❤️</p>
       </div>
     </div>
   </div>
@@ -1747,7 +1776,15 @@ window.KALIWARU_VOD_PLAYLIST = "#EXTM3U url=\"\"\n\n\n##########################
           : 'Belum ada proxy. Film MP4 tetap bisa diputar tanpa proxy.';
         toast('Proxy HLS dihapus');
       });
-      $('aboutBtn').addEventListener('click', () => { $('aboutOverlay').hidden = false; });
+      $('aboutBtn').addEventListener('click', () => {
+        $('donateOverlay').hidden = true;
+        $('aboutOverlay').hidden = false;
+      });
+      $('donateBtn').addEventListener('click', () => {
+        $('aboutOverlay').hidden = true;
+        $('donateOverlay').hidden = false;
+        $('donateClose').focus();
+      });
       $('downloadBtn').addEventListener('click', () => {
         const blob = new Blob([window.KALIWARU_VOD_PLAYLIST || ''], { type: 'application/vnd.apple.mpegurl;charset=utf-8' });
         const url = URL.createObjectURL(blob);
@@ -1761,6 +1798,8 @@ window.KALIWARU_VOD_PLAYLIST = "#EXTM3U url=\"\"\n\n\n##########################
       });
       $('aboutClose').addEventListener('click', () => { $('aboutOverlay').hidden = true; });
       $('aboutOverlay').addEventListener('click', e => { if (e.target === $('aboutOverlay')) $('aboutOverlay').hidden = true; });
+      $('donateClose').addEventListener('click', () => { $('donateOverlay').hidden = true; });
+      $('donateOverlay').addEventListener('click', e => { if (e.target === $('donateOverlay')) $('donateOverlay').hidden = true; });
       $('player').addEventListener('click', e => { if (e.target === $('player')) closePlayer(); });
       $('video').addEventListener('timeupdate', updateProgress);
 
@@ -1784,6 +1823,7 @@ window.KALIWARU_VOD_PLAYLIST = "#EXTM3U url=\"\"\n\n\n##########################
           $('search').focus();
         } else if (e.key === 'Escape') {
           $('aboutOverlay').hidden = true;
+          $('donateOverlay').hidden = true;
         }
       });
     }
