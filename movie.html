@@ -7,6 +7,17 @@
   <meta name="theme-color" content="#0b0f1a">
   <meta name="description" content="kaliwaru.net movie — pemutar VOD kaliwaru.net untuk HP, Android TV, dan komputer.">
   <title>kaliwaru.net movie</title>
+  <script>
+    /* Terapkan tema sebelum halaman dirender supaya tidak berkedip. */
+    try {
+      var savedTheme = localStorage.getItem('kaliwaru.net.movie.theme');
+      if (savedTheme === 'light' || savedTheme === 'dark') {
+        document.documentElement.dataset.theme = savedTheme;
+        var themeMeta = document.querySelector('meta[name="theme-color"]');
+        if (themeMeta) themeMeta.setAttribute('content', savedTheme === 'light' ? '#f8fafc' : '#0b0f1a');
+      }
+    } catch (e) {}
+  </script>
   <style>
     :root{
       --bg:#080b12; --bg2:#0e1420; --panel:#121a29; --panel2:#182236;
@@ -430,6 +441,92 @@
         box-shadow:0 18px 46px rgba(0,0,0,.55)
       }
     }
+    /* ---------- tema terang ---------- */
+    :root[data-theme="light"]{
+      --bg:#f6f8fc; --bg2:#eef2f9; --panel:#ffffff; --panel2:#f8fafc;
+      --line:#dbe3f0; --line-soft:rgba(15,23,42,.10); --txt:#0f172a; --muted:#64748b;
+      --accent:#d97706; --accent-deep:#ea580c; --accent2:#7c3aed; --danger:#e11d48;
+      --ok:#059669;
+      --shadow:0 18px 50px rgba(15,23,42,.14);
+      --glass:rgba(255,255,255,.86);
+    }
+    :root[data-theme="light"] body{
+      background:
+        radial-gradient(900px 520px at 82% -8%,rgba(124,58,237,.10),transparent 62%),
+        radial-gradient(760px 420px at -10% 12%,rgba(217,119,6,.10),transparent 60%),
+        linear-gradient(180deg,#f8fafc 0%,#eef2f9 50%,#f8fafc 100%)
+    }
+    :root[data-theme="light"] kbd{background:#fff;color:#475569;box-shadow:0 1px 0 rgba(15,23,42,.05) inset}
+    :root[data-theme="light"] .brand-name span{color:var(--txt)}
+    :root[data-theme="light"] .search-box input{background:#fff;color:var(--txt)}
+    :root[data-theme="light"] .search-box input::placeholder{color:#94a3b8}
+    :root[data-theme="light"] .search-box input:focus{background:#fff;border-color:rgba(217,119,6,.65);box-shadow:0 0 0 4px rgba(217,119,6,.13)}
+    :root[data-theme="light"] .search-icon{color:#94a3b8}
+    :root[data-theme="light"] .search-clear:hover{color:var(--txt)}
+    :root[data-theme="light"] .icon-btn{color:var(--txt)}
+    :root[data-theme="light"] .icon-btn:hover{background:#eef2f9;border-color:rgba(217,119,6,.55)}
+    :root[data-theme="light"] .pill-btn{color:var(--txt)}
+    :root[data-theme="light"] .pill-btn:hover{color:var(--txt);border-color:rgba(217,119,6,.55)}
+    :root[data-theme="light"] .pill-btn.on{color:var(--danger);border-color:rgba(225,29,72,.35);background:rgba(225,29,72,.09)}
+    :root[data-theme="light"] .hero{
+      border-color:rgba(124,58,237,.18);
+      background:linear-gradient(115deg,#ffffff,#f8fafc 58%,#eef2f9);
+      box-shadow:var(--shadow),inset 0 1px 0 rgba(255,255,255,.9)
+    }
+    :root[data-theme="light"] .hero::after{background-image:linear-gradient(rgba(15,23,42,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(15,23,42,.045) 1px,transparent 1px)}
+    :root[data-theme="light"] .hero-glow{background:radial-gradient(circle,rgba(124,58,237,.14),transparent 68%)}
+    :root[data-theme="light"] .hero-glow2{background:radial-gradient(circle,rgba(217,119,6,.12),transparent 70%)}
+    :root[data-theme="light"] .hero-badge{color:#b45309;background:rgba(217,119,6,.10);border-color:rgba(217,119,6,.28)}
+    :root[data-theme="light"] .hero p{color:#475569}
+    :root[data-theme="light"] .btn{color:var(--txt)}
+    :root[data-theme="light"] .btn:hover{box-shadow:0 10px 24px rgba(15,23,42,.14);border-color:rgba(217,119,6,.55)}
+    :root[data-theme="light"] .btn-primary{background:linear-gradient(135deg,#f59e0b,#ea580c 58%,#c2410c);color:#fff;border-color:transparent;box-shadow:0 10px 28px rgba(234,88,12,.28),inset 0 1px 0 rgba(255,255,255,.35)}
+    :root[data-theme="light"] .btn-app{background:linear-gradient(135deg,rgba(124,58,237,.12),rgba(217,119,6,.08));border-color:rgba(124,58,237,.32);color:#6d28d9;box-shadow:0 8px 24px rgba(124,58,237,.10)}
+    :root[data-theme="light"] .btn-app:hover{color:#5b21b6}
+    :root[data-theme="light"] .hero-stats span{background:rgba(255,255,255,.78);color:#64748b}
+    :root[data-theme="light"] .hero-stats b{color:var(--txt)}
+    :root[data-theme="light"] .hero-poster{border-color:rgba(15,23,42,.12);background:#e2e8f0;box-shadow:0 26px 60px rgba(15,23,42,.18)}
+    :root[data-theme="light"] .notice{color:#6d28d9;background:linear-gradient(90deg,rgba(124,58,237,.09),rgba(124,58,237,.04));border-color:rgba(124,58,237,.18)}
+    :root[data-theme="light"] .result-count{background:rgba(15,23,42,.05)}
+    :root[data-theme="light"] .chip-toggle{color:var(--txt)}
+    :root[data-theme="light"] .chip-toggle:hover{color:var(--txt)}
+    :root[data-theme="light"] .chip-toggle[aria-expanded="false"]{background:rgba(217,119,6,.12);border-color:rgba(217,119,6,.38);color:#b45309}
+    :root[data-theme="light"] .sort-wrap select{background:#fff;color:var(--txt)}
+    :root[data-theme="light"] .chip{color:var(--txt)}
+    :root[data-theme="light"] .chip:hover{color:var(--txt)}
+    :root[data-theme="light"] .chip.active{background:linear-gradient(135deg,#f59e0b,#ea580c 65%,#c2410c);color:#fff;box-shadow:0 8px 22px rgba(234,88,12,.24)}
+    :root[data-theme="light"] .movie-card{background:linear-gradient(160deg,#ffffff,#f8fafc 72%);box-shadow:0 10px 26px rgba(15,23,42,.08)}
+    :root[data-theme="light"] .movie-card:hover,:root[data-theme="light"] .movie-card:focus-visible{box-shadow:0 20px 42px rgba(15,23,42,.16)}
+    :root[data-theme="light"] .poster{background:linear-gradient(145deg,#ede9fe,#e2e8f0)}
+    :root[data-theme="light"] .poster::after{background:linear-gradient(180deg,rgba(255,255,255,.12) 0%,transparent 38%,transparent 62%,rgba(15,23,42,.28) 100%)}
+    :root[data-theme="light"] .cover-fallback{color:rgba(15,23,42,.18)}
+    :root[data-theme="light"] .fmt{background:rgba(255,255,255,.92);color:#b45309;border-color:rgba(217,119,6,.35)}
+    :root[data-theme="light"] .fmt.hls{color:#0891b2;border-color:rgba(8,145,178,.35)}
+    :root[data-theme="light"] .fmt.mkv{color:#e11d48;border-color:rgba(225,29,72,.35)}
+    :root[data-theme="light"] .fmt.none{color:#64748b}
+    :root[data-theme="light"] .fav-btn{background:rgba(255,255,255,.9);color:#475569}
+    :root[data-theme="light"] .fav-btn:hover{background:#fff}
+    :root[data-theme="light"] .fav-btn.on{color:var(--danger);background:rgba(225,29,72,.12)}
+    :root[data-theme="light"] .mini{color:#7c3aed}
+    :root[data-theme="light"] .mini.warn{color:#e11d48}
+    :root[data-theme="light"] .empty{background:rgba(255,255,255,.7)}
+    :root[data-theme="light"] .overlay{background:radial-gradient(circle at 50% 20%,rgba(255,255,255,.84),rgba(226,232,240,.94) 70%)}
+    :root[data-theme="light"] .player-shell{background:#fff;border-color:var(--line)}
+    :root[data-theme="light"] .player-head{background:rgba(15,23,42,.02)}
+    :root[data-theme="light"] .placeholder{background:radial-gradient(circle at 50% 35%,#ede9fe,#f8fafc 72%)}
+    :root[data-theme="light"] .placeholder strong{color:var(--txt)}
+    :root[data-theme="light"] .sources,:root[data-theme="light"] .player-bar{background:rgba(241,245,249,.85)}
+    :root[data-theme="light"] .src{color:var(--txt)}
+    :root[data-theme="light"] .src:hover{color:var(--txt)}
+    :root[data-theme="light"] .src.active{background:rgba(217,119,6,.13);border-color:var(--accent);color:#b45309}
+    :root[data-theme="light"] .nav-btn{color:var(--txt)}
+    :root[data-theme="light"] .nav-btn:hover{border-color:rgba(217,119,6,.55)}
+    :root[data-theme="light"] .home-btn{background:rgba(217,119,6,.12);border-color:rgba(217,119,6,.38);color:#b45309}
+    :root[data-theme="light"] .status{color:#64748b;background:rgba(15,23,42,.04)}
+    :root[data-theme="light"] .modal{background:#fff;border-color:var(--line)}
+    :root[data-theme="light"] .modal-body{color:#475569}
+    :root[data-theme="light"] .modal-body code{background:#f1f5f9;color:#b45309}
+    :root[data-theme="light"] .toast{background:rgba(255,255,255,.97);border-color:var(--line);color:var(--txt)}
     @media (prefers-reduced-motion:reduce){
       *{animation:none !important;transition:none !important;scroll-behavior:auto !important}
     }
@@ -448,6 +545,7 @@
       <button class="search-clear" id="searchClear" title="Hapus pencarian" hidden>×</button>
     </div>
     <div class="top-actions">
+      <button class="icon-btn" id="themeToggle" title="Aktifkan tema terang" aria-label="Ganti tema">☀</button>
       <button class="pill-btn" id="favTop" title="Tampilkan favorit"><span id="favTopIcon">♡</span><span class="pill-text">Favorit</span></button>
       <button class="icon-btn" id="aboutBtn" title="Tentang" aria-label="Tentang">ⓘ</button>
     </div>
@@ -592,7 +690,24 @@ window.KALIWARU_VOD_PLAYLIST = "#EXTM3U url=\"\"\n\n\n##########################
 
     const $ = (id) => document.getElementById(id);
     const FAV_KEY = 'kaliwaru.net.movie.favorites';
+    const THEME_KEY = 'kaliwaru.net.movie.theme';
     const PAGE = 48;
+
+    function currentTheme() { return document.documentElement.dataset.theme === 'light' ? 'light' : 'dark'; }
+    function applyTheme(theme, save) {
+      document.documentElement.dataset.theme = theme;
+      const meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute('content', theme === 'light' ? '#f8fafc' : '#0b0f1a');
+      const btn = $('themeToggle');
+      if (btn) {
+        btn.textContent = theme === 'light' ? '☾' : '☀';
+        btn.title = theme === 'light' ? 'Aktifkan tema gelap' : 'Aktifkan tema terang';
+        btn.setAttribute('aria-label', btn.title);
+      }
+      if (save) { try { localStorage.setItem(THEME_KEY, theme); } catch (_) {} }
+    }
+    applyTheme(currentTheme(), false);
+
     const state = {
       all: [], list: [], query: '', chip: 'all', sort: 'default',
       favorites: new Set(readFavs()), limit: PAGE,
@@ -1057,6 +1172,9 @@ window.KALIWARU_VOD_PLAYLIST = "#EXTM3U url=\"\"\n\n\n##########################
         $('search').focus();
       });
       $('sort').addEventListener('change', e => { state.sort = e.target.value; applyFilters(); });
+      $('themeToggle').addEventListener('click', () => {
+        applyTheme(currentTheme() === 'light' ? 'dark' : 'light', true);
+      });
       $('chipToggle').addEventListener('click', () => {
         const btn = $('chipToggle');
         const hide = btn.getAttribute('aria-expanded') === 'true';
