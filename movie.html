@@ -331,6 +331,7 @@
     .player-actions{display:flex;gap:8px;flex:0 0 auto}
     .stage{position:relative;aspect-ratio:16/9;background:#000;overflow:hidden}
     .stage video{width:100%;height:100%;display:block;background:#000;object-fit:contain}
+    video:fullscreen,video:-webkit-full-screen{width:100vw;height:100vh;background:#000;object-fit:contain}
     .placeholder{
       position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;
       padding:20px;text-align:center;color:var(--muted);
@@ -1634,11 +1635,52 @@ window.KALIWARU_VOD_PLAYLIST = "#EXTM3U url=\"\"\n\n\n##########################
       $('player').addEventListener('mousemove', wakeControls);
       $('player').addEventListener('touchstart', wakeControls, { passive: true });
       $('player').addEventListener('focusin', wakeControls);
+      const orientationApi = () => screen.orientation || screen.mozOrientation || screen.webkitOrientation;
+      const isPhone = () => /Android|iPhone|iPod|Mobile/i.test(navigator.userAgent) ||
+        (matchMedia('(pointer:coarse)').matches && Math.min(screen.width, screen.height) <= 820);
+      const lockLandscape = () => {
+        if (!isPhone()) return;
+        const api = orientationApi();
+        if (!api || typeof api.lock !== 'function') return;
+        const tryLock = (type) => {
+          try {
+            const p = api.lock(type);
+            if (p && typeof p.catch === 'function') {
+              p.catch(() => { if (type === 'landscape-primary') tryLock('landscape'); });
+            }
+          } catch (_) {
+            if (type === 'landscape-primary') tryLock('landscape');
+          }
+        };
+        tryLock('landscape-primary');
+      };
+      const unlockOrientation = () => {
+        const api = orientationApi();
+        if (api && typeof api.unlock === 'function') {
+          try { api.unlock(); } catch (_) {}
+        }
+      };
+      const syncFullBtn = () => {
+        const on = !!(document.fullscreenElement || $('video').webkitDisplayingFullscreen);
+        $('fullBtn').textContent = on ? '×' : '⛶';
+        $('fullBtn').title = on ? 'Keluar layar penuh' : 'Layar penuh';
+      };
       $('fullBtn').addEventListener('click', () => {
         const v = $('video');
-        if (v.requestFullscreen) v.requestFullscreen().catch(() => {});
-        else if (v.webkitEnterFullscreen) v.webkitEnterFullscreen();
+        if (v.requestFullscreen) {
+          v.requestFullscreen().then(() => { lockLandscape(); syncFullBtn(); }).catch(() => {});
+        } else if (v.webkitEnterFullscreen) {
+          v.webkitEnterFullscreen();
+          lockLandscape();
+          syncFullBtn();
+        }
       });
+      document.addEventListener('fullscreenchange', () => {
+        if (document.fullscreenElement) lockLandscape(); else unlockOrientation();
+        syncFullBtn();
+      });
+      $('video').addEventListener('webkitbeginfullscreen', () => { lockLandscape(); syncFullBtn(); });
+      $('video').addEventListener('webkitendfullscreen', () => { unlockOrientation(); syncFullBtn(); });
       $('proxyUrl').value = customProxy();
       $('proxyState').textContent = effectiveProxy()
         ? 'Proxy aktif: ' + effectiveProxy() + (customProxy() ? '' : ' (default)')
