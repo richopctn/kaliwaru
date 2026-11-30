@@ -802,8 +802,8 @@ Baca AGENTS.md, CREDITS.md, LICENSE, dan NOTICE.
 
     <div class="app-update" id="appUpdate" role="status">
       <span class="app-update-icon" aria-hidden="true">🆕</span>
-      <div class="app-update-text"><b>Versi terbaru aplikasi sudah tersedia.</b> Segera update agar pemutaran lebih lancar dan stabil di HP/Android TV.</div>
-      <a class="app-update-link" id="appUpdateLink" href="https://singkat.in/kaliwarunet-movie" target="_blank" rel="noopener noreferrer">⬇ Update Sekarang</a>
+      <div class="app-update-text"><b>Update penting: aplikasi terbaru sudah tersedia!</b> Sekarang <b>native Android, bukan WebView</b> — pemutar Media3/ExoPlayer, layar penuh tanpa bar, katalog 380 film, favorit, dan lebih ringan di HP. Segera update sekarang juga.</div>
+      <a class="app-update-link" id="appUpdateLink" href="https://singkat.in/kaliwarunet-movie" target="_blank" rel="noopener noreferrer">⬇ Update App Sekarang</a>
       <button class="app-update-close" id="appUpdateClose" aria-label="Tutup info update" title="Tutup">×</button>
     </div>
 
@@ -930,7 +930,7 @@ Baca AGENTS.md, CREDITS.md, LICENSE, dan NOTICE.
         <button class="icon-btn" id="aboutClose" aria-label="× Tutup">×</button>
       </div>
       <div class="modal-body">
-        <p>Pemutar VOD berbasis browser untuk playlist <b>s.id/vod27</b>. Mendukung MP4/WebM langsung dan HLS (.m3u8) lewat hls.js.</p>
+        <p>Pemutar VOD berbasis browser untuk playlist <b>s.id/vod27</b>. Mendukung MP4/WebM langsung dan HLS (.m3u8) lewat hls.js. <b>Aplikasi Android terbaru sudah tersedia dalam versi native (bukan WebView)</b> — lebih ringan dan stabil. <a href="https://singkat.in/kaliwarunet-movie" target="_blank" rel="noopener noreferrer" style="color:#fbbf24">⬇ Update/segera pasang di sini</a>.</p>
         <p>Konten berasal dari playlist pihak ketiga. Pastikan Anda memiliki izin untuk memutarnya. Jika stream tidak bisa dibuka karena pembatasan CORS atau host sedang down, gunakan sumber alternatif atau tombol <b>Buka langsung</b>.</p>
         <p>Favorit disimpan lokal di browser Anda.</p>
         <p style="border-top:1px solid var(--line);padding-top:12px"><b>Proxy HLS</b><br>Di GitHub Pages / hosting statis, film berformat HLS perlu proxy. Deploy <code>proxy-worker.js</code> ke Cloudflare Workers gratis, lalu tempel URL-nya di bawah. Jika <code>DEFAULT_HLS_PROXY</code> sudah diisi di kode, proxy langsung aktif untuk semua pengunjung tanpa perlu disimpan manual.</p>
@@ -973,7 +973,8 @@ window.KALIWARU_VOD_PLAYLIST = "#EXTM3U url=\"\"\n\n\n##########################
     const $ = (id) => document.getElementById(id);
     const FAV_KEY = 'kaliwaru.net.movie.favorites';
     const THEME_KEY = 'kaliwaru.net.movie.theme';
-    const UPDATE_KEY = 'kaliwaru.net.movie.appUpdateDownloaded';
+    // Versi key dinaikkan supaya info update native tampil lagi untuk semua pengunjung.
+    const UPDATE_KEY = 'kaliwaru.net.movie.appUpdateDownloaded.v2-native';
     const PAGE = 24;
 
     function currentTheme() { return document.documentElement.dataset.theme === 'light' ? 'light' : 'dark'; }
