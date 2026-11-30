@@ -47,7 +47,8 @@ body.light .card{background:#fff;box-shadow:0 1px 5px #cbd5e1}
 .fav{position:absolute;right:8px;top:8px;background:rgba(0,0,0,.65);color:#fff;border:0;border-radius:8px;width:36px;height:36px;cursor:pointer;font-size:18px}
 .more{display:block;margin:20px auto;padding:12px 22px}
 footer{padding:20px 16px;text-align:center;color:#94a3b8;font-size:13px;border-top:1px solid #253149;line-height:1.8}
-.ov{position:fixed;left:0;top:0;right:0;bottom:0;background:#000;z-index:20;display:none;flex-direction:column}
+body.playing{overflow:hidden}
+.ov{position:fixed;left:0;top:0;right:0;bottom:0;width:100vw;height:100vh;background:#000;z-index:20;display:none;flex-direction:column}
 .ov.on{display:flex}
 .ov video{width:100%;height:100%;background:#000}
 .ovbar{display:flex;gap:8px;flex-wrap:wrap;padding:10px;background:rgba(0,0,0,.78);position:absolute;top:0;left:0;right:0;z-index:2}
@@ -296,6 +297,7 @@ body.light .box input{background:#f1f5f9;border-color:#cbd5e1}
     current = list[idx]; si = 0; hlsTried = false;
     if (hls) { hls.destroy(); hls = null; }
     $('ov').className = 'ov on';
+    document.body.className = (document.body.className === 'light' ? 'light ' : '') + 'playing';
     goFullscreen();
     $('msg').style.display = 'none';
     var old = $('sources'); if (old) old.parentNode.removeChild(old);
@@ -305,6 +307,7 @@ body.light .box input{background:#f1f5f9;border-color:#cbd5e1}
   function closePlayer(){
     exitFullscreen();
     $('ov').className = 'ov';
+    document.body.className = document.body.className.replace(/\bplaying\b\s*/, '').trim();
     var v = $('video');
     v.pause(); v.removeAttribute('src'); try { v.load(); } catch(e){}
     if (hls) { hls.destroy(); hls = null; }
