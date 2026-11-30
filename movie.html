@@ -343,6 +343,12 @@ Baca AGENTS.md, CREDITS.md, LICENSE, dan NOTICE.
       display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:40px;padding-top:18px;
       border-top:1px solid var(--line-soft);font-size:11px;color:#64748b;line-height:1.8
     }
+    .visitor-counter{
+      display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;
+      border:1px solid var(--line-soft);background:rgba(148,163,184,.08);color:var(--muted);
+      font-size:11px;white-space:nowrap
+    }
+    .visitor-counter b{color:var(--txt);font-variant-numeric:tabular-nums}
 
     /* ---------- player ---------- */
     .overlay{
@@ -846,6 +852,7 @@ Baca AGENTS.md, CREDITS.md, LICENSE, dan NOTICE.
 
     <footer class="foot">
       <span>kaliwaru.net movie</span>
+      <span class="visitor-counter" id="visitorCounter" title="Dihitung sekali per pengunjung per hari">👁 Pengunjung: <b id="visitorCount">—</b></span>
       <span>© 2026 kaliwarunet.my.id — Tampilan &amp; aplikasi dilindungi hak cipta. Konten film tetap milik pemiliknya masing-masing.</span>
       <span><kbd>Space</kbd> play/pause · <kbd>←</kbd><kbd>→</kbd> film · <kbd>F</kbd> layar penuh · <kbd>M</kbd> menu utama · <kbd>Esc</kbd> tutup</span>
     </footer>
@@ -1874,9 +1881,34 @@ window.KALIWARU_VOD_PLAYLIST = "#EXTM3U url=\"\"\n\n\n##########################
       });
     }
 
+    function initVisitorCounter() {
+      const el = $('visitorCount');
+      if (!el) return;
+      const CACHE_KEY = 'kaliwaru.net.movie.visitorCount';
+      const ENDPOINT = 'https://tallywire.cronpulse.workers.dev/hit/ns-2abf2108bbee/movie-visits?unique=1';
+      try {
+        const cached = localStorage.getItem(CACHE_KEY);
+        if (cached) el.textContent = cached;
+      } catch (_) {}
+      if (!/^https?:$/.test(location.protocol)) return;
+      fetch(ENDPOINT, { cache: 'no-store' })
+        .then(r => r.ok ? r.json() : Promise.reject(new Error('HTTP ' + r.status)))
+        .then(data => {
+          const value = Number(data && data.value);
+          if (!Number.isFinite(value)) return;
+          el.textContent = String(value);
+          try { localStorage.setItem(CACHE_KEY, String(value)); } catch (_) {}
+        })
+        .catch(() => {
+          const box = $('visitorCounter');
+          if (box) box.title = 'Counter sementara tidak tersedia';
+        });
+    }
+
     const raw = window.KALIWARU_VOD_PLAYLIST || '';
     state.all = parseM3U(raw);
     bind();
+    initVisitorCounter();
     if (!state.all.length) {
       $('heroDesc').textContent = 'Playlist tidak termuat. Pastikan data playlist tersedia di halaman ini.';
       toast('Gagal memuat playlist VOD');
