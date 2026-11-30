@@ -10,7 +10,7 @@ Baca AGENTS.md, CREDITS.md, LICENSE, dan NOTICE.
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#082644" />
+  <meta name="theme-color" content="#ffffff" />
   <meta name="description" content="Pembayaran tagihan WiFi kaliwaru.net via QRIS, Transfer SeaBank, BRI, DANA, atau tunai. Konfirmasi pembayaran langsung ke admin WhatsApp.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23093154'/%3E%3Cpath d='M12 26a30 30 0 0 1 40 0M20 35a19 19 0 0 1 24 0M28 44a8 8 0 0 1 8 0' fill='none' stroke='%2338bdf8' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='53' r='4' fill='%234ade80'/%3E%3C/svg%3E">
   <title>Pembayaran Tagihan WiFi — kaliwaru.net</title>
@@ -41,69 +41,40 @@ Baca AGENTS.md, CREDITS.md, LICENSE, dan NOTICE.
   </script>
 
   <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
     /* ============================================================
-       1. VARIABEL & TEMA
+       1. VARIABEL & TEMA — selaras dengan halaman utama
        ============================================================ */
     :root {
       color-scheme: light;
 
-      --navy: #0d3b66;
-      --navy-text: #0d3b66;
-      --cyan: #29b6f6;
-      --cyan-light: #e1f5fe;
-      --cyan-border: #bae6fd;
-      --header-start: #082644;
-      --header-mid: #0d3b66;
-      --header-end: #155a96;
+      --navy: #2563eb;
+      --navy-text: #1d4ed8;
+      --cyan: #0891b2;
+      --cyan-light: #eaf1ff;
+      --cyan-border: #d6e4ff;
+      --header-start: #ffffff;
+      --header-mid: #f8fbff;
+      --header-end: #eef6ff;
 
-      --bg: #f4f7fb;
-      --bg-glow: rgba(41, 182, 246, 0.1);
+      --bg: #ffffff;
+      --bg-glow: rgba(37, 99, 235, 0.05);
       --card: #ffffff;
-      --card-2: #f8fafc;
-      --tabs-bg: #f1f5f9;
+      --card-2: #f8fbff;
+      --tabs-bg: #f8fbff;
 
-      --text: #1e293b;
+      --text: #0f172a;
       --muted: #64748b;
-      --border: #e2e8f0;
+      --border: #e6ebf2;
 
-      --green: #16a34a;
-      --green-text: #166534;
-      --green-bg: #dcfce7;
+      --green: #059669;
+      --green-text: #047857;
+      --green-bg: #e7f8f1;
       --wa: #25d366;
 
-      --shadow: 0 12px 30px rgba(13, 59, 102, 0.08);
-      --ring: 0 0 0 3px rgba(41, 182, 246, 0.4);
-    }
-
-    [data-theme="dark"] {
-      color-scheme: dark;
-
-      --navy: #7dd3fc;
-      --navy-text: #7dd3fc;
-      --cyan: #38bdf8;
-      --cyan-light: rgba(56, 189, 248, 0.14);
-      --cyan-border: rgba(56, 189, 248, 0.35);
-      --header-start: #061426;
-      --header-mid: #0a2743;
-      --header-end: #0d3f66;
-
-      --bg: #0b1220;
-      --bg-glow: rgba(56, 189, 248, 0.08);
-      --card: #131f33;
-      --card-2: #17253c;
-      --tabs-bg: #0f1b2d;
-
-      --text: #e2e8f0;
-      --muted: #9aabc2;
-      --border: #24344d;
-
-      --green: #22c55e;
-      --green-text: #86efac;
-      --green-bg: rgba(74, 222, 128, 0.14);
-      --wa: #25d366;
-
-      --shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
-      --ring: 0 0 0 3px rgba(56, 189, 248, 0.45);
+      --shadow: 0 12px 36px rgba(15, 23, 42, 0.07);
+      --ring: 0 0 0 3px rgba(37, 99, 235, 0.18);
     }
 
     /* ============================================================
@@ -123,7 +94,7 @@ Baca AGENTS.md, CREDITS.md, LICENSE, dan NOTICE.
       flex-direction: column;
       align-items: center;
       padding: 16px 14px 26px;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-family: Inter, "Segoe UI", system-ui, -apple-system, sans-serif;
       font-size: 15px;
       line-height: 1.5;
       color: var(--text);
@@ -188,34 +159,19 @@ Baca AGENTS.md, CREDITS.md, LICENSE, dan NOTICE.
     .back-link:hover { transform: translateY(-1px); border-color: var(--cyan); }
     .back-link:active { transform: scale(0.98); }
 
-    .theme-btn {
-      flex: 0 0 auto;
-      width: 42px;
-      height: 42px;
-      display: grid;
-      place-items: center;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--text);
-      font-size: 1rem;
-      box-shadow: var(--shadow);
-      transition: transform 0.16s ease;
-    }
-    .theme-btn:hover { transform: translateY(-1px); }
-    .theme-btn:active { transform: scale(0.95); }
-
     /* ============================================================
        4. HEADER
        ============================================================ */
     .header {
       position: relative;
       overflow: hidden;
-      color: #fff;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-bottom: 0;
       border-radius: 20px 20px 0 0;
       padding: 26px 20px 28px;
       text-align: center;
-      background: linear-gradient(135deg, var(--header-start) 0%, var(--header-mid) 65%, var(--header-end) 100%);
+      background: linear-gradient(135deg, var(--header-start) 0%, var(--header-mid) 55%, var(--header-end) 100%);
     }
 
     .header::after {
@@ -223,7 +179,7 @@ Baca AGENTS.md, CREDITS.md, LICENSE, dan NOTICE.
       position: absolute;
       width: 190px;
       height: 190px;
-      background: radial-gradient(circle, rgba(41, 182, 246, 0.25) 0%, transparent 70%);
+      background: radial-gradient(circle, rgba(37, 99, 235, 0.12) 0%, transparent 70%);
       top: -60px;
       right: -40px;
       border-radius: 50%;
@@ -235,25 +191,23 @@ Baca AGENTS.md, CREDITS.md, LICENSE, dan NOTICE.
       display: inline-flex;
       align-items: center;
       gap: 10px;
-      background: rgba(255, 255, 255, 0.1);
-      border: 1px solid rgba(41, 182, 246, 0.35);
+      background: var(--cyan-light);
+      border: 1px solid var(--cyan-border);
       padding: 8px 18px;
       border-radius: 999px;
       margin-bottom: 14px;
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
-      -webkit-backdrop-filter: blur(4px);
-      backdrop-filter: blur(4px);
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
     }
 
     .brand-icon {
       width: 28px;
       height: 28px;
-      background: linear-gradient(135deg, #38bdf8, #0284c7);
+      background: linear-gradient(135deg, #2563eb, #0e7490);
       border-radius: 50%;
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 0 12px rgba(41, 182, 246, 0.6);
+      box-shadow: 0 4px 10px rgba(37, 99, 235, 0.24);
       flex-shrink: 0;
     }
     .brand-icon svg {
@@ -270,10 +224,10 @@ Baca AGENTS.md, CREDITS.md, LICENSE, dan NOTICE.
       font-size: 19px;
       font-weight: 900;
       letter-spacing: -0.3px;
-      color: #fff;
+      color: var(--text);
       line-height: 1;
     }
-    .brand-text span { color: var(--cyan); font-weight: 800; }
+    .brand-text span { color: var(--navy); font-weight: 800; }
 
     .header h1 {
       font-size: clamp(1.1rem, 5vw, 1.32rem);
@@ -283,7 +237,7 @@ Baca AGENTS.md, CREDITS.md, LICENSE, dan NOTICE.
     }
     .header p {
       font-size: 13.5px;
-      color: #cbd5e1;
+      color: var(--muted);
       line-height: 1.45;
       max-width: 40ch;
       margin-inline: auto;
@@ -296,9 +250,9 @@ Baca AGENTS.md, CREDITS.md, LICENSE, dan NOTICE.
       border-radius: 999px;
       font-size: 0.7rem;
       font-weight: 700;
-      color: #d1fae5;
-      background: rgba(16, 185, 129, 0.16);
-      border: 1px solid rgba(167, 243, 208, 0.3);
+      color: var(--green-text);
+      background: var(--green-bg);
+      border: 1px solid #bfe8d5;
     }
 
     /* ============================================================
@@ -366,9 +320,9 @@ Baca AGENTS.md, CREDITS.md, LICENSE, dan NOTICE.
     }
     .tab-btn:hover { color: var(--navy-text); }
     .tab-btn.active {
-      background: var(--card);
+      background: linear-gradient(135deg, #eaf1ff, #ecfeff);
       color: var(--navy-text);
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.1);
     }
 
     .tab-content { display: none; }
@@ -544,8 +498,6 @@ Baca AGENTS.md, CREDITS.md, LICENSE, dan NOTICE.
       border-color: var(--green);
       color: #fff;
     }
-    [data-theme="dark"] .copy-btn:hover { color: #062033; }
-
     /* Konfirmasi */
     .confirm-section {
       border-top: 1px solid var(--border);
@@ -618,7 +570,7 @@ Baca AGENTS.md, CREDITS.md, LICENSE, dan NOTICE.
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.88);
+      background: rgba(15, 23, 42, 0.55);
       z-index: 99999;
       align-items: center;
       justify-content: center;
@@ -651,8 +603,6 @@ Baca AGENTS.md, CREDITS.md, LICENSE, dan NOTICE.
       font-weight: 700;
       cursor: pointer;
     }
-    [data-theme="dark"] .modal-close { color: #062033; }
-
     .toast {
       position: fixed;
       left: 50%;
@@ -691,7 +641,6 @@ Baca AGENTS.md, CREDITS.md, LICENSE, dan NOTICE.
         <span aria-hidden="true">←</span>
         <span>Kembali ke kaliwarunet.my.id</span>
       </a>
-      <button type="button" class="theme-btn" id="themeToggle" aria-label="Aktifkan mode gelap" aria-pressed="false" title="Ganti tema">🌙</button>
     </div>
 
     <!-- ===================== HEADER ===================== -->
@@ -867,36 +816,6 @@ Baca AGENTS.md, CREDITS.md, LICENSE, dan NOTICE.
         clearTimeout(toastTimer);
         toastTimer = setTimeout(function () { toastEl.classList.remove("show"); }, 2600);
       }
-
-      /* ---------- Tema (sama seperti halaman utama) ---------- */
-      var root = document.documentElement;
-      var themeBtn = document.getElementById("themeToggle");
-      var savedTheme = null;
-      try { savedTheme = localStorage.getItem("kw-theme"); } catch (e) {}
-
-      if (savedTheme === "dark" || savedTheme === "light") {
-        root.dataset.theme = savedTheme;
-      } else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
-        root.dataset.theme = "dark";
-      }
-
-      function syncTheme() {
-        var dark = root.dataset.theme === "dark";
-        themeBtn.textContent = dark ? "☀️" : "🌙";
-        themeBtn.setAttribute("aria-pressed", String(dark));
-        themeBtn.setAttribute("aria-label", dark ? "Aktifkan mode terang" : "Aktifkan mode gelap");
-        var meta = document.querySelector('meta[name="theme-color"]');
-        if (meta) meta.setAttribute("content", dark ? "#061426" : "#082644");
-      }
-      syncTheme();
-
-      themeBtn.addEventListener("click", function () {
-        var next = root.dataset.theme === "dark" ? "light" : "dark";
-        root.dataset.theme = next;
-        try { localStorage.setItem("kw-theme", next); } catch (e) {}
-        syncTheme();
-        showToast(next === "dark" ? "Mode gelap aktif" : "Mode terang aktif");
-      });
 
       /* ---------- Tabs ---------- */
       var tabBtns = Array.prototype.slice.call(document.querySelectorAll(".tab-btn"));
