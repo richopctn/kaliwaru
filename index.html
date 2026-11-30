@@ -50,37 +50,46 @@ Baca AGENTS.md, CREDITS.md, LICENSE, dan NOTICE.
     :root {
       color-scheme: light;
 
-      --primary: #0f4c81;
-      --primary-dark: #093154;
-      --primary-soft: #e0f2fe;
-      --accent: #0ea5e9;
-      --accent-2: #38bdf8;
-      --success: #16a34a;
-      --success-text: #166534;
-      --success-solid: #166534;
-      --success-soft: #dcfce7;
+      /* Palet selaras dengan billing Kaliwarunet */
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --primary-soft: #eaf1ff;
+      --accent: #06b6d4;
+      --accent-2: #22d3ee;
+      --success: #059669;
+      --success-text: #047857;
+      --success-solid: #059669;
+      --success-soft: #e7f8f1;
       --warning: #d97706;
+      --warning-soft: #fef3e2;
+      --purple: #7c3aed;
+      --purple-soft: #f3edff;
+      --indigo: #4f46e5;
+      --indigo-soft: #ecebff;
+      --rose: #e11d48;
+      --rose-soft: #ffe9ef;
 
-      --hero-start: #093154;
-      --hero-end: #0f4c81;
+      --hero-start: #1d4ed8;
+      --hero-end: #0e7490;
 
-      --bg: #f1f5f9;
-      --bg-glow-1: rgba(14, 165, 233, 0.12);
-      --bg-glow-2: rgba(34, 197, 94, 0.09);
+      --bg: #f5f8fc;
+      --bg-glow-1: rgba(37, 99, 235, 0.14);
+      --bg-glow-2: rgba(6, 182, 212, 0.12);
       --card: #ffffff;
       --card-2: #f8fafc;
-      --text: #1e293b;
+      --text: #172033;
       --muted: #64748b;
       --faint: #94a3b8;
-      --border: #e2e8f0;
+      --border: #e6ebf2;
 
-      --shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
-      --shadow-hover: 0 18px 38px rgba(15, 76, 129, 0.13);
-      --shadow-hero: 0 16px 36px rgba(9, 49, 84, 0.22);
+      --shadow: 0 10px 30px rgba(15, 23, 42, 0.07);
+      --shadow-hover: 0 16px 34px rgba(15, 23, 42, 0.12);
+      --shadow-hero: 0 18px 40px rgba(29, 78, 216, 0.28);
 
-      --radius: 20px;
-      --radius-sm: 13px;
-      --ring: 0 0 0 3px rgba(56, 189, 248, 0.35);
+      --radius: 16px;
+      --radius-sm: 12px;
+      --ring: 0 0 0 3px rgba(37, 99, 235, 0.16);
+      --button-bg: linear-gradient(135deg, #2563eb, #0e7490);
 
       /* Lebar konten: mobile dulu, melebar otomatis di layar besar */
       --content-width: 680px;
@@ -89,34 +98,41 @@ Baca AGENTS.md, CREDITS.md, LICENSE, dan NOTICE.
     [data-theme="dark"] {
       color-scheme: dark;
 
-      --primary: #38bdf8;
-      --primary-dark: #7dd3fc;
-      --primary-soft: rgba(56, 189, 248, 0.14);
+      --primary: #60a5fa;
+      --primary-dark: #93c5fd;
+      --primary-soft: rgba(96, 165, 250, 0.14);
       --accent: #22d3ee;
-      --accent-2: #7dd3fc;
-      --success: #4ade80;
-      --success-text: #86efac;
-      --success-solid: #15803d;
-      --success-soft: rgba(74, 222, 128, 0.14);
+      --accent-2: #67e8f9;
+      --success: #34d399;
+      --success-text: #6ee7b7;
+      --success-solid: #047857;
+      --success-soft: rgba(52, 211, 153, 0.14);
       --warning: #fbbf24;
+      --warning-soft: rgba(251, 191, 36, 0.14);
+      --purple: #a78bfa;
+      --purple-soft: rgba(167, 139, 250, 0.14);
+      --indigo: #818cf8;
+      --indigo-soft: rgba(129, 140, 248, 0.14);
+      --rose: #fb7185;
+      --rose-soft: rgba(251, 113, 133, 0.14);
 
-      --hero-start: #061426;
-      --hero-end: #0b2b47;
+      --hero-start: #0b1b39;
+      --hero-end: #0e3b5c;
 
       --bg: #0b1220;
-      --bg-glow-1: rgba(56, 189, 248, 0.10);
-      --bg-glow-2: rgba(74, 222, 128, 0.07);
-      --card: #131f33;
-      --card-2: #17253c;
-      --text: #e2e8f0;
-      --muted: #9aabc2;
-      --faint: #6b7f99;
-      --border: #24344d;
+      --bg-glow-1: rgba(96, 165, 250, 0.10);
+      --bg-glow-2: rgba(34, 211, 238, 0.08);
+      --card: #111c30;
+      --card-2: #16243b;
+      --text: #e6edf7;
+      --muted: #94a3b8;
+      --faint: #64748b;
+      --border: #253550;
 
       --shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
-      --shadow-hover: 0 18px 38px rgba(0, 0, 0, 0.42);
+      --shadow-hover: 0 16px 34px rgba(0, 0, 0, 0.42);
       --shadow-hero: 0 18px 40px rgba(0, 0, 0, 0.5);
-      --ring: 0 0 0 3px rgba(56, 189, 248, 0.45);
+      --ring: 0 0 0 3px rgba(96, 165, 250, 0.35);
     }
 
     /* ============================================================
@@ -136,7 +152,7 @@ Baca AGENTS.md, CREDITS.md, LICENSE, dan NOTICE.
     body {
       min-height: 100vh;
       padding-bottom: 92px;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-family: Inter, "Segoe UI", system-ui, -apple-system, sans-serif;
       font-size: 15px;
       line-height: 1.55;
       color: var(--text);
@@ -153,6 +169,38 @@ Baca AGENTS.md, CREDITS.md, LICENSE, dan NOTICE.
     button, input { font: inherit; }
     button { cursor: pointer; }
     svg { display: block; }
+
+    /* Ikon garis (sprite) + aksi warna */
+    .ic {
+      width: 18px;
+      height: 18px;
+      flex: 0 0 auto;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .ic use { fill: none; stroke: currentColor; }
+    .ic-sm { width: 14px; height: 14px; }
+
+    .live-dot {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #34d399;
+      box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.2);
+      animation: blink 1.8s ease-in-out infinite;
+    }
+
+    .tone-blue { --tone: var(--primary); --tone-soft: var(--primary-soft); }
+    .tone-cyan { --tone: var(--accent); --tone-soft: color-mix(in srgb, var(--accent) 12%, transparent); }
+    .tone-green { --tone: var(--success); --tone-soft: var(--success-soft); }
+    .tone-purple { --tone: var(--purple); --tone-soft: var(--purple-soft); }
+    .tone-indigo { --tone: var(--indigo); --tone-soft: var(--indigo-soft); }
+    .tone-amber { --tone: var(--warning); --tone-soft: var(--warning-soft); }
+    .tone-rose { --tone: var(--rose); --tone-soft: var(--rose-soft); }
 
     :focus-visible {
       outline: 2px solid var(--accent-2);
@@ -223,10 +271,26 @@ Baca AGENTS.md, CREDITS.md, LICENSE, dan NOTICE.
       background: linear-gradient(135deg, var(--primary-dark), var(--accent));
       color: #fff;
       font-size: 0.95rem;
-      box-shadow: 0 4px 10px rgba(14, 165, 233, 0.3);
+      box-shadow: 0 4px 10px rgba(37, 99, 235, 0.3);
     }
+    .mini-logo .ic { width: 17px; height: 17px; }
 
     .mini-brand span { color: var(--primary); }
+
+    .topbar-live {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-left: 10px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: var(--success-soft);
+      color: var(--success-text);
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+      white-space: nowrap;
+    }
 
     .topnav {
       display: flex;
@@ -240,17 +304,17 @@ Baca AGENTS.md, CREDITS.md, LICENSE, dan NOTICE.
 
     .topnav a {
       font-size: 0.78rem;
-      font-weight: 600;
+      font-weight: 650;
       color: var(--muted);
       text-decoration: none;
-      padding: 7px 9px;
-      border-radius: 9px;
+      padding: 7px 10px;
+      border-radius: 999px;
       white-space: nowrap;
       transition: color 0.18s ease, background 0.18s ease;
     }
     .topnav a:hover,
     .topnav a.active {
-      color: var(--primary);
+      color: var(--primary-dark);
       background: var(--primary-soft);
     }
 
@@ -260,14 +324,14 @@ Baca AGENTS.md, CREDITS.md, LICENSE, dan NOTICE.
       height: 36px;
       display: grid;
       place-items: center;
-      border: 1px solid var(--border);
+      border: 1px solid transparent;
       border-radius: 11px;
-      background: var(--card-2);
-      color: var(--text);
+      background: var(--primary-soft);
+      color: var(--primary-dark);
       font-size: 1rem;
       transition: transform 0.16s ease, border-color 0.16s ease;
     }
-    .icon-btn:hover { transform: translateY(-1px); border-color: var(--accent-2); }
+    .icon-btn:hover { transform: translateY(-1px); border-color: var(--primary); }
     .icon-btn:active { transform: scale(0.94); }
 
     /* ============================================================
@@ -281,34 +345,38 @@ Baca AGENTS.md, CREDITS.md, LICENSE, dan NOTICE.
       position: relative;
       overflow: hidden;
       color: #fff;
-      border-radius: 24px;
+      border-radius: 22px;
       padding: 30px 22px 24px;
       text-align: center;
-      background: linear-gradient(140deg, var(--hero-start), var(--hero-end));
+      background:
+        radial-gradient(620px 280px at 92% -12%, rgba(34, 211, 238, 0.38), transparent 60%),
+        radial-gradient(500px 280px at -5% 115%, rgba(139, 92, 246, 0.30), transparent 60%),
+        linear-gradient(135deg, var(--hero-start), var(--hero-end));
       box-shadow: var(--shadow-hero);
       margin-bottom: 14px;
     }
 
-    .hero::before,
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.16) 1px, transparent 1px);
+      background-size: 18px 18px;
+      opacity: 0.45;
+      pointer-events: none;
+      -webkit-mask-image: linear-gradient(180deg, transparent, #000 35%, transparent);
+      mask-image: linear-gradient(180deg, transparent, #000 35%, transparent);
+    }
     .hero::after {
       content: "";
       position: absolute;
+      width: 220px;
+      height: 220px;
+      right: -90px;
+      bottom: -130px;
       border-radius: 50%;
+      background: radial-gradient(circle, rgba(52, 211, 153, 0.32), transparent 68%);
       pointer-events: none;
-    }
-    .hero::before {
-      width: 260px;
-      height: 260px;
-      top: -150px;
-      left: -90px;
-      background: radial-gradient(circle, rgba(56, 189, 248, 0.38), transparent 68%);
-    }
-    .hero::after {
-      width: 230px;
-      height: 230px;
-      right: -110px;
-      bottom: -140px;
-      background: radial-gradient(circle, rgba(74, 222, 128, 0.28), transparent 68%);
     }
 
     .hero > * { position: relative; z-index: 1; }
@@ -317,37 +385,43 @@ Baca AGENTS.md, CREDITS.md, LICENSE, dan NOTICE.
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      background: rgba(255, 255, 255, 0.11);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      padding: 6px 16px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      padding: 7px 15px;
       border-radius: 999px;
-      font-size: 1.18rem;
+      font-size: 1.05rem;
       font-weight: 800;
-      letter-spacing: -0.4px;
-      margin-bottom: 9px;
+      letter-spacing: -0.3px;
+      margin-bottom: 10px;
+      backdrop-filter: blur(8px);
     }
-    .brand-badge span { color: #7dd3fc; }
+    .brand-badge span { color: #93c5fd; }
 
     .sub-corp {
-      font-size: 0.74rem;
-      color: #bae6fd;
-      letter-spacing: 0.5px;
+      display: inline-block;
+      font-size: 0.66rem;
+      color: #bfdbfe;
+      letter-spacing: 1.1px;
       text-transform: uppercase;
-      font-weight: 600;
-      margin-bottom: 16px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      margin-bottom: 14px;
     }
 
     .hero h1 {
-      font-size: clamp(1.28rem, 5vw, 1.65rem);
-      font-weight: 750;
-      letter-spacing: -0.4px;
+      font-size: clamp(1.32rem, 5vw, 1.75rem);
+      font-weight: 800;
+      letter-spacing: -0.5px;
       line-height: 1.2;
       margin-bottom: 8px;
     }
 
     .hero p {
       font-size: 0.86rem;
-      color: #dbeafe;
+      color: #e0e7ff;
       max-width: 52ch;
       margin-inline: auto;
     }
@@ -356,19 +430,24 @@ Baca AGENTS.md, CREDITS.md, LICENSE, dan NOTICE.
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 7px;
+      gap: 8px;
       margin-top: 18px;
     }
 
     .hero-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       font-size: 0.7rem;
-      font-weight: 600;
-      padding: 5px 10px;
+      font-weight: 650;
+      padding: 6px 11px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.1);
-      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.11);
+      border: 1px solid rgba(255, 255, 255, 0.18);
       color: #e0f2fe;
+      backdrop-filter: blur(6px);
     }
+    .hero-chip .ic { width: 14px; height: 14px; color: #a5f3fc; }
 
     /* Statistik ringkas */
     .stat-strip {
@@ -379,24 +458,48 @@ Baca AGENTS.md, CREDITS.md, LICENSE, dan NOTICE.
     }
 
     .stat {
+      position: relative;
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: var(--radius-sm);
-      padding: 11px 6px;
+      padding: 13px 8px 11px;
       text-align: center;
       box-shadow: var(--shadow);
+      overflow: hidden;
     }
+    .stat::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto;
+      height: 3px;
+      background: var(--tone, var(--primary));
+      opacity: 0.85;
+    }
+    .stat-ic {
+      width: 30px;
+      height: 30px;
+      display: grid;
+      place-items: center;
+      margin: 0 auto 7px;
+      border-radius: 9px;
+      background: var(--tone-soft, var(--primary-soft));
+      color: var(--tone, var(--primary));
+    }
+    .stat-ic .ic { width: 16px; height: 16px; }
     .stat b {
       display: block;
-      font-size: 1.12rem;
+      font-size: 1.18rem;
       line-height: 1.1;
-      color: var(--primary);
+      color: var(--tone, var(--primary));
       font-variant-numeric: tabular-nums;
+      letter-spacing: -0.3px;
     }
     .stat small {
+      display: block;
+      margin-top: 3px;
       font-size: 0.66rem;
       color: var(--muted);
-      font-weight: 600;
+      font-weight: 650;
     }
 
     /* ============================================================
@@ -410,38 +513,47 @@ Baca AGENTS.md, CREDITS.md, LICENSE, dan NOTICE.
     }
 
     .btn-nav {
+      position: relative;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
+      gap: 4px;
+      overflow: hidden;
       text-decoration: none;
-      padding: 15px 12px;
+      padding: 16px 12px;
       border-radius: 16px;
-      font-weight: 700;
+      font-weight: 750;
       font-size: 0.9rem;
       text-align: center;
+      color: #fff;
+      box-shadow: 0 10px 22px rgba(15, 23, 42, 0.14);
       transition: transform 0.16s ease, box-shadow 0.16s ease, filter 0.16s ease;
     }
-    .btn-nav:hover { transform: translateY(-2px); box-shadow: var(--shadow-hover); }
+    .btn-nav::after {
+      content: "";
+      position: absolute;
+      width: 130px;
+      height: 130px;
+      right: -55px;
+      top: -70px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.16);
+      pointer-events: none;
+    }
+    .btn-nav > * { position: relative; z-index: 1; }
+    .btn-nav:hover { transform: translateY(-2px); box-shadow: var(--shadow-hover); filter: saturate(1.08); }
     .btn-nav:active { transform: scale(0.98); }
-
-    .btn-pay {
-      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-      color: #fff;
-      box-shadow: 0 8px 18px rgba(15, 76, 129, 0.24);
-    }
-    .btn-wa {
-      background: var(--card);
-      color: var(--success-text);
-      border: 1.5px solid color-mix(in srgb, var(--success) 35%, var(--border));
-      box-shadow: var(--shadow);
-    }
+    .btn-nav .ic { width: 22px; height: 22px; }
     .btn-nav small {
-      font-weight: 500;
+      font-weight: 550;
       font-size: 0.72rem;
-      opacity: 0.88;
-      margin-top: 3px;
+      opacity: 0.86;
+      margin-top: 2px;
     }
+
+    .btn-pay { background: var(--button-bg); }
+    .btn-wa { background: linear-gradient(135deg, #059669, #0f9d78); }
 
     .quick-row {
       display: flex;
@@ -454,17 +566,19 @@ Baca AGENTS.md, CREDITS.md, LICENSE, dan NOTICE.
       align-items: center;
       justify-content: center;
       gap: 6px;
-      padding: 9px 8px;
+      padding: 10px 8px;
       border-radius: 11px;
-      border: 1px dashed var(--border);
-      background: transparent;
+      border: 1px solid var(--border);
+      background: var(--card);
       color: var(--muted);
       font-size: 0.75rem;
-      font-weight: 600;
+      font-weight: 650;
       text-decoration: none;
-      transition: color 0.16s ease, border-color 0.16s ease;
+      box-shadow: var(--shadow);
+      transition: color 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
     }
-    .quick-link:hover { color: var(--primary); border-color: var(--accent-2); }
+    .quick-link .ic { width: 15px; height: 15px; color: var(--primary); }
+    .quick-link:hover { color: var(--primary-dark); border-color: var(--primary); transform: translateY(-1px); }
 
     /* ============================================================
        6. CARD & BAGIAN UMUM
@@ -497,7 +611,16 @@ Baca AGENTS.md, CREDITS.md, LICENSE, dan NOTICE.
       font-weight: 750;
       letter-spacing: -0.2px;
     }
-    .card-title .emoji { font-size: 1.12rem; }
+    .card-title .emoji {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--primary-soft), color-mix(in srgb, var(--accent) 14%, transparent));
+      font-size: 1rem;
+      box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--primary) 12%, transparent);
+    }
 
     .section-sub {
       font-size: 0.8rem;
@@ -506,13 +629,24 @@ Baca AGENTS.md, CREDITS.md, LICENSE, dan NOTICE.
 
     .status-pill {
       flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       font-size: 0.72rem;
-      font-weight: 700;
+      font-weight: 750;
       padding: 5px 10px;
       border-radius: 999px;
       background: var(--primary-soft);
-      color: var(--primary);
+      color: var(--primary-dark);
       white-space: nowrap;
+    }
+    .status-pill::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+      box-shadow: 0 0 0 3px color-mix(in srgb, currentColor 16%, transparent);
     }
     .status-pill.green {
       background: var(--success-soft);
@@ -751,6 +885,8 @@ Baca AGENTS.md, CREDITS.md, LICENSE, dan NOTICE.
     }
 
     .plan-card {
+      --tone: var(--primary);
+      --tone-soft: var(--primary-soft);
       position: relative;
       display: flex;
       flex-direction: column;
@@ -762,6 +898,19 @@ Baca AGENTS.md, CREDITS.md, LICENSE, dan NOTICE.
       box-shadow: var(--shadow);
       transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
+    .plan-card:nth-child(1) { --tone: var(--primary); --tone-soft: var(--primary-soft); }
+    .plan-card:nth-child(2) { --tone: var(--indigo); --tone-soft: var(--indigo-soft); }
+    .plan-card:nth-child(3) { --tone: var(--warning); --tone-soft: var(--warning-soft); }
+    .plan-card::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto;
+      height: 4px;
+      border-radius: 17px 17px 0 0;
+      background: var(--tone);
+      opacity: 0.9;
+    }
+    .plan-card:hover { border-color: color-mix(in srgb, var(--tone) 40%, var(--border)); }
     .plan-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-hover); }
     .plan-card.selected {
       border-color: var(--success);
@@ -793,16 +942,16 @@ Baca AGENTS.md, CREDITS.md, LICENSE, dan NOTICE.
     .plan-name { font-weight: 750; font-size: 0.95rem; }
     .plan-speed {
       font-size: 0.7rem;
-      font-weight: 700;
-      color: var(--primary);
-      background: var(--primary-soft);
+      font-weight: 750;
+      color: var(--tone);
+      background: var(--tone-soft);
       padding: 3px 8px;
       border-radius: 999px;
     }
     .plan-price {
       font-size: 1.5rem;
       font-weight: 800;
-      color: var(--primary-dark);
+      color: var(--tone);
       letter-spacing: -0.6px;
       line-height: 1.1;
     }
@@ -840,7 +989,7 @@ Baca AGENTS.md, CREDITS.md, LICENSE, dan NOTICE.
       font-size: 0.82rem;
       transition: background 0.18s ease, color 0.18s ease, transform 0.16s ease;
     }
-    .plan-btn:hover { background: var(--primary); color: #fff; transform: translateY(-1px); }
+    .plan-btn:hover { background: var(--tone); color: #fff; transform: translateY(-1px); }
     .plan-card.selected .plan-btn { background: var(--success-solid); border-color: var(--success-solid); color: #fff; }
 
     @media (min-width: 560px) {
@@ -877,13 +1026,17 @@ Baca AGENTS.md, CREDITS.md, LICENSE, dan NOTICE.
       display: grid;
       place-items: center;
       border-radius: 12px;
-      background: var(--primary-soft);
-      color: var(--primary);
+      background: var(--tone, var(--primary));
+      color: #fff;
       font-weight: 800;
       font-size: 0.9rem;
-      border: 1px solid color-mix(in srgb, var(--accent-2) 35%, var(--border));
+      box-shadow: 0 6px 14px color-mix(in srgb, var(--tone, var(--primary)) 30%, transparent);
       z-index: 1;
     }
+    .step:nth-child(1) { --tone: var(--primary); }
+    .step:nth-child(2) { --tone: var(--accent); }
+    .step:nth-child(3) { --tone: var(--purple); }
+    .step:nth-child(4) { --tone: var(--success); }
     .step-body h3 { font-size: 0.86rem; font-weight: 750; margin-bottom: 2px; }
     .step-body p { font-size: 0.77rem; color: var(--muted); }
 
@@ -1067,15 +1220,20 @@ Baca AGENTS.md, CREDITS.md, LICENSE, dan NOTICE.
       background: var(--card-2);
       border: 1px solid var(--border);
     }
+    .feature:nth-child(1) { --tone: var(--primary); --tone-soft: var(--primary-soft); }
+    .feature:nth-child(2) { --tone: var(--success); --tone-soft: var(--success-soft); }
+    .feature:nth-child(3) { --tone: var(--rose); --tone-soft: var(--rose-soft); }
+    .feature:nth-child(4) { --tone: var(--purple); --tone-soft: var(--purple-soft); }
     .feature-icon {
       flex: 0 0 auto;
-      width: 32px;
-      height: 32px;
+      width: 34px;
+      height: 34px;
       display: grid;
       place-items: center;
       border-radius: 10px;
-      background: var(--primary-soft);
-      font-size: 0.95rem;
+      background: var(--tone-soft, var(--primary-soft));
+      box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tone, var(--primary)) 16%, transparent);
+      font-size: 0.98rem;
     }
     .feature b { display: block; font-size: 0.78rem; margin-bottom: 1px; }
     .feature small { font-size: 0.7rem; color: var(--muted); line-height: 1.4; }
@@ -1113,10 +1271,11 @@ Baca AGENTS.md, CREDITS.md, LICENSE, dan NOTICE.
       display: grid;
       place-items: center;
       border-radius: 7px;
-      background: var(--card-2);
-      color: var(--primary);
+      background: var(--button-bg);
+      color: #fff;
       font-size: 1rem;
       line-height: 1;
+      box-shadow: 0 4px 10px rgba(37, 99, 235, 0.22);
       transition: transform 0.2s ease;
     }
     details[open] summary::after { transform: rotate(45deg); }
@@ -1157,11 +1316,23 @@ Baca AGENTS.md, CREDITS.md, LICENSE, dan NOTICE.
       position: relative;
       overflow: hidden;
       border-radius: 20px;
-      padding: 24px 20px;
+      padding: 26px 20px;
       text-align: center;
       color: #fff;
-      background: linear-gradient(135deg, #0b7a54, #0f4c81);
-      box-shadow: 0 14px 30px rgba(15, 76, 129, 0.2);
+      background:
+        radial-gradient(420px 220px at 0% 0%, rgba(34, 211, 238, 0.38), transparent 60%),
+        radial-gradient(420px 220px at 100% 100%, rgba(124, 58, 237, 0.35), transparent 60%),
+        linear-gradient(135deg, #1d4ed8, #0e7490);
+      box-shadow: 0 16px 34px rgba(29, 78, 216, 0.28);
+    }
+    .cta::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.15) 1px, transparent 1px);
+      background-size: 16px 16px;
+      opacity: 0.4;
+      pointer-events: none;
     }
     .cta::after {
       content: "";
@@ -1171,8 +1342,10 @@ Baca AGENTS.md, CREDITS.md, LICENSE, dan NOTICE.
       right: -100px;
       top: -120px;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(255, 255, 255, 0.18), transparent 68%);
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.20), transparent 68%);
+      pointer-events: none;
     }
+    .cta > * { position: relative; z-index: 1; }
     .cta h2 { font-size: 1.12rem; margin-bottom: 5px; letter-spacing: -0.3px; }
     .cta p { font-size: 0.8rem; color: #d1fae5; margin-bottom: 6px; }
     .cta-plan {
@@ -1230,11 +1403,12 @@ Baca AGENTS.md, CREDITS.md, LICENSE, dan NOTICE.
       transition: transform 0.18s ease, opacity 0.18s ease;
     }
     .fab:hover { transform: translateY(-3px) scale(1.04); }
-    .fab-wa { background: #25d366; color: #fff; }
+    .fab .ic { width: 20px; height: 20px; }
+    .fab-wa { background: linear-gradient(135deg, #059669, #0f9d78); color: #fff; }
     .fab-top {
-      background: var(--card);
-      color: var(--primary);
-      border: 1px solid var(--border);
+      background: var(--button-bg);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
       opacity: 0;
       pointer-events: none;
       transform: translateY(8px);
@@ -1329,6 +1503,10 @@ Baca AGENTS.md, CREDITS.md, LICENSE, dan NOTICE.
       .cta h2 { font-size: 1.3rem; }
     }
 
+    @media (max-width: 560px) {
+      .topbar-live { display: none; }
+    }
+
     @media (max-width: 380px) {
       .topnav a:nth-child(2), .topnav a:nth-child(3) { display: none; }
       .stat b { font-size: 1rem; }
@@ -1337,15 +1515,34 @@ Baca AGENTS.md, CREDITS.md, LICENSE, dan NOTICE.
   </style>
 </head>
 <body>
+  <!-- Sprite ikon garis: dipakai bersama seluruh portal -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none" fill="none"
+       stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M2 8.5a16 16 0 0 1 20 0M5 12a11 11 0 0 1 14 0M8.5 15.5a6 6 0 0 1 7 0"/><circle cx="12" cy="19" r="1"/></symbol>
+    <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h13v4"/><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M16 13h2"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-8 8H8l-5 2 2-5a8 8 0 1 1 16-5Z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6 7-11a7 7 0 1 0-14 0c0 5 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 5 13h6l-1 9 9-12h-6l1-8Z"/></symbol>
+    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 4 2c-1 .8-1.5 1.3-1.5 2.5M12 17h.01"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+    <symbol id="i-box" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="M3 8v8l9 5 9-5V8"/></symbol>
+    <symbol id="i-signal" viewBox="0 0 24 24"><path d="M4 20v-4M9 20v-8M14 20V9M19 20V4"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5m-6 6 6-6 6 6"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  </svg>
+
   <script>document.documentElement.classList.add('js');</script>
 
   <!-- ===================== TOPBAR ===================== -->
   <header class="topbar">
     <div class="topbar-inner">
       <a class="mini-brand" href="#top" aria-label="kaliwaru.net, kembali ke atas">
-        <span class="mini-logo" aria-hidden="true">📶</span>
+        <span class="mini-logo" aria-hidden="true"><svg class="ic ic-sm"><use href="#i-wifi"/></svg></span>
         kaliwaru<span>.net</span>
       </a>
+      <span class="topbar-live"><i class="live-dot" aria-hidden="true"></i> Online</span>
 
       <nav class="topnav" aria-label="Navigasi utama">
         <a href="#cakupan">Cakupan</a>
@@ -1355,7 +1552,7 @@ Baca AGENTS.md, CREDITS.md, LICENSE, dan NOTICE.
         <a href="#faq">FAQ</a>
       </nav>
 
-      <button class="icon-btn" id="themeToggle" type="button" aria-label="Aktifkan mode gelap" aria-pressed="false" title="Ganti tema">🌙</button>
+      <button class="icon-btn" id="themeToggle" type="button" aria-label="Aktifkan mode gelap" aria-pressed="false" title="Ganti tema"><svg class="ic"><use href="#i-moon"/></svg></button>
     </div>
   </header>
 
@@ -1364,42 +1561,44 @@ Baca AGENTS.md, CREDITS.md, LICENSE, dan NOTICE.
 
       <!-- ===================== HERO ===================== -->
       <section class="hero reveal" aria-labelledby="heroTitle">
-        <div class="brand-badge">📶 kaliwaru<span>.net</span></div>
+        <div class="brand-badge"><svg class="ic ic-sm"><use href="#i-wifi"/></svg> kaliwaru<span>.net</span></div>
         <div class="sub-corp">PT. Multi Teknologi Telematika</div>
         <h1 id="heroTitle">Portal Layanan Pelanggan</h1>
         <p>Koneksi Internet Fiber Optic &amp; WiFi Rumah Area Kaliwaru, Wora-wari, Nglaran, Mantren, Klesem, Karanganyar &amp; sekitarnya.</p>
         <div class="hero-chips" aria-label="Keunggulan layanan">
-          <span class="hero-chip">⚡ Fiber Optic PON</span>
-          <span class="hero-chip">🛠️ Teknisi Lokal</span>
-          <span class="hero-chip">💬 Support WhatsApp</span>
-          <span class="hero-chip">🔒 Akses HTTPS</span>
+          <span class="hero-chip"><svg class="ic"><use href="#i-bolt"/></svg> Fiber Optic PON</span>
+          <span class="hero-chip"><svg class="ic"><use href="#i-grid"/></svg> Teknisi Lokal</span>
+          <span class="hero-chip"><svg class="ic"><use href="#i-chat"/></svg> Support WhatsApp</span>
+          <span class="hero-chip"><svg class="ic"><use href="#i-shield"/></svg> Akses HTTPS</span>
         </div>
       </section>
 
       <!-- ===================== STATS ===================== -->
       <div class="stat-strip reveal" aria-label="Ringkasan jaringan">
-        <div class="stat"><b>6</b><small>Jalur ODP</small></div>
-        <div class="stat"><b>72</b><small>Total Port</small></div>
-        <div class="stat"><b>3</b><small>Cabang PON</small></div>
-        <div class="stat"><b>24/7</b><small>Support</small></div>
+        <div class="stat tone-blue"><span class="stat-ic"><svg class="ic"><use href="#i-pin"/></svg></span><b>6</b><small>Jalur ODP</small></div>
+        <div class="stat tone-cyan"><span class="stat-ic"><svg class="ic"><use href="#i-grid"/></svg></span><b>72</b><small>Total Port</small></div>
+        <div class="stat tone-purple"><span class="stat-ic"><svg class="ic"><use href="#i-signal"/></svg></span><b>3</b><small>Cabang PON</small></div>
+        <div class="stat tone-green"><span class="stat-ic"><svg class="ic"><use href="#i-shield"/></svg></span><b>24/7</b><small>Support</small></div>
       </div>
 
       <!-- ===================== AKSI CEPAT ===================== -->
       <div class="action-grid reveal">
         <a href="bayar.html" class="btn-nav btn-pay">
-          💳 Bayar Tagihan
+          <svg class="ic"><use href="#i-wallet"/></svg>
+          Bayar Tagihan
           <small>QRIS, SeaBank, BRI, DANA</small>
         </a>
         <a href="https://wa.me/6283873333027?text=Halo%20Admin%20kaliwaru.net,%20saya%20ingin%20konfirmasi%20/%20bantuan%20layanan%20WiFi." target="_blank" rel="noopener" class="btn-nav btn-wa">
-          💬 Hubungi Admin
+          <svg class="ic"><use href="#i-chat"/></svg>
+          Hubungi Admin
           <small>Konfirmasi &amp; Gangguan</small>
         </a>
       </div>
 
       <div class="quick-row reveal">
-        <a class="quick-link" href="#cakupan">📍 Cek Slot ODP</a>
-        <a class="quick-link" href="#speedtest">⚡ Uji Kecepatan</a>
-        <a class="quick-link" href="#faq">❓ Bantuan</a>
+        <a class="quick-link" href="#cakupan"><svg class="ic"><use href="#i-pin"/></svg> Cek Slot ODP</a>
+        <a class="quick-link" href="#speedtest"><svg class="ic"><use href="#i-bolt"/></svg> Uji Kecepatan</a>
+        <a class="quick-link" href="#faq"><svg class="ic"><use href="#i-help"/></svg> Bantuan</a>
       </div>
 
       <!-- ===================== CAKUPAN & ODP ===================== -->
@@ -1732,7 +1931,7 @@ Baca AGENTS.md, CREDITS.md, LICENSE, dan NOTICE.
           <h2 id="ctaTitle">Siap pasang WiFi di rumah?</h2>
           <p>Cek slot terdekat dan dapatkan jadwal pemasangan hari ini.</p>
           <div class="cta-plan" id="ctaPlan">Belum ada paket dipilih • klik paket untuk chat WhatsApp</div>
-          <a class="btn-cta" id="ctaWa" href="https://wa.me/6283873333027?text=Halo%20Admin%20kaliwaru.net,%20saya%20ingin%20cek%20slot%20dan%20jadwal%20pemasangan%20WiFi." target="_blank" rel="noopener">💬 Chat Admin Sekarang</a>
+          <a class="btn-cta" id="ctaWa" href="https://wa.me/6283873333027?text=Halo%20Admin%20kaliwaru.net,%20saya%20ingin%20cek%20slot%20dan%20jadwal%20pemasangan%20WiFi." target="_blank" rel="noopener"><svg class="ic"><use href="#i-chat"/></svg> Chat Admin Sekarang</a>
         </div>
       </section>
 
@@ -1752,8 +1951,8 @@ Baca AGENTS.md, CREDITS.md, LICENSE, dan NOTICE.
 
   <!-- ===================== FLOATING ===================== -->
   <div class="fab-group">
-    <button class="fab fab-top" id="backTop" type="button" aria-label="Kembali ke atas">↑</button>
-    <a class="fab fab-wa" href="https://wa.me/6283873333027?text=Halo%20Admin%20kaliwaru.net,%20saya%20butuh%20bantuan%20layanan%20WiFi." target="_blank" rel="noopener" aria-label="Hubungi admin via WhatsApp">💬</a>
+    <button class="fab fab-top" id="backTop" type="button" aria-label="Kembali ke atas"><svg class="ic"><use href="#i-up"/></svg></button>
+    <a class="fab fab-wa" href="https://wa.me/6283873333027?text=Halo%20Admin%20kaliwaru.net,%20saya%20butuh%20bantuan%20layanan%20WiFi." target="_blank" rel="noopener" aria-label="Hubungi admin via WhatsApp"><svg class="ic"><use href="#i-chat"/></svg></a>
   </div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -1785,7 +1984,9 @@ Baca AGENTS.md, CREDITS.md, LICENSE, dan NOTICE.
       function syncThemeButton() {
         if (!themeBtn) return;
         var isDark = root.dataset.theme === 'dark';
-        themeBtn.textContent = isDark ? '☀️' : '🌙';
+        themeBtn.innerHTML = isDark
+          ? '<svg class="ic"><use href="#i-sun"/></svg>'
+          : '<svg class="ic"><use href="#i-moon"/></svg>';
         themeBtn.setAttribute('aria-pressed', String(isDark));
         themeBtn.setAttribute('aria-label', isDark ? 'Aktifkan mode terang' : 'Aktifkan mode gelap');
         var meta = document.querySelector('meta[name="theme-color"]');
