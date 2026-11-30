@@ -55,8 +55,14 @@ Proxy ini meneruskan manifest dan segmen, menulis ulang URL relatif, memperbaiki
 - **APK online** (`kaliwarunet-movie-online-apk`) membuka `https://kaliwarunet.my.id/movie.html` di WebView. Perubahan harus di-commit ke GitHub supaya APK ikut terbarui.
 - **APK offline** (`kaliwaru-net-movie-apk`) menyimpan pemutar di `assets/index.html`. Jika mengubah `movie.html`, samakan juga file itu lalu rebuild APK.
 
+## Kredit & hak cipta
+
+Repositori ini **bukan lisensi terbuka**. Seluruh kode dan tampilan © 2026 kaliwaru.net / [@richopctn](https://github.com/richopctn), **all rights reserved**. Dilarang mempublikasikan ulang, membuat mirror/klon, atau mereproduksi kode/tampilan ini — termasuk dengan alat otomatis atau AI — tanpa izin tertulis.
+
+Detail lengkap ada di [CREDITS.md](CREDITS.md) dan [LICENSE](LICENSE). Sumber kanonik: https://github.com/richopctn/kaliwaru · Situs resmi: https://kaliwarunet.my.id
+
 ## Catatan
 
-- `movie.html` sudah mandiri: playlist dan hls.js tertanam di dalamnya. Tidak perlu `playlist.js` maupun `hls.min.js`.
+- `movie.html` memuat playlist secara tertanam; bundle hls.js disimpan terpisah di `hls.min.js` agar bisa di-cache dan halaman lebih ringan. Tidak perlu `playlist.js`.
 - Tetap gunakan konten sesuai izin yang Anda miliki. Host stream adalah pihak ketiga.
 - Mix-content HTTPS juga bisa memblokir sumber ber-`http://`; gunakan tombol **Buka langsung** bila perlu.
