@@ -15,6 +15,7 @@ Upload **`movie.html`** ke GitHub Pages (repo → Settings → Pages → Deploy 
 - Poster dikecilkan ke ukuran `w342` dan dimuat malas (`loading="lazy"`).
 - `hls.min.js` (±414 KB) **baru dimuat saat film HLS diputar**; MP4 langsung diputar tanpa library tambahan.
 - Tombol besar, fokus via remote (← → ↑ ↓ + Enter), tema gelap default, pencarian, chip kategori, favorit, pengurutan, pemilih sumber, proxy HLS, QRIS, dan counter pengunjung terpisah (`mvi-visits`).
+- Klik kartu film langsung masuk **fullscreen** (memakai Fullscreen API bila tersedia; tetap menutup seluruh layar bila tidak tersedia).
 
 ## Kenapa sebagian film tidak bisa diputar di GitHub Pages?
 
