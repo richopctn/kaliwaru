@@ -295,7 +295,7 @@ body.light .box input{background:#f1f5f9;border-color:#cbd5e1}
   function openPlayer(idx){
     current = list[idx]; si = 0; hlsTried = false;
     if (hls) { hls.destroy(); hls = null; }
-    $('ov').className = 'on';
+    $('ov').className = 'ov on';
     goFullscreen();
     $('msg').style.display = 'none';
     var old = $('sources'); if (old) old.parentNode.removeChild(old);
@@ -304,7 +304,7 @@ body.light .box input{background:#f1f5f9;border-color:#cbd5e1}
   }
   function closePlayer(){
     exitFullscreen();
-    $('ov').className = '';
+    $('ov').className = 'ov';
     var v = $('video');
     v.pause(); v.removeAttribute('src'); try { v.load(); } catch(e){}
     if (hls) { hls.destroy(); hls = null; }
