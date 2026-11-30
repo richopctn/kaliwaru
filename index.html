@@ -277,21 +277,6 @@ Baca AGENTS.md, CREDITS.md, LICENSE, dan NOTICE.
 
     .mini-brand span { color: var(--primary); }
 
-    .topbar-live {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      margin-left: 10px;
-      padding: 4px 9px;
-      border-radius: 999px;
-      background: var(--success-soft);
-      color: var(--success-text);
-      font-size: 0.68rem;
-      font-weight: 800;
-      letter-spacing: 0.2px;
-      white-space: nowrap;
-    }
-
     .topnav {
       display: flex;
       align-items: center;
@@ -554,31 +539,6 @@ Baca AGENTS.md, CREDITS.md, LICENSE, dan NOTICE.
 
     .btn-pay { background: var(--button-bg); }
     .btn-wa { background: linear-gradient(135deg, #059669, #0f9d78); }
-
-    .quick-row {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 22px;
-    }
-    .quick-link {
-      flex: 1;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      padding: 10px 8px;
-      border-radius: 11px;
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--muted);
-      font-size: 0.75rem;
-      font-weight: 650;
-      text-decoration: none;
-      box-shadow: var(--shadow);
-      transition: color 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
-    }
-    .quick-link .ic { width: 15px; height: 15px; color: var(--primary); }
-    .quick-link:hover { color: var(--primary-dark); border-color: var(--primary); transform: translateY(-1px); }
 
     /* ============================================================
        6. CARD & BAGIAN UMUM
@@ -1503,12 +1463,7 @@ Baca AGENTS.md, CREDITS.md, LICENSE, dan NOTICE.
       .cta h2 { font-size: 1.3rem; }
     }
 
-    @media (max-width: 560px) {
-      .topbar-live { display: none; }
-    }
-
     @media (max-width: 380px) {
-      .topnav a:nth-child(2), .topnav a:nth-child(3) { display: none; }
       .stat b { font-size: 1rem; }
       .feature-grid { grid-template-columns: 1fr; }
     }
@@ -1542,14 +1497,11 @@ Baca AGENTS.md, CREDITS.md, LICENSE, dan NOTICE.
         <span class="mini-logo" aria-hidden="true"><svg class="ic ic-sm"><use href="#i-wifi"/></svg></span>
         kaliwaru<span>.net</span>
       </a>
-      <span class="topbar-live"><i class="live-dot" aria-hidden="true"></i> Online</span>
 
       <nav class="topnav" aria-label="Navigasi utama">
         <a href="#cakupan">Cakupan</a>
         <a href="#paket">Paket</a>
-        <a href="#pasang">Cara Pasang</a>
-        <a href="#speedtest">Speedtest</a>
-        <a href="#faq">FAQ</a>
+        <a href="#faq">Bantuan</a>
       </nav>
 
       <button class="icon-btn" id="themeToggle" type="button" aria-label="Aktifkan mode gelap" aria-pressed="false" title="Ganti tema"><svg class="ic"><use href="#i-moon"/></svg></button>
@@ -1593,12 +1545,6 @@ Baca AGENTS.md, CREDITS.md, LICENSE, dan NOTICE.
           Hubungi Admin
           <small>Konfirmasi &amp; Gangguan</small>
         </a>
-      </div>
-
-      <div class="quick-row reveal">
-        <a class="quick-link" href="#cakupan"><svg class="ic"><use href="#i-pin"/></svg> Cek Slot ODP</a>
-        <a class="quick-link" href="#speedtest"><svg class="ic"><use href="#i-bolt"/></svg> Uji Kecepatan</a>
-        <a class="quick-link" href="#faq"><svg class="ic"><use href="#i-help"/></svg> Bantuan</a>
       </div>
 
       <!-- ===================== CAKUPAN & ODP ===================== -->
@@ -1939,9 +1885,7 @@ Baca AGENTS.md, CREDITS.md, LICENSE, dan NOTICE.
         <div class="footer-links">
           <a href="#cakupan">Cakupan</a>
           <a href="#paket">Paket</a>
-          <a href="#speedtest">Speedtest</a>
-          <a href="#faq">FAQ</a>
-          <a href="bayar.html">Bayar</a>
+          <a href="#faq">Bantuan</a>
         </div>
         <div>&copy; <span id="year">2026</span> kaliwaru.net &bull; PT. Multi Teknologi Telematika</div>
         <div style="margin-top:3px;font-size:0.7rem">Dibuat untuk pelanggan Kaliwaru &amp; sekitarnya, Pacitan.</div>
