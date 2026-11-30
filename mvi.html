@@ -74,6 +74,8 @@ body.light .box input{background:#f1f5f9;border-color:#cbd5e1}
   <div class="actions">
     <button class="btn" id="theme" aria-label="Ganti tema">☾</button>
     <button class="btn" id="favTop">♡ Favorit</button>
+    <button class="btn" id="scrollUp" aria-label="Gulir ke atas">▲</button>
+    <button class="btn" id="scrollDown" aria-label="Gulir ke bawah">▼ Gulir</button>
     <button class="btn" id="about" aria-label="Tentang">ⓘ</button>
   </div>
 </header>
@@ -262,10 +264,27 @@ body.light .box input{background:#f1f5f9;border-color:#cbd5e1}
     if (!c) return 1;
     return Math.max(1, Math.round(g.clientWidth / c.offsetWidth));
   }
+  function scrollPage(d){
+    var h = window.innerHeight || document.documentElement.clientHeight || 600;
+    var step = Math.max(200, Math.round(h * 0.8)) * d;
+    if (window.scrollBy) window.scrollBy(0, step);
+    else window.scrollTo(0, (window.pageYOffset || document.documentElement.scrollTop || 0) + step);
+  }
   function move(d){
-    var cards = $('grid').querySelectorAll('.card'), a = document.activeElement, i = -1, j;
+    var cards = $('grid').querySelectorAll('.card'), a = document.activeElement, i = -1, j, top, view;
     if (!cards.length) return;
     for (j = 0; j < cards.length; j++) if (cards[j] === a) { i = j; break; }
+    if (i < 0) {
+      // Fokus kartu pertama yang sedang terlihat, jangan lompat ke atas.
+      top = window.pageYOffset || document.documentElement.scrollTop || 0;
+      view = top + (window.innerHeight || 600) * 0.2;
+      for (j = 0; j < cards.length; j++) {
+        if (cards[j].getBoundingClientRect().top + top >= view) break;
+      }
+      if (j >= cards.length) j = 0;
+      cards[j].focus();
+      return;
+    }
     j = i + d;
     if (j < 0) j = 0;
     if (j >= cards.length) j = cards.length - 1;
@@ -305,9 +324,9 @@ body.light .box input{background:#f1f5f9;border-color:#cbd5e1}
     try { $('back').focus(); } catch(e){}
   }
   function closePlayer(){
-    exitFullscreen();
     $('ov').className = 'ov';
     document.body.className = document.body.className.replace(/\bplaying\b\s*/, '').trim();
+    exitFullscreen();
     var v = $('video');
     v.pause(); v.removeAttribute('src'); try { v.load(); } catch(e){}
     if (hls) { hls.destroy(); hls = null; }
@@ -399,6 +418,8 @@ body.light .box input{background:#f1f5f9;border-color:#cbd5e1}
   $('q').oninput = function(){ query = this.value; apply(); };
   $('sort').onchange = function(){ sort = parseInt(this.value, 10) || 0; apply(); };
   $('more').onclick = function(){ shown += 24; draw(); };
+  $('scrollUp').onclick = function(){ scrollPage(-1); };
+  $('scrollDown').onclick = function(){ scrollPage(1); };
   $('favTop').onclick = function(){
     var c = $('chips').getElementsByTagName('button')[1];
     if (c) selectChip(c);
@@ -451,16 +472,28 @@ body.light .box input{background:#f1f5f9;border-color:#cbd5e1}
   $('aboutBox').onclick = function(e){ if (e.target === this) this.className = 'modal'; };
   $('donateBox').onclick = function(e){ if (e.target === this) this.className = 'modal'; };
 
+  // Kalau remote/TV keluar dari fullscreen tanpa menekan tombol Kembali,
+  // tutup pemutar supaya body.playing tidak mengunci gulir selamanya.
+  function onFsChange(){
+    var fs = document.fullscreenElement || document.webkitFullscreenElement || document.mozFullScreenElement;
+    if (!fs && $('ov').className.indexOf('on') > -1) closePlayer();
+  }
+  document.onfullscreenchange = onFsChange;
+  document.onwebkitfullscreenchange = onFsChange;
+  document.onmozfullscreenchange = onFsChange;
+
   document.onkeydown = function(e){
     if ($('ov').className.indexOf('on') > -1) {
       if (e.key === 'Escape' || e.key === 'Backspace') { e.preventDefault(); closePlayer(); }
       return;
     }
-    if (document.activeElement && document.activeElement.tagName === 'INPUT') return;
+    var tag = document.activeElement ? document.activeElement.tagName : '';
+    if (tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA' || tag === 'BUTTON') return;
     if (e.key === 'ArrowRight') { e.preventDefault(); move(1); }
     else if (e.key === 'ArrowLeft') { e.preventDefault(); move(-1); }
-    else if (e.key === 'ArrowDown') { e.preventDefault(); move(columns()); }
-    else if (e.key === 'ArrowUp') { e.preventDefault(); move(-columns()); }
+    // ArrowDown/ArrowUp sengaja tidak dicegah agar remote TV bisa menggulir halaman.
+    else if (e.key === 'PageDown') { e.preventDefault(); scrollPage(1); }
+    else if (e.key === 'PageUp') { e.preventDefault(); scrollPage(-1); }
   };
 
   load();
