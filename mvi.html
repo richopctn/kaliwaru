@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b0f1a">
+<title>mvi — kaliwaru.net movie lite</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b0f1a;color:#e8edf7;font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+body.light{background:#f6f8fc;color:#111827}
+button,input,select{font:inherit}
+header{display:flex;align-items:center;gap:12px;padding:12px 16px;background:#111827;position:sticky;top:0;z-index:5;flex-wrap:wrap}
+body.light header{background:#fff}
+.brand{font-weight:800;color:#fbbf24;font-size:20px;white-space:nowrap}
+.brand span{color:#e8edf7;font-size:12px;font-weight:500;display:block}
+body.light .brand span{color:#475569}
+.search{flex:1;min-width:200px;display:flex;align-items:center;background:#1e293b;border-radius:12px;padding:0 12px}
+body.light .search{background:#e8edf5}
+.search input{flex:1;background:none;border:0;color:inherit;padding:12px 4px;outline:none;min-width:0}
+.actions{display:flex;gap:8px}
+.btn{min-height:44px;padding:8px 14px;border:0;border-radius:10px;background:#25324a;color:inherit;cursor:pointer}
+.btn:focus{outline:3px solid #fbbf24}
+.btn.pri{background:#fbbf24;color:#241700;font-weight:700}
+.wrap{padding:16px;max-width:1400px;margin:auto}
+.hero{background:linear-gradient(135deg,#5b21b6,#312e81);border-radius:18px;padding:18px;margin-bottom:14px}
+.hero b{color:#fbbf24;font-size:13px;letter-spacing:1px}
+.hero h1{margin:6px 0;font-size:26px}
+.hero p{margin:0;color:#ddd6fe;font-size:14px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.chip{min-height:42px;padding:6px 16px;border-radius:999px;border:1px solid #334155;background:#141d2e;color:inherit;cursor:pointer}
+.chip.on{background:#fbbf24;color:#241700;border-color:#fbbf24}
+body.light .chip{background:#fff;border-color:#cbd5e1}
+body.light .chip.on{background:#d97706;color:#fff}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px;color:#94a3b8;font-size:14px}
+select{min-height:42px;padding:6px 10px;border-radius:10px;background:#1e293b;color:inherit;border:1px solid #334155}
+body.light select{background:#fff;border-color:#cbd5e1}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+.card{position:relative;border-radius:12px;overflow:hidden;cursor:pointer;background:#141d2e;min-height:240px;outline:none}
+body.light .card{background:#fff;box-shadow:0 1px 5px #cbd5e1}
+.card:focus{box-shadow:0 0 0 3px #fbbf24}
+.card img{width:100%;height:210px;object-fit:cover;display:block;background:#1e293b}
+.cap{padding:8px 10px}
+.cap strong{display:block;font-size:14px;line-height:1.3}
+.cap small{color:#94a3b8;font-size:12px}
+.tag{position:absolute;left:8px;top:8px;background:#fbbf24;color:#241700;font-size:11px;font-weight:800;padding:3px 7px;border-radius:6px}
+.fav{position:absolute;right:8px;top:8px;background:rgba(0,0,0,.65);color:#fff;border:0;border-radius:8px;width:36px;height:36px;cursor:pointer;font-size:18px}
+.more{display:block;margin:20px auto;padding:12px 22px}
+footer{padding:20px 16px;text-align:center;color:#94a3b8;font-size:13px;border-top:1px solid #253149;line-height:1.8}
+.ov{position:fixed;left:0;top:0;right:0;bottom:0;background:#000;z-index:20;display:none;flex-direction:column}
+.ov.on{display:flex}
+.ov video{width:100%;height:100%;background:#000}
+.ovbar{display:flex;gap:8px;flex-wrap:wrap;padding:10px;background:rgba(0,0,0,.78);position:absolute;top:0;left:0;right:0;z-index:2}
+.ovbar .btn{min-height:42px}
+.msg{padding:70px 16px 12px;color:#fde68a;text-align:center;font-size:15px}
+.modal{position:fixed;left:0;top:0;right:0;bottom:0;background:rgba(0,0,0,.82);z-index:30;display:none;align-items:center;justify-content:center;padding:16px}
+.modal.on{display:flex}
+.box{background:#121a29;border-radius:16px;padding:20px;max-width:560px;width:100%;max-height:90vh;overflow:auto}
+body.light .box{background:#fff}
+.box a{color:#fbbf24}
+.box img{width:100%;max-width:280px;display:block;margin:10px auto}
+.box input{width:100%;padding:10px;margin:6px 0;background:#1e293b;color:inherit;border:1px solid #334155;border-radius:8px}
+body.light .box input{background:#f1f5f9;border-color:#cbd5e1}
+.box .btn{margin:4px 4px 4px 0}
+#sources{position:absolute;top:64px;right:10px;background:#111827;padding:8px;border-radius:10px;z-index:3;max-width:260px}
+@media(max-width:600px){.grid{grid-template-columns:repeat(2,1fr)}.card img{height:170px}.hero h1{font-size:22px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">▶ mvi <span>kaliwaru.net movie lite</span></div>
+  <div class="search"><input id="q" type="search" placeholder="Cari film, tahun, atau seri..." autocomplete="off"></div>
+  <div class="actions">
+    <button class="btn" id="theme" aria-label="Ganti tema">☾</button>
+    <button class="btn" id="favTop">♡ Favorit</button>
+    <button class="btn" id="about" aria-label="Tentang">ⓘ</button>
+  </div>
+</header>
+
+<div class="wrap">
+  <section class="hero">
+    <b>● KALIWARU.NET · MOVIE LITE</b>
+    <h1>Semua film, satu tempat.</h1>
+    <p id="desc">Memuat katalog…</p>
+  </section>
+
+  <div class="chips" id="chips">
+    <button class="chip on" data-f="all">Semua</button>
+    <button class="chip" data-f="fav">♥ Favorit</button>
+    <button class="chip" data-f="hls">HLS</button>
+    <button class="chip" data-f="mp4">MP4</button>
+  </div>
+
+  <div class="bar">
+    <div id="count">—</div>
+    <select id="sort">
+      <option value="0">Sesuai playlist</option>
+      <option value="1">Judul A–Z</option>
+      <option value="2">Judul Z–A</option>
+      <option value="3">Tahun terbaru</option>
+    </select>
+  </div>
+
+  <div class="grid" id="grid"></div>
+  <button class="btn more" id="more">Muat lebih banyak ↓</button>
+</div>
+
+<footer>
+  <div>© 2026 kaliwaru.net / richopctn — tampilan &amp; kode dilindungi hak cipta.</div>
+  <div>Web: kaliwarunet.my.id · Repo: github.com/richopctn/kaliwaru · Playlist: s.id/vod27</div>
+  <div>👁 Pengunjung: <b id="vis">—</b> · Konten film tetap milik pemiliknya masing-masing.</div>
+</footer>
+
+<div class="ov" id="ov">
+  <div class="ovbar">
+    <button class="btn" id="back">← Kembali</button>
+    <button class="btn" id="srcBtn">☰ Sumber</button>
+    <button class="btn" id="open">↗ Buka langsung</button>
+  </div>
+  <video id="video" controls playsinline></video>
+  <div class="msg" id="msg" style="display:none"></div>
+</div>
+
+<div class="modal" id="aboutBox">
+  <div class="box">
+    <h3>ⓘ Tentang mvi</h3>
+    <p>Versi ringan kaliwaru.net movie untuk browser TV (VIDAA OS) dan perangkat lemah. Tanpa framework, tanpa iklan, tanpa WebView. Katalog dari <a href="https://s.id/vod27" target="_blank" rel="noopener">s.id/vod27</a>.</p>
+    <p>Aplikasi Android native tersedia: <a href="https://singkat.in/kaliwarunet-movie" target="_blank" rel="noopener">📲 Download App</a>.</p>
+    <p><b>Proxy HLS</b> (kosongkan untuk memakai default):<br><input id="proxy" type="url" placeholder="https://…/proxy?url="><button class="btn" id="proxySave">Simpan</button></p>
+    <button class="btn pri" id="donateOpen">❤ Donasi</button>
+    <button class="btn" id="aboutClose">Tutup</button>
+  </div>
+</div>
+
+<div class="modal" id="donateBox">
+  <div class="box">
+    <h3>❤ Donasi kaliwaru.net movie</h3>
+    <img id="qris" alt="QRIS donasi kaliwaru.net">
+    <p>Kalau halaman ini membantu, dukung dengan QRIS ini ya. Terima kasih!</p>
+    <button class="btn" id="donateClose">Tutup</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var DEFAULT_PROXY = 'https://kaliwaru-proxy.richokaliwaru.workers.dev';
+  var HIT = 'https://tallywire.cronpulse.workers.dev/hit/ns-2abf2108bbee/mvi-visits?unique=1';
+  var all = [], list = [], shown = 24, filter = 'all', query = '', sort = 0;
+  var current = null, si = 0, hlsTried = false, hls = null;
+  var PROXY = DEFAULT_PROXY, favs = {};
+
+  try { favs = JSON.parse(localStorage.getItem('mvi.fav') || '{}') || {}; } catch(e){ favs = {}; }
+  try { var sp = localStorage.getItem('mvi.proxy'); if (sp) PROXY = sp; } catch(e){}
+  try {
+    if (localStorage.getItem('mvi.theme') === 'light') {
+      document.body.className = 'light';
+      $('theme').textContent = '☀';
+    }
+  } catch(e){}
+
+  function saveFav(){ try { localStorage.setItem('mvi.fav', JSON.stringify(favs)); } catch(e){} }
+  function attr(s, n){ var m = s.match(new RegExp(n + '="([^"]*)"')); return m ? m[1] : ''; }
+  function fmt(u){
+    if (/\.m3u8/i.test(u)) return 'HLS';
+    if (/\.(mp4|webm|m4v|mov)/i.test(u)) return 'MP4';
+    return 'LINK';
+  }
+  function poster(u){ return u ? u.replace('/w600_and_h900_face/', '/w342/') : ''; }
+  function year(t){ var m = t.match(/\((19|20)\d{2}\)/); return m ? parseInt(m[0].slice(1, -1), 10) : 0; }
+
+  function parse(t){
+    var lines = t.split(/\r?\n/), out = [], cur = null, i, line, c;
+    for (i = 0; i < lines.length; i++) {
+      line = lines[i].replace(/^\s+|\s+$/g, '');
+      if (!line) continue;
+      if (line.charAt(0) === '#') {
+        if (line.indexOf('#EXTINF') === 0) {
+          if (cur) out.push(cur);
+          c = line.indexOf(',');
+          cur = {
+            title: c > -1 ? line.slice(c + 1) : '',
+            logo: attr(line, 'tvg-logo'),
+            group: attr(line, 'group-title'),
+            urls: []
+          };
+        }
+        continue;
+      }
+      if (cur && /^https?:\/\//i.test(line)) cur.urls.push(line);
+    }
+    if (cur) out.push(cur);
+    return out;
+  }
+
+  function apply(){
+    var q = query.toLowerCase(), i, it, f;
+    list = [];
+    for (i = 0; i < all.length; i++) {
+      it = all[i];
+      f = fmt(it.urls[0] || '');
+      if (filter === 'fav' && !favs[it.title]) continue;
+      if (filter === 'hls' && f !== 'HLS') continue;
+      if (filter === 'mp4' && f !== 'MP4') continue;
+      if (q && it.title.toLowerCase().indexOf(q) < 0 && it.group.toLowerCase().indexOf(q) < 0) continue;
+      list.push(it);
+    }
+    if (sort === 1) list.sort(function(a, b){ return a.title.localeCompare(b.title); });
+    if (sort === 2) list.sort(function(a, b){ return b.title.localeCompare(a.title); });
+    if (sort === 3) list.sort(function(a, b){ return year(b.title) - year(a.title); });
+    shown = 24;
+    $('desc').textContent = all.length + ' film · katalog ringan untuk TV & HP.';
+    draw();
+  }
+
+  function card(it, idx){
+    var b = document.createElement('div');
+    b.className = 'card'; b.tabIndex = 0; b.setAttribute('role', 'button');
+    var im = document.createElement('img');
+    im.src = poster(it.logo); im.alt = ''; im.loading = 'lazy';
+    im.setAttribute('referrerpolicy', 'no-referrer');
+    var tag = document.createElement('span');
+    tag.className = 'tag'; tag.textContent = fmt(it.urls[0] || '');
+    var f = document.createElement('button');
+    f.className = 'fav'; f.type = 'button'; f.textContent = favs[it.title] ? '♥' : '♡';
+    var cap = document.createElement('div'); cap.className = 'cap';
+    var t = document.createElement('strong'); t.textContent = it.title;
+    var s = document.createElement('small'); s.textContent = it.group || 'Film';
+    cap.appendChild(t); cap.appendChild(s);
+    b.appendChild(im); b.appendChild(tag); b.appendChild(f); b.appendChild(cap);
+    b.onclick = function(){ openPlayer(idx); };
+    b.onkeydown = function(e){
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openPlayer(idx); }
+    };
+    f.onclick = function(e){
+      e.stopPropagation();
+      favs[it.title] = !favs[it.title]; saveFav();
+      f.textContent = favs[it.title] ? '♥' : '♡';
+      if (filter === 'fav') apply();
+    };
+    return b;
+  }
+
+  function draw(){
+    var g = $('grid'), i, n = Math.min(shown, list.length), frag;
+    g.innerHTML = '';
+    $('count').textContent = 'Menampilkan ' + n + ' dari ' + list.length + ' film';
+    if (!n) {
+      g.innerHTML = '<p style="color:#94a3b8">Tidak ada film.</p>';
+      $('more').style.display = 'none';
+      return;
+    }
+    frag = document.createDocumentFragment();
+    for (i = 0; i < n; i++) frag.appendChild(card(list[i], i));
+    g.appendChild(frag);
+    $('more').style.display = n < list.length ? 'block' : 'none';
+  }
+
+  function columns(){
+    var g = $('grid'), c = g.querySelector('.card');
+    if (!c) return 1;
+    return Math.max(1, Math.round(g.clientWidth / c.offsetWidth));
+  }
+  function move(d){
+    var cards = $('grid').querySelectorAll('.card'), a = document.activeElement, i = -1, j;
+    if (!cards.length) return;
+    for (j = 0; j < cards.length; j++) if (cards[j] === a) { i = j; break; }
+    j = i + d;
+    if (j < 0) j = 0;
+    if (j >= cards.length) j = cards.length - 1;
+    cards[j].focus();
+  }
+
+  function currentUrl(){ return current && current.urls[si] ? current.urls[si] : ''; }
+
+  function openPlayer(idx){
+    current = list[idx]; si = 0; hlsTried = false;
+    if (hls) { hls.destroy(); hls = null; }
+    $('ov').className = 'on';
+    $('msg').style.display = 'none';
+    var old = $('sources'); if (old) old.parentNode.removeChild(old);
+    play();
+    try { $('back').focus(); } catch(e){}
+  }
+  function closePlayer(){
+    $('ov').className = '';
+    var v = $('video');
+    v.pause(); v.removeAttribute('src'); try { v.load(); } catch(e){}
+    if (hls) { hls.destroy(); hls = null; }
+    var old = $('sources'); if (old) old.parentNode.removeChild(old);
+    current = null;
+  }
+
+  function fail(msg){
+    $('msg').style.display = 'block';
+    $('msg').textContent = msg;
+  }
+
+  function play(){
+    if (!current) return;
+    var u = currentUrl(), v = $('video'), m = fmt(u);
+    $('msg').style.display = 'none';
+    $('msg').textContent = '';
+    if (hls) { hls.destroy(); hls = null; }
+    // Chrome/VIDAA mengembalikan "maybe" untuk HLS walau tidak benar-benar mendukung,
+    // jadi hanya "probably" (Safari/iOS) yang memakai pemutar bawaan.
+    if (m === 'HLS' && v.canPlayType('application/vnd.apple.mpegurl') !== 'probably') {
+      if (!window.Hls && !hlsTried) {
+        hlsTried = true;
+        fail('Memuat dukungan HLS…');
+        var s = document.createElement('script');
+        s.src = 'hls.min.js';
+        s.onload = play;
+        s.onerror = function(){
+          fail('HLS tidak didukung browser ini. Mencoba pemutar bawaan…');
+          v.src = u;
+          try { v.play(); } catch(e){}
+        };
+        document.head.appendChild(s);
+        return;
+      }
+      if (window.Hls) {
+        hls = new Hls({ enableWorker: false });
+        hls.loadSource(PROXY + '?url=' + encodeURIComponent(u));
+        hls.attachMedia(v);
+        hls.on(Hls.Events.ERROR, function(e, d){
+          if (d && d.fatal) fail('Stream gagal. Coba sumber lain atau Buka langsung.');
+        });
+        return;
+      }
+      fail('HLS tidak didukung browser ini. Gunakan “Buka langsung”.');
+      return;
+    }
+    v.src = u;
+    try { v.play(); } catch(e){}
+  }
+
+  function counter(){
+    var x = new XMLHttpRequest();
+    x.open('GET', HIT, true);
+    x.onreadystatechange = function(){
+      if (x.readyState !== 4) return;
+      try {
+        var d = JSON.parse(x.responseText);
+        if (d && typeof d.value === 'number') $('vis').textContent = String(d.value);
+      } catch(e){}
+    };
+    x.send();
+  }
+
+  function load(){
+    var x = new XMLHttpRequest();
+    x.open('GET', 'vod27.m3u', true);
+    if (x.overrideMimeType) x.overrideMimeType('text/plain; charset=utf-8');
+    x.onreadystatechange = function(){
+      if (x.readyState !== 4) return;
+      if (x.status !== 200 && x.status !== 0) {
+        $('desc').textContent = 'Gagal memuat playlist. Coba muat ulang halaman.';
+        return;
+      }
+      all = parse(x.responseText);
+      apply();
+    };
+    x.send();
+  }
+
+  function selectChip(el){
+    var cs = $('chips').getElementsByTagName('button'), i;
+    for (i = 0; i < cs.length; i++) cs[i].className = 'chip';
+    el.className = 'chip on';
+    filter = el.getAttribute('data-f');
+    apply();
+  }
+
+  $('q').oninput = function(){ query = this.value; apply(); };
+  $('sort').onchange = function(){ sort = parseInt(this.value, 10) || 0; apply(); };
+  $('more').onclick = function(){ shown += 24; draw(); };
+  $('favTop').onclick = function(){
+    var c = $('chips').getElementsByTagName('button')[1];
+    if (c) selectChip(c);
+  };
+  var chips = $('chips').getElementsByTagName('button');
+  for (var i = 0; i < chips.length; i++) chips[i].onclick = function(){ selectChip(this); };
+
+  $('back').onclick = closePlayer;
+  $('open').onclick = function(){ var u = currentUrl(); if (u) window.open(u, '_blank'); };
+  $('srcBtn').onclick = function(){
+    if (!current) return;
+    var old = $('sources');
+    if (old) { old.parentNode.removeChild(old); return; }
+    var d = document.createElement('div'); d.id = 'sources';
+    for (var k = 0; k < current.urls.length; k++) {
+      (function(i){
+        var b = document.createElement('button');
+        b.className = 'btn'; b.type = 'button';
+        b.style.cssText = 'display:block;width:100%;margin:4px 0;text-align:left';
+        b.textContent = 'Sumber ' + (i + 1) + ' · ' + fmt(current.urls[i]);
+        b.onclick = function(){ si = i; play(); var o = $('sources'); if (o) o.parentNode.removeChild(o); };
+        d.appendChild(b);
+      })(k);
+    }
+    $('ov').appendChild(d);
+  };
+
+  $('theme').onclick = function(){
+    var light = document.body.className === 'light';
+    document.body.className = light ? '' : 'light';
+    this.textContent = light ? '☾' : '☀';
+    try { localStorage.setItem('mvi.theme', light ? 'dark' : 'light'); } catch(e){}
+  };
+  $('about').onclick = function(){
+    try { $('proxy').value = PROXY === DEFAULT_PROXY ? '' : PROXY; } catch(e){}
+    $('aboutBox').className = 'modal on';
+  };
+  $('aboutClose').onclick = function(){ $('aboutBox').className = 'modal'; };
+  $('donateOpen').onclick = function(){
+    $('qris').src = 'qris.jpeg';
+    $('donateBox').className = 'modal on';
+  };
+  $('donateClose').onclick = function(){ $('donateBox').className = 'modal'; };
+  $('proxySave').onclick = function(){
+    var v = $('proxy').value.replace(/^\s+|\s+$/g, '');
+    PROXY = v || DEFAULT_PROXY;
+    try { localStorage.setItem('mvi.proxy', PROXY); } catch(e){}
+    $('aboutBox').className = 'modal';
+  };
+  $('aboutBox').onclick = function(e){ if (e.target === this) this.className = 'modal'; };
+  $('donateBox').onclick = function(e){ if (e.target === this) this.className = 'modal'; };
+
+  document.onkeydown = function(e){
+    if ($('ov').className.indexOf('on') > -1) {
+      if (e.key === 'Escape' || e.key === 'Backspace') { e.preventDefault(); closePlayer(); }
+      return;
+    }
+    if (document.activeElement && document.activeElement.tagName === 'INPUT') return;
+    if (e.key === 'ArrowRight') { e.preventDefault(); move(1); }
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); move(-1); }
+    else if (e.key === 'ArrowDown') { e.preventDefault(); move(columns()); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); move(-columns()); }
+  };
+
+  load();
+  counter();
+})();
+</script>
+</body>
+</html>

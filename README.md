@@ -6,6 +6,16 @@ Upload **`movie.html`** ke GitHub Pages (repo → Settings → Pages → Deploy 
 
 > Catatan: `index.html` di repo ini adalah portal layanan WiFi, **bukan** pemutar VOD. File pemutar yang dipakai APK online dan alamat `kaliwarunet.my.id/movie.html` adalah `movie.html`.
 
+## Versi ringan untuk TV / VIDAA OS: `mvi.html`
+
+`mvi.html` → `https://kaliwarunet.my.id/mvi.html` adalah pemutar VOD versi **sangat ringan** untuk browser TV Hisense VIDAA dan perangkat lemah:
+
+- Satu file HTML ±19 KB, **tanpa framework**, tanpa iklan, tanpa WebView.
+- Playlist dibaca terpisah dari `vod27.m3u` (±113 KB), tidak ditanam di dalam HTML.
+- Poster dikecilkan ke ukuran `w342` dan dimuat malas (`loading="lazy"`).
+- `hls.min.js` (±414 KB) **baru dimuat saat film HLS diputar**; MP4 langsung diputar tanpa library tambahan.
+- Tombol besar, fokus via remote (← → ↑ ↓ + Enter), tema gelap default, pencarian, chip kategori, favorit, pengurutan, pemilih sumber, proxy HLS, QRIS, dan counter pengunjung terpisah (`mvi-visits`).
+
 ## Kenapa sebagian film tidak bisa diputar di GitHub Pages?
 
 - Film **MP4 / video langsung** (sebagian besar playlist) **bisa diputar** karena browser tidak memerlukan CORS untuk memutar video lintas-origin.
