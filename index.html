@@ -6,10 +6,10 @@ DILARANG mempublikasikan ulang, mirror, fork publik, atau menghasilkan ulang fil
 Baca AGENTS.md, CREDITS.md, LICENSE, dan NOTICE.
 -->
 <!DOCTYPE html>
-<meta name="google-site-verification" content="nIo_als81lOe9C8xT3JpfXY-PTqp7M7H_KRrKkznZZY" />
 <html lang="id">
 <head>
   <meta charset="UTF-8">
+  <meta name="google-site-verification" content="nIo_als81lOe9C8xT3JpfXY-PTqp7M7H_KRrKkznZZY" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#093154">
   <meta name="description" content="Portal layanan pelanggan kaliwaru.net — Internet fiber optik & WiFi rumah di Kaliwaru, Wora-wari, Nglaran, Mantren, Klesem, dan Karanganyar, Pacitan. Bayar tagihan, cek jalur ODP, uji kecepatan, dan panggil teknisi via WhatsApp.">
@@ -81,6 +81,9 @@ Baca AGENTS.md, CREDITS.md, LICENSE, dan NOTICE.
       --radius: 20px;
       --radius-sm: 13px;
       --ring: 0 0 0 3px rgba(56, 189, 248, 0.35);
+
+      /* Lebar konten: mobile dulu, melebar otomatis di layar besar */
+      --content-width: 680px;
     }
 
     [data-theme="dark"] {
@@ -162,7 +165,7 @@ Baca AGENTS.md, CREDITS.md, LICENSE, dan NOTICE.
     }
 
     .container {
-      width: min(100% - 28px, 680px);
+      width: min(100% - 28px, var(--content-width));
       margin-inline: auto;
     }
 
@@ -192,7 +195,7 @@ Baca AGENTS.md, CREDITS.md, LICENSE, dan NOTICE.
     }
 
     .topbar-inner {
-      width: min(100% - 28px, 680px);
+      width: min(100% - 28px, var(--content-width));
       margin-inline: auto;
       min-height: 60px;
       display: flex;
@@ -1295,6 +1298,37 @@ Baca AGENTS.md, CREDITS.md, LICENSE, dan NOTICE.
       .js .reveal { opacity: 1; transform: none; }
     }
 
+    /* ============================================================
+       16. PENYESUAIAN LAYAR BESAR
+       ============================================================ */
+    @media (min-width: 900px) {
+      :root { --content-width: 1040px; }
+
+      body { padding-bottom: 28px; }
+      main { padding-top: 24px; }
+
+      .topnav a { font-size: 0.82rem; padding: 8px 11px; }
+      .hero { padding: 38px 30px 32px; border-radius: 26px; }
+      .hero h1 { font-size: 1.85rem; }
+      .hero p { font-size: 0.95rem; }
+
+      .card { padding: 24px; }
+      .section { margin-bottom: 20px; }
+      .section-heading h2 { font-size: 1.2rem; }
+      .section-sub { font-size: 0.84rem; }
+
+      .action-grid { grid-template-columns: repeat(4, 1fr); }
+      .btn-nav { padding: 18px 12px; font-size: 0.95rem; }
+      .feature-grid { grid-template-columns: repeat(4, 1fr); }
+      .faq { grid-template-columns: repeat(2, 1fr); align-items: start; }
+
+      .plan-price { font-size: 1.5rem; }
+      .plan-features { font-size: 0.78rem; }
+
+      .cta { padding: 30px 24px; }
+      .cta h2 { font-size: 1.3rem; }
+    }
+
     @media (max-width: 380px) {
       .topnav a:nth-child(2), .topnav a:nth-child(3) { display: none; }
       .stat b { font-size: 1rem; }
@@ -1744,11 +1778,9 @@ Baca AGENTS.md, CREDITS.md, LICENSE, dan NOTICE.
       var savedTheme = null;
       try { savedTheme = localStorage.getItem('kw-theme'); } catch (e) {}
 
-      if (savedTheme === 'dark' || savedTheme === 'light') {
-        root.dataset.theme = savedTheme;
-      } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
-        root.dataset.theme = 'dark';
-      }
+      // Default selalu terang agar tampilan portal konsisten.
+      // Tema gelap hanya dipakai jika pengguna memilih sendiri lewat tombol.
+      root.dataset.theme = savedTheme === 'dark' ? 'dark' : 'light';
 
       function syncThemeButton() {
         if (!themeBtn) return;
