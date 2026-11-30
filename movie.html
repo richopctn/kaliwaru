@@ -802,7 +802,7 @@ Baca AGENTS.md, CREDITS.md, LICENSE, dan NOTICE.
 
     <div class="app-update" id="appUpdate" role="status">
       <span class="app-update-icon" aria-hidden="true">🆕</span>
-      <div class="app-update-text"><b>Update penting: aplikasi terbaru sudah tersedia!</b> Sekarang <b>native Android, bukan WebView</b> — pemutar Media3/ExoPlayer, layar penuh tanpa bar, katalog 380 film, favorit, dan lebih ringan di HP. Segera update sekarang juga.</div>
+      <div class="app-update-text"><b>Update penting: aplikasi terbaru sudah tersedia!</b> Sekarang <b>native Android, bukan WebView</b> — pemutar Media3/ExoPlayer, layar penuh tanpa bar, katalog 380 film, favorit, dan lebih ringan di HP. Segera update sekarang juga. <span style="opacity:.75">(info tampil sampai 7 Desember 2026)</span></div>
       <a class="app-update-link" id="appUpdateLink" href="https://singkat.in/kaliwarunet-movie" target="_blank" rel="noopener noreferrer">⬇ Update App Sekarang</a>
       <button class="app-update-close" id="appUpdateClose" aria-label="Tutup info update" title="Tutup">×</button>
     </div>
@@ -973,8 +973,8 @@ window.KALIWARU_VOD_PLAYLIST = "#EXTM3U url=\"\"\n\n\n##########################
     const $ = (id) => document.getElementById(id);
     const FAV_KEY = 'kaliwaru.net.movie.favorites';
     const THEME_KEY = 'kaliwaru.net.movie.theme';
-    // Versi key dinaikkan supaya info update native tampil lagi untuk semua pengunjung.
-    const UPDATE_KEY = 'kaliwaru.net.movie.appUpdateDownloaded.v2-native';
+    // Info update native tampil terus selama 1 minggu sejak pengumuman (30 Nov 2026).
+    const UPDATE_DEADLINE = Date.parse('2026-12-08T00:00:00+07:00');
     const PAGE = 24;
 
     function currentTheme() { return document.documentElement.dataset.theme === 'light' ? 'light' : 'dark'; }
@@ -993,10 +993,8 @@ window.KALIWARU_VOD_PLAYLIST = "#EXTM3U url=\"\"\n\n\n##########################
     }
     applyTheme(currentTheme(), false);
 
-    // Banner update tidak muncul lagi setelah tombol unduhnya pernah diklik.
-    try {
-      if (localStorage.getItem(UPDATE_KEY) === '1' && $('appUpdate')) $('appUpdate').hidden = true;
-    } catch (_) {}
+    // Banner tetap muncul sampai batas waktu; tidak disimpan permanen di localStorage.
+    if (Date.now() >= UPDATE_DEADLINE && $('appUpdate')) $('appUpdate').hidden = true;
 
     const state = {
       all: [], list: [], query: '', chip: 'all', sort: 'default',
@@ -1838,11 +1836,10 @@ window.KALIWARU_VOD_PLAYLIST = "#EXTM3U url=\"\"\n\n\n##########################
         $('donateOverlay').hidden = true;
         $('aboutOverlay').hidden = false;
       });
+      // Tutup hanya untuk kunjungan saat ini; saat halaman dimuat ulang banner muncul lagi
+      // sampai batas 1 minggu. Klik unduh juga tidak menghilangkan banner permanen.
       $('appUpdateClose').addEventListener('click', () => { $('appUpdate').hidden = true; });
-      $('appUpdateLink').addEventListener('click', () => {
-        try { localStorage.setItem(UPDATE_KEY, '1'); } catch (_) {}
-        $('appUpdate').hidden = true;
-      });
+      $('appUpdateLink').addEventListener('click', () => { $('appUpdate').hidden = false; });
       $('donateBtn').addEventListener('click', () => {
         const qr = $('donateOverlay').querySelector('.qris-img');
         if (qr && !qr.getAttribute('src')) qr.src = qr.dataset.src;
