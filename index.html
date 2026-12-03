@@ -11,18 +11,22 @@ Baca AGENTS.md, CREDITS.md, LICENSE, dan NOTICE.
   <meta charset="UTF-8">
   <meta name="google-site-verification" content="nIo_als81lOe9C8xT3JpfXY-PTqp7M7H_KRrKkznZZY" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#093154">
   <meta name="description" content="Portal layanan pelanggan kaliwaru.net — Internet fiber optik & WiFi rumah di Kaliwaru, Wora-wari, Nglaran, Mantren, Klesem, dan Karanganyar, Pacitan. Bayar tagihan, cek jalur ODP, uji kecepatan, dan panggil teknisi via WhatsApp.">
   <meta name="keywords" content="kaliwaru.net, WiFi Kaliwaru, internet fiber Pacitan, ODP Kaliwaru, Wora-wari, Nglaran, Mantren, Klesem, Karanganyar, bayar tagihan WiFi, speedtest">
   <meta name="author" content="PT. Multi Teknologi Telematika">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="kaliwaru.net">
-  <meta property="og:title" content="Portal WiFi kaliwaru.net &#8212; Dashboard Pelanggan">
+  <meta property="og:title" content="kaliwaru.net — Internet Fiber & WiFi Kaliwaru, Pacitan">
   <meta property="og:description" content="Bayar tagihan, cek slot ODP, uji kecepatan, dan hubungi admin WiFi area Kaliwaru & sekitarnya dalam satu portal.">
   <meta property="og:url" content="https://kaliwaru.net">
   <link rel="canonical" href="https://kaliwaru.net">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23093154'/%3E%3Cpath d='M12 26a30 30 0 0 1 40 0M20 35a19 19 0 0 1 24 0M28 44a8 8 0 0 1 8 0' fill='none' stroke='%2338bdf8' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='53' r='4' fill='%234ade80'/%3E%3C/svg%3E">
-  <title>Portal WiFi kaliwaru.net &#8212; Dashboard Pelanggan</title>
+  <title>kaliwaru.net — Layanan Internet Fiber &amp; WiFi Kaliwaru, Pacitan</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <script type="application/ld+json">
     {
@@ -43,878 +47,2928 @@ Baca AGENTS.md, CREDITS.md, LICENSE, dan NOTICE.
     }
   </script>
 
-<style>
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+  <style>
+    /* ============================================================
+       kaliwaru.net — WiFi Portal Theme
+       Tampilan dirombak total: nuansa captive portal / hotspot
+       ============================================================ */
 
-.kwportal {
-  --bg: #ffffff;
-  --surface: #ffffff;
-  --surface-2: #f8fbff;
-  --ink: #0f172a;
-  --ink-soft: #475569;
-  --muted: #64748b;
-  --faint: #94a3b8;
-  --line: #e6ebf2;
-  --primary: #2563eb;
-  --primary-dark: #1d4ed8;
-  --primary-soft: #eaf1ff;
-  --cyan: #0891b2;
-  --cyan-soft: #ecfeff;
-  --ok: #059669;
-  --ok-soft: #e7f8f1;
-  --warn: #d97706;
-  --warn-soft: #fef3e2;
-  --purple: #7c3aed;
-  --purple-soft: #f3edff;
-  --rose: #e11d48;
-  --rose-soft: #ffe9ef;
-  --indigo: #4f46e5;
-  --indigo-soft: #ecebff;
-  --teal: #0d9488;
-  --teal-soft: #ccfbf1;
-  --border-soft: #d6e4ff;
-  --button: linear-gradient(135deg, #2563eb, #0e7490);
-  --shadow: 0 12px 36px rgba(15, 23, 42, 0.07);
-  --shadow-sm: 0 4px 14px rgba(15, 23, 42, 0.05);
-  --radius: 18px;
-  --radius-sm: 12px;
-  font-family: Inter, "Segoe UI", system-ui, -apple-system, sans-serif;
-  color: var(--ink);
-  background: var(--bg);
-  border-radius: 22px;
-  overflow: hidden;
-  box-shadow: var(--shadow);
-  margin: 24px auto;
-  max-width: 1440px;
-  line-height: 1.5;
-  font-size: 14px;
-}
-.kwportal *, .kwportal *::before, .kwportal *::after { box-sizing: border-box; }
-.kwportal a { color: inherit; }
-.kwportal button { font: inherit; cursor: pointer; }
-.kwportal svg.ic {
-  width: 18px; height: 18px; flex: 0 0 auto;
-  fill: none; stroke: currentColor; stroke-width: 1.8;
-  stroke-linecap: round; stroke-linejoin: round;
-}
-.kwportal svg.ic.sm { width: 15px; height: 15px; }
-.kwportal svg.ic use { fill: none; stroke: currentColor; }
-.kwportal .hidden { display: none !important; }
+    /* ---------- 1. Token & Tema ---------- */
+    :root {
+      color-scheme: light;
 
-/* Shell */
-.kw-shell { display: grid; grid-template-columns: 214px minmax(0, 1fr); gap: 22px; min-height: 900px; padding: 22px 26px 40px; }
-.kw-sidebar {
-  position: sticky; top: 86px; height: max-content;
-  background: var(--surface); border: 1px solid var(--line);
-  border-radius: var(--radius); padding: 10px;
-  display: flex; flex-direction: column; gap: 6px;
-  box-shadow: var(--shadow);
-}
-.kw-brand { display: flex; align-items: center; gap: 10px; padding: 6px 8px 8px; }
-.kw-brand-mark {
-  width: 36px; height: 36px; border-radius: 10px;
-  display: grid; place-items: center;
-  background: var(--primary-soft); border: 1px solid var(--border-soft);
-  color: var(--primary);
-}
-.kw-brand b { display: block; color: var(--ink); font-size: 0.88rem; letter-spacing: -0.2px; }
-.kw-brand small { display: block; color: var(--muted); font-size: 0.64rem; font-weight: 700; letter-spacing: 0.6px; text-transform: uppercase; }
+      --primary: #0a7ea4;
+      --primary-dark: #073b57;
+      --primary-soft: rgba(14, 165, 233, 0.12);
+      --accent: #06b6d4;
+      --accent-2: #22d3ee;
+      --success: #10b981;
+      --success-text: #047857;
+      --success-solid: #059669;
+      --success-soft: rgba(16, 185, 129, 0.12);
+      --warning: #d97706;
 
-.kw-nav-status { margin: 0 2px 4px; padding: 10px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface-2); }
-.kw-nav-status-head { display: flex; align-items: center; gap: 8px; }
-.kw-nav-status-head strong { color: var(--ink); font-size: 0.7rem; }
-.kw-nav-status-line { margin-top: 8px; color: var(--muted); font-size: 0.66rem; display: flex; align-items: center; gap: 6px; }
-.kw-nav-status-line svg { color: var(--cyan); }
+      --hero-start: #04202f;
+      --hero-end: #07566b;
 
-.kw-nav { display: flex; flex-direction: column; gap: 4px; }
-.kw-nav-label { padding: 12px 12px 6px; color: var(--muted); font-size: 0.62rem; font-weight: 800; letter-spacing: 1.1px; text-transform: uppercase; }
-.kw-nav button {
-  --tone: var(--primary); --tone-soft: var(--primary-soft);
-  position: relative; width: 100%; display: flex; align-items: center; gap: 10px;
-  border: 0; background: transparent; color: var(--ink-soft);
-  padding: 9px 10px; border-radius: 10px;
-  font-size: 0.78rem; font-weight: 600; text-align: left;
-  transition: background 0.18s ease, color 0.18s ease;
-}
-.kw-nav button[data-tone="blue"] { --tone: var(--primary); --tone-soft: var(--primary-soft); }
-.kw-nav button[data-tone="purple"] { --tone: var(--purple); --tone-soft: var(--purple-soft); }
-.kw-nav button[data-tone="green"] { --tone: var(--ok); --tone-soft: var(--ok-soft); }
-.kw-nav button[data-tone="amber"] { --tone: var(--warn); --tone-soft: var(--warn-soft); }
-.kw-nav button[data-tone="cyan"] { --tone: var(--cyan); --tone-soft: var(--cyan-soft); }
-.kw-nav button[data-tone="indigo"] { --tone: var(--indigo); --tone-soft: var(--indigo-soft); }
-.kw-nav button[data-tone="rose"] { --tone: var(--rose); --tone-soft: var(--rose-soft); }
-.kw-nav button[data-tone="teal"] { --tone: var(--teal); --tone-soft: var(--teal-soft); }
-.kw-nav button svg.ic {
-  width: 28px; height: 28px; padding: 6px; border-radius: 9px;
-  border: 1px solid var(--line); background: var(--tone-soft); color: var(--tone);
-  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
-  transition: transform 0.18s ease, box-shadow 0.18s ease;
-}
-.kw-nav button:hover { background: var(--tone-soft); color: var(--tone); }
-.kw-nav button:hover svg.ic { transform: translateY(-1px); box-shadow: 0 4px 10px rgba(15, 23, 42, 0.09); }
-.kw-nav button.active { background: var(--tone-soft); color: var(--tone); font-weight: 750; }
-.kw-nav button.active svg.ic { border-color: var(--tone); box-shadow: 0 3px 10px rgba(15, 23, 42, 0.1); }
-.kw-nav button.active::before { content: ""; position: absolute; left: -10px; top: 25%; bottom: 25%; width: 3px; border-radius: 0 3px 3px 0; background: var(--tone); }
-.kw-nav .count { margin-left: auto; min-width: 22px; text-align: center; font-size: 0.65rem; font-weight: 750; background: var(--surface); border: 1px solid var(--line); color: var(--tone); border-radius: 999px; padding: 2px 6px; }
-.kw-side-foot { margin-top: auto; padding: 12px 8px 4px; border-top: 1px solid var(--line); }
-.kw-side-foot p { margin: 0; color: var(--muted); font-size: 0.66rem; line-height: 1.6; }
-.kw-side-foot a { color: var(--primary); font-weight: 700; text-decoration: none; }
+      --bg: #eaf4fb;
+      --bg-glow-1: rgba(34, 211, 238, 0.26);
+      --bg-glow-2: rgba(16, 185, 129, 0.16);
+      --card: rgba(255, 255, 255, 0.78);
+      --card-2: rgba(240, 249, 255, 0.72);
+      --text: #0d2438;
+      --muted: #54708a;
+      --faint: #8aa4bb;
+      --border: rgba(10, 90, 130, 0.14);
 
-.kw-main { min-width: 0; display: flex; flex-direction: column; background: var(--bg); }
-.kw-topbar {
-  position: sticky; top: 0; z-index: 20;
-  display: flex; align-items: center; gap: 12px;
-  padding: 12px 0;
-  background: rgba(255, 255, 255, 0.96);
-  backdrop-filter: blur(10px);
-  border-bottom: 1px solid var(--line);
-}
-.kw-menu-btn {
-  display: none; width: 38px; height: 38px; border-radius: 11px;
-  border: 1px solid var(--line); background: var(--surface-2); color: var(--ink);
-  place-items: center;
-}
-.kw-crumb { color: var(--muted); font-size: 0.78rem; }
-.kw-crumb b { color: var(--ink); font-weight: 750; }
-.kw-top-actions { margin-left: auto; display: flex; align-items: center; gap: 9px; }
-.kw-pill {
-  display: inline-flex; align-items: center; gap: 7px;
-  padding: 6px 11px; border-radius: 999px;
-  background: var(--ok-soft); color: var(--ok);
-  border: 1px solid #bfe8d5;
-  font-size: 0.7rem; font-weight: 800; letter-spacing: 0.2px;
-  white-space: nowrap;
-}
-.kw-dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; box-shadow: 0 0 0 3px var(--ok-soft); }
-.kw-avatar {
-  width: 38px; height: 38px; border-radius: 12px;
-  display: grid; place-items: center;
-  background: var(--primary-soft); border: 1px solid var(--border-soft);
-  color: var(--primary); font-weight: 800; font-size: 0.78rem;
-}
-.kw-content { padding: 20px 0 40px; flex: 1; }
+      --shadow: 0 24px 60px -34px rgba(7, 59, 87, 0.42);
+      --shadow-hover: 0 32px 74px -30px rgba(7, 59, 87, 0.5);
+      --shadow-hero: 0 44px 90px -34px rgba(6, 40, 63, 0.72);
 
-/* Page heading */
-.kw-page-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 22px; }
-.kw-eyebrow { font-size: 0.66rem; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; color: var(--primary); }
-.kw-page-head h2 { margin: 5px 0 4px; font-size: 1.45rem; letter-spacing: -0.5px; line-height: 1.2; }
-.kw-page-head p { margin: 0; color: var(--muted); font-size: 0.8rem; }
-.kw-date {
-  flex: 0 0 auto; display: inline-flex; align-items: center; gap: 7px;
-  border: 1px solid var(--line); background: var(--surface);
-  border-radius: 999px; padding: 7px 12px;
-  font-size: 0.72rem; color: var(--muted); font-weight: 650;
-  box-shadow: var(--shadow-sm);
-}
+      --radius: 26px;
+      --radius-sm: 16px;
+      --ring: 0 0 0 3px rgba(34, 211, 238, 0.35);
 
-/* Cards & grids */
-.kw-card {
-  background: var(--surface); border: 1px solid var(--line);
-  border-radius: var(--radius); padding: 22px;
-  box-shadow: var(--shadow-sm);
-}
-.kw-card-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
-.kw-card-title { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 0.93rem; }
-.kw-card-icon {
-  width: 34px; height: 34px; border-radius: 10px;
-  display: grid; place-items: center;
-  background: var(--primary-soft); color: var(--primary);
-}
-.kw-tag {
-  font-size: 0.66rem; font-weight: 800; letter-spacing: 0.3px;
-  padding: 5px 10px; border-radius: 999px;
-  background: var(--primary-soft); color: var(--primary-dark);
-  white-space: nowrap;
-}
-.kw-tag.ok { background: var(--ok-soft); color: var(--ok); }
-.kw-tag.warn { background: var(--warn-soft); color: var(--warn); }
-.kw-grid { display: grid; gap: 16px; }
-.kw-grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-.kw-grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.kw-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.kw-stack { display: grid; gap: 16px; }
+      --font-body: "Space Grotesk", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
-/* Compact billing-style header */
-.kw-page-head-home { align-items: flex-start; }
-.kw-head-side { flex: 0 0 auto; display: flex; flex-direction: column; align-items: flex-end; gap: 9px; }
-.kw-head-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
-.kw-btn-sm { padding: 8px 12px; border-radius: 10px; font-size: 0.74rem; }
-.kw-btn {
-  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-  border: 0; border-radius: 11px; padding: 10px 15px;
-  font-weight: 750; font-size: 0.78rem; text-decoration: none;
-  transition: transform 0.16s ease, box-shadow 0.16s ease;
-}
-.kw-btn:hover { transform: translateY(-1px); }
-.kw-btn-primary { background: var(--button); color: #fff; box-shadow: 0 8px 18px rgba(37, 99, 235, 0.22); }
-.kw-btn-ghost { background: #fff; color: var(--primary-dark); border: 1px solid var(--border-soft); }
-.kw-btn-solid { background: var(--button); color: #fff; box-shadow: 0 8px 18px rgba(37,99,235,0.22); }
-.kw-btn-wa { background: linear-gradient(135deg, #059669, #0f9d78); color: #fff; }
-.kw-btn-soft { background: var(--surface-2); color: var(--ink); border: 1px solid var(--line); }
-
-/* Stats */
-.kw-stat {
-  position: relative; overflow: hidden;
-  background: var(--surface); border: 1px solid var(--line);
-  border-radius: var(--radius-sm); padding: 16px;
-  box-shadow: var(--shadow-sm);
-}
-.kw-stat::before { content: ""; position: absolute; inset: 0 0 auto; height: 3px; background: var(--tone, var(--primary)); }
-.kw-stat-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-.kw-stat-icon { width: 32px; height: 32px; border-radius: 10px; display: grid; place-items: center; background: var(--tone-soft, var(--primary-soft)); color: var(--tone, var(--primary)); }
-.kw-stat-chip { padding: 3px 7px; border-radius: 999px; background: var(--tone-soft, var(--primary-soft)); color: var(--tone, var(--primary)); font-size: 0.58rem; font-weight: 800; letter-spacing: 0.5px; text-transform: uppercase; }
-.kw-stat b { display: block; margin-top: 12px; font-size: 1.45rem; letter-spacing: -0.6px; font-variant-numeric: tabular-nums; }
-.kw-stat small { display: block; color: var(--muted); font-size: 0.7rem; font-weight: 650; }
-.tone-blue { --tone: var(--primary); --tone-soft: var(--primary-soft); }
-.tone-cyan { --tone: var(--cyan); --tone-soft: var(--cyan-soft); }
-.tone-green { --tone: var(--ok); --tone-soft: var(--ok-soft); }
-.tone-purple { --tone: var(--purple); --tone-soft: var(--purple-soft); }
-.tone-amber { --tone: var(--warn); --tone-soft: var(--warn-soft); }
-.tone-rose { --tone: var(--rose); --tone-soft: var(--rose-soft); }
-
-/* Quick tiles */
-.kw-tile {
-  text-align: left; border: 1px solid var(--line); background: var(--surface);
-  border-radius: var(--radius-sm); padding: 16px;
-  display: flex; align-items: center; gap: 12px;
-  box-shadow: var(--shadow-sm);
-  transition: transform 0.16s ease, border-color 0.16s ease;
-}
-.kw-tile:hover { transform: translateY(-2px); border-color: var(--primary); }
-.kw-tile b { display: block; font-size: 0.8rem; }
-.kw-tile small { display: block; color: var(--muted); font-size: 0.7rem; margin-top: 2px; }
-.kw-tile .kw-card-icon { width: 38px; height: 38px; }
-
-/* Speedtest */
-.kw-speed { text-align: center; padding: 30px 20px; }
-.kw-speed-value { font-size: 3.4rem; font-weight: 800; letter-spacing: -2px; line-height: 1; color: var(--primary); font-variant-numeric: tabular-nums; }
-.kw-speed-unit { color: var(--muted); font-size: 0.76rem; font-weight: 650; margin-top: 6px; }
-.kw-progress { height: 8px; border-radius: 999px; background: var(--surface-2); overflow: hidden; margin: 20px auto 8px; max-width: 460px; border: 1px solid var(--line); }
-.kw-progress i { display: block; height: 100%; width: 0; border-radius: inherit; background: var(--button); transition: width 0.2s ease; }
-.kw-metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 20px 0; }
-.kw-metric { background: var(--surface-2); border: 1px solid var(--line); border-radius: 12px; padding: 12px; }
-.kw-metric small { display: block; color: var(--muted); font-size: 0.68rem; font-weight: 700; }
-.kw-metric b { display: block; margin-top: 4px; font-size: 0.95rem; }
-.kw-note { font-size: 0.74rem; color: var(--muted); margin-top: 12px; }
-.kw-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 14px; }
-.kw-links a { font-size: 0.72rem; font-weight: 700; color: var(--primary); text-decoration: none; padding: 6px 10px; border-radius: 999px; background: var(--primary-soft); }
-.kw-links a:hover { text-decoration: underline; }
-
-/* Signal bars */
-.kw-bars { display: flex; align-items: flex-end; gap: 5px; height: 58px; margin: 12px 0; }
-.kw-bars i { flex: 1; border-radius: 6px 6px 3px 3px; background: linear-gradient(180deg, var(--primary), var(--cyan)); opacity: 0.9; }
-.kw-kv { display: grid; gap: 0; }
-.kw-kv div { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 0.76rem; }
-.kw-kv div:last-child { border-bottom: 0; }
-.kw-kv span { color: var(--muted); }
-.kw-kv b { text-align: right; font-weight: 750; }
-
-/* Area cards */
-.kw-area {
-  text-align: left; border: 1px solid var(--line); background: var(--surface);
-  border-radius: var(--radius-sm); padding: 15px;
-  transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease;
-}
-.kw-area:hover { transform: translateY(-2px); border-color: var(--accent, var(--cyan)); }
-.kw-area.active { border-color: var(--primary); background: var(--primary-soft); box-shadow: 0 8px 20px rgba(37,99,235,0.14); }
-.kw-area b { display: block; font-size: 0.82rem; }
-.kw-area small { display: block; margin-top: 4px; color: var(--muted); font-size: 0.7rem; }
-.kw-area .kw-code { font-size: 0.64rem; font-weight: 800; color: var(--primary); letter-spacing: 0.4px; }
-
-/* Steps */
-.kw-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
-.kw-step { display: flex; gap: 14px; align-items: flex-start; }
-.kw-step-n {
-  flex: 0 0 auto; width: 34px; height: 34px; border-radius: 11px;
-  display: grid; place-items: center; color: #fff; font-weight: 800; font-size: 0.8rem;
-  background: var(--tone, var(--primary)); box-shadow: 0 6px 14px color-mix(in srgb, var(--tone, var(--primary)) 28%, transparent);
-}
-.kw-step b { display: block; font-size: 0.82rem; }
-.kw-step p { margin: 3px 0 0; color: var(--muted); font-size: 0.74rem; line-height: 1.55; }
-
-/* ODP topology */
-.kw-odp-wrap {
-  position: relative; overflow: hidden;
-  border: 1px solid var(--line); border-radius: var(--radius-sm);
-  padding: 16px 12px 10px;
-  background:
-    radial-gradient(420px 200px at 50% -10%, rgba(37,99,235,0.12), transparent 65%),
-    var(--surface-2);
-}
-.kw-odp-wrap::before {
-  content: ""; position: absolute; inset: 0;
-  background-image: linear-gradient(rgba(37,99,235,0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(37,99,235,0.06) 1px, transparent 1px);
-  background-size: 24px 24px; pointer-events: none;
-  -webkit-mask-image: linear-gradient(180deg, #000, transparent 85%); mask-image: linear-gradient(180deg, #000, transparent 85%);
-}
-.kw-odp-wrap > * { position: relative; z-index: 1; }
-.kw-legend { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; padding: 0 4px 10px; margin-bottom: 10px; border-bottom: 1px solid var(--line); color: var(--muted); font-size: 0.69rem; font-weight: 650; }
-.kw-legend span { display: inline-flex; align-items: center; gap: 6px; }
-.kw-live { width: 7px; height: 7px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 0 3px var(--cyan-soft); display: inline-block; animation: kwpulse 1.8s ease-in-out infinite; }
-@keyframes kwpulse { 0%,100% { opacity: 1; } 50% { opacity: 0.35; } }
-.kw-svg { width: 100%; max-width: 620px; height: auto; margin: 0 auto; display: block; user-select: none; }
-.kw-svg text { font-family: Inter, "Segoe UI", sans-serif; }
-.kw-svg .fiber-base { fill: none; stroke: var(--line); stroke-width: 5; stroke-linecap: round; }
-.kw-svg .fiber-pulse { fill: none; stroke: var(--cyan); stroke-width: 2.4; stroke-linecap: round; stroke-dasharray: 10 54; animation: kwflow 2s linear infinite; }
-.kw-svg .fiber-route.active .fiber-base { stroke: color-mix(in srgb, var(--primary) 18%, var(--line)); stroke-width: 6; }
-.kw-svg .fiber-route.active .fiber-pulse { stroke: var(--ok); stroke-width: 3.2; animation-duration: 1.2s; }
-@keyframes kwflow { from { stroke-dashoffset: 64; } to { stroke-dashoffset: 0; } }
-.kw-svg .olt-pill { fill: var(--primary); }
-.kw-svg .olt-title { fill: #fff; font-size: 11px; font-weight: 800; }
-.kw-svg .olt-sub { fill: #bfdbfe; font-size: 8.5px; font-weight: 600; }
-.kw-svg .trunk { fill: var(--muted); font-size: 8px; font-weight: 750; letter-spacing: 1px; }
-.kw-svg .node { cursor: pointer; outline: none; }
-.kw-svg .node-box { fill: var(--surface); stroke: var(--line); stroke-width: 1.5; transition: 0.2s ease; }
-.kw-svg .node:hover .node-box, .kw-svg .node:focus-visible .node-box { stroke: var(--cyan); }
-.kw-svg .node.active .node-box { fill: var(--primary-soft); stroke: var(--primary); stroke-width: 2; }
-.kw-svg .node-ring { fill: none; stroke: var(--cyan); stroke-width: 1.5; transform-box: fill-box; transform-origin: center; animation: kwradar 2.6s ease-out infinite; }
-.kw-svg .node.active .node-ring { stroke: var(--ok); }
-@keyframes kwradar { 0% { transform: scale(0.95); opacity: 0.75; } 70% { transform: scale(1.7); opacity: 0; } 100% { transform: scale(1.7); opacity: 0; } }
-.kw-svg .node-core { fill: var(--cyan); stroke: var(--surface); stroke-width: 2; }
-.kw-svg .node.active .node-core { fill: var(--ok); }
-.kw-svg .node-label { fill: var(--ink); font-size: 10px; font-weight: 750; }
-.kw-svg .node-meta { fill: var(--ok); font-size: 8px; font-weight: 650; }
-.kw-detail {
-  display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 12px;
-  background: var(--surface); border: 1px solid var(--line); border-left: 3px solid var(--ok);
-  border-radius: var(--radius-sm); padding: 13px; margin: 14px 0; box-shadow: var(--shadow-sm);
-}
-.kw-detail-icon { width: 36px; height: 36px; border-radius: 11px; display: grid; place-items: center; background: var(--ok-soft); color: var(--ok); }
-.kw-detail b { display: block; font-size: 0.8rem; }
-.kw-detail small { display: block; margin-top: 3px; color: var(--muted); font-size: 0.72rem; }
-.kw-badges { display: flex; flex-wrap: wrap; gap: 7px; }
-.kw-badge {
-  border: 1px solid var(--line); background: var(--surface); color: var(--muted);
-  border-radius: 999px; padding: 7px 11px; font-size: 0.73rem; font-weight: 700;
-  transition: 0.18s ease;
-}
-.kw-badge::before { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--cyan); margin-right: 7px; vertical-align: 1px; }
-.kw-badge:hover { border-color: var(--cyan); color: var(--primary); }
-.kw-badge.active { background: var(--button); border-color: transparent; color: #fff; }
-.kw-badge.active::before { background: #86efac; }
-
-/* Plans */
-.kw-plan { position: relative; display: flex; flex-direction: column; gap: 10px; padding: 20px; border-radius: var(--radius); border: 1px solid var(--line); background: var(--surface); box-shadow: var(--shadow-sm); --tone: var(--primary); --tone-soft: var(--primary-soft); }
-.kw-plan::before { content: ""; position: absolute; inset: 0 0 auto; height: 4px; border-radius: var(--radius) var(--radius) 0 0; background: var(--tone); }
-.kw-plan:nth-child(2) { --tone: var(--purple); --tone-soft: var(--purple-soft); }
-.kw-plan:nth-child(3) { --tone: var(--warn); --tone-soft: var(--warn-soft); }
-.kw-plan h4 { margin: 0; font-size: 0.92rem; }
-.kw-plan-speed { font-size: 0.68rem; font-weight: 800; color: var(--tone); background: var(--tone-soft); padding: 4px 9px; border-radius: 999px; }
-.kw-plan-price { font-size: 1.55rem; font-weight: 800; letter-spacing: -0.6px; color: var(--tone); }
-.kw-plan-price small { font-size: 0.74rem; font-weight: 650; color: var(--muted); }
-.kw-plan ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; font-size: 0.75rem; color: var(--ink-soft); }
-.kw-plan li::before { content: "✓"; color: var(--ok); font-weight: 800; margin-right: 7px; }
-.kw-plan button { margin-top: auto; width: 100%; }
-
-/* Payment methods */
-.kw-methods { display: flex; flex-wrap: wrap; gap: 8px; }
-.kw-method { padding: 9px 12px; border-radius: 11px; border: 1px solid var(--line); background: var(--surface-2); font-size: 0.74rem; font-weight: 750; }
-.kw-method b { color: var(--primary); }
-
-/* FAQ */
-.kw-faq details { border: 1px solid var(--line); border-radius: 12px; background: var(--surface); margin-bottom: 8px; overflow: hidden; }
-.kw-faq summary { list-style: none; cursor: pointer; padding: 13px 42px 13px 15px; font-weight: 750; font-size: 0.78rem; position: relative; }
-.kw-faq summary::-webkit-details-marker { display: none; }
-.kw-faq summary::after { content: "+"; position: absolute; right: 14px; top: 50%; transform: translateY(-50%); width: 22px; height: 22px; border-radius: 7px; display: grid; place-items: center; background: var(--button); color: #fff; font-size: 0.9rem; }
-.kw-faq details[open] summary::after { content: "−"; }
-.kw-faq .answer { padding: 0 15px 14px; color: var(--muted); font-size: 0.75rem; line-height: 1.65; }
-.kw-faq a { color: var(--primary); font-weight: 700; }
-
-/* CTA */
-.kw-cta {
-  text-align: center; border-radius: var(--radius); padding: 26px 20px; color: var(--ink);
-  background: linear-gradient(135deg, #ffffff, #f8fbff);
-  border: 1px solid var(--line);
-  box-shadow: var(--shadow-sm);
-}
-.kw-cta h3 { margin: 0 0 6px; font-size: 1.18rem; }
-.kw-cta p { margin: 0 0 16px; color: var(--muted); font-size: 0.8rem; }
-
-/* Settings */
-.kw-setting { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--line); }
-.kw-setting:last-child { border-bottom: 0; }
-.kw-setting b { display: block; font-size: 0.8rem; }
-.kw-setting small { display: block; color: var(--muted); font-size: 0.72rem; margin-top: 2px; }
-
-/* Footer */
-.kw-footer { border-top: 1px solid var(--line); padding: 18px 30px; display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; color: var(--muted); font-size: 0.7rem; background: var(--surface); }
-.kw-footer a { color: var(--primary); font-weight: 700; text-decoration: none; }
-.kw-footer b { color: var(--ink); font-weight: 800; }
-.kw-overlay { display: none; position: absolute; inset: 0; background: rgba(15,23,42,0.45); z-index: 15; }
-.kw-toast {
-  position: fixed; bottom: 24px; left: 50%; transform: translate(-50%, 20px);
-  background: var(--ink); color: var(--surface); padding: 10px 16px; border-radius: 10px;
-  font-size: 0.76rem; font-weight: 700; opacity: 0; pointer-events: none; transition: 0.2s ease; z-index: 999;
-}
-.kw-toast.show { opacity: 1; transform: translate(-50%, 0); }
-
-/* Bottom navigation (mobile) */
-.kw-bottom-nav { display: none; }
-.kw-bottom-nav [data-tone] { --tone: var(--primary); --tone-soft: var(--primary-soft); }
-.kw-bottom-nav [data-tone="cyan"] { --tone: var(--cyan); --tone-soft: var(--cyan-soft); }
-.kw-bottom-nav [data-tone="green"] { --tone: var(--ok); --tone-soft: var(--ok-soft); }
-.kw-bottom-nav [data-tone="amber"] { --tone: var(--warn); --tone-soft: var(--warn-soft); }
-.kw-bottom-nav [data-tone="indigo"] { --tone: var(--indigo); --tone-soft: var(--indigo-soft); }
-
-@media (max-width: 1080px) {
-  .kw-grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .kw-grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-@media (max-width: 820px) {
-  .kwportal { margin: 0; border-radius: 0; box-shadow: none; overflow: visible; }
-  .kw-shell { display: block; min-height: 0; padding: 0; }
-  .kw-sidebar { position: fixed; z-index: 30; top: 0; bottom: 0; left: 0; width: 268px; height: 100vh; height: 100dvh; max-height: 100dvh; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; border-radius: 0; transform: translateX(-105%); transition: transform 0.24s ease; }
-  .kw-nav-status { display: none; }
-  .kw-shell.nav-open .kw-sidebar { transform: translateX(0); }
-  .kw-shell.nav-open .kw-overlay { display: block; }
-  .kw-shell.nav-open .kw-bottom-nav { display: none; }
-  .kw-menu-btn { display: grid; }
-  .kw-topbar { padding: 12px 18px; }
-  .kw-content { padding: 20px 18px 44px; }
-  .kw-main { padding-bottom: 72px; padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
-  .kw-footer { padding: 16px 18px; }
-  .kw-grid-3, .kw-grid-2 { grid-template-columns: 1fr; }
-  .kw-page-head { align-items: flex-start; flex-direction: column; }
-  .kw-page-head-home .kw-date { display: inline-flex; }
-  .kw-page-head:not(.kw-page-head-home) .kw-date { display: none; }
-  .kw-page-head-home .kw-head-side { align-items: flex-start; width: 100%; }
-  .kw-head-actions { justify-content: flex-start; }
-  .kw-bottom-nav {
-    display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 2px;
-    position: fixed; z-index: 25; left: 0; right: 0; bottom: 0;
-    padding: 6px 6px 6px; padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
-    background: rgba(255, 255, 255, 0.97); backdrop-filter: blur(10px);
-    border-top: 1px solid var(--line); box-shadow: 0 -6px 20px rgba(15, 23, 42, 0.06);
-  }
-  .kw-bottom-nav button, .kw-bottom-nav a {
-    min-width: 0; border: 0; background: transparent; color: var(--muted);
-    display: flex; flex-direction: column; align-items: center; gap: 3px;
-    padding: 6px 2px; border-radius: 10px; text-decoration: none;
-    font-size: 0.62rem; font-weight: 750; line-height: 1.1;
-  }
-  .kw-bottom-nav svg.ic { width: 20px; height: 20px; }
-  .kw-bottom-nav span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .kw-bottom-nav button.active, .kw-bottom-nav a.active { color: var(--tone, var(--primary)); background: var(--tone-soft, var(--primary-soft)); }
-  .kw-toast { bottom: 80px; bottom: calc(80px + env(safe-area-inset-bottom)); }
-}
-@media (max-width: 520px) {
-  .kw-grid-4 { grid-template-columns: 1fr; }
-  .kw-speed-value { font-size: 2.7rem; }
-  .kw-metrics { grid-template-columns: 1fr; }
-  .kw-detail { grid-template-columns: auto 1fr; }
-  .kw-detail .kw-tag { grid-column: 1 / -1; justify-self: start; }
-  .kw-pill { display: none; }
-}
-</style>
-
-<div class="kwportal">
-  <svg xmlns="http://www.w3.org/2000/svg" style="display:none" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <symbol id="kw-i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
-    <symbol id="kw-i-activity" viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></symbol>
-    <symbol id="kw-i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
-    <symbol id="kw-i-card" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></symbol>
-    <symbol id="kw-i-box" viewBox="0 0 24 24"><path d="m21 8-9-5-9 5 9 5 9-5Z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></symbol>
-    <symbol id="kw-i-router" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="9" rx="2"/><path d="M7 11V7m10 4V7"/><path d="M7 16h.01M11 16h.01"/></symbol>
-    <symbol id="kw-i-signal" viewBox="0 0 24 24"><path d="M4 20h.01M8 20v-4M12 20v-8M16 20V8M20 20V4"/></symbol>
-    <symbol id="kw-i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h5"/></symbol>
-    <symbol id="kw-i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 15 4-5 3 3 5-7"/></symbol>
-    <symbol id="kw-i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-2.8 2.8-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21h-4v-.1a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1L4.2 17l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3v-4h.1a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.9L4.2 7 7 4.2l.1.1a1.7 1.7 0 0 0 1.9.3 1.7 1.7 0 0 0 1-1.5V3h4v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1L19.8 7l-.1.1a1.7 1.7 0 0 0-.3 1.9 1.7 1.7 0 0 0 1.5 1H21v4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></symbol>
-    <symbol id="kw-i-wallet" viewBox="0 0 24 24"><path d="M20 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h15a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2H5"/><path d="M16 13h.01"/></symbol>
-    <symbol id="kw-i-chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-8 8H8l-5 2 2-5a8 8 0 1 1 16-5Z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01"/></symbol>
-    <symbol id="kw-i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6 7-11a7 7 0 1 0-14 0c0 5 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
-    <symbol id="kw-i-zap" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></symbol>
-    <symbol id="kw-i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></symbol>
-    <symbol id="kw-i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
-    <symbol id="kw-i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 4 2c-1 .8-1.5 1.3-1.5 2.5M12 17h.01"/></symbol>
-    <symbol id="kw-i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></symbol>
-    <symbol id="kw-i-check" viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></symbol>
-    <symbol id="kw-i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></symbol>
-    <symbol id="kw-i-backup" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></symbol>
-    <symbol id="kw-i-download" viewBox="0 0 24 24"><path d="M12 4v12"/><path d="m7 11 5 5 5-5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></symbol>
-    <symbol id="kw-i-upload" viewBox="0 0 24 24"><path d="M12 16V4"/><path d="m7 9 5-5 5 5"/><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></symbol>
-  </svg>
-
-  <div class="kw-shell">
-    <div class="kw-overlay" id="kwOverlay"></div>
-
-    <aside class="kw-sidebar" aria-label="Menu portal">
-      <div class="kw-brand">
-        <span class="kw-brand-mark"><svg class="ic"><use href="#kw-i-signal"/></svg></span>
-        <span><b>kaliwaru.net</b><small>Portal WiFi</small></span>
-      </div>
-
-      <div class="kw-nav-status">
-        <div class="kw-nav-status-head"><i class="kw-dot" style="color:var(--ok)"></i><strong>Sistem normal</strong></div>
-        <div class="kw-nav-status-line"><svg class="ic sm"><use href="#kw-i-router"/></svg><span><b>6 ODP</b> online · 3 cabang PON</span></div>
-      </div>
-
-      <nav class="kw-nav" aria-label="Navigasi portal">
-        <span class="kw-nav-label">Operasional</span>
-        <button type="button" class="active" data-nav="dashboard" data-tone="blue"><svg class="ic"><use href="#kw-i-grid"/></svg><span>Dashboard</span></button>
-        <button type="button" data-nav="traffic" data-tone="cyan"><svg class="ic"><use href="#kw-i-activity"/></svg><span>Monitoring trafik</span></button>
-        <button type="button" data-nav="customers" data-tone="purple"><svg class="ic"><use href="#kw-i-users"/></svg><span>Pelanggan</span><span class="count">6</span></button>
-        <button type="button" data-nav="payments" data-tone="green"><svg class="ic"><use href="#kw-i-card"/></svg><span>Pembayaran</span></button>
-        <button type="button" data-nav="plans" data-tone="amber"><svg class="ic"><use href="#kw-i-box"/></svg><span>Paket</span></button>
-        <button type="button" data-nav="routers" data-tone="cyan"><svg class="ic"><use href="#kw-i-router"/></svg><span>Router</span></button>
-        <button type="button" data-nav="olt" data-tone="indigo"><svg class="ic"><use href="#kw-i-signal"/></svg><span>OLT &amp; redaman</span><span class="count">3</span></button>
-
-        <span class="kw-nav-label">Keuangan</span>
-        <button type="button" data-nav="invoices" data-tone="indigo"><svg class="ic"><use href="#kw-i-file"/></svg><span>Tagihan &amp; invoice</span></button>
-        <button type="button" data-nav="reports" data-tone="rose"><svg class="ic"><use href="#kw-i-chart"/></svg><span>Laporan keuangan</span></button>
-
-        <span class="kw-nav-label">Sistem</span>
-        <button type="button" data-nav="backup" data-tone="teal"><svg class="ic"><use href="#kw-i-backup"/></svg><span>Backup &amp; pulihkan</span></button>
-        <button type="button" data-nav="settings" data-tone="blue"><svg class="ic"><use href="#kw-i-settings"/></svg><span>Pengaturan aplikasi</span></button>
-        <button type="button" data-nav="admins" data-tone="rose"><svg class="ic"><use href="#kw-i-shield"/></svg><span>Manajemen admin</span></button>
-      </nav>
-
-      <div class="kw-side-foot">
-        <p>© <span id="kwYear">2026</span> kaliwaru.net / richopctn<br>PT. Multi Teknologi Telematika.<br>
-        <a href="https://github.com/richopctn/kaliwaru" target="_blank" rel="noopener">Repo kanonik ↗</a></p>
-      </div>
-    </aside>
-
-    <div class="kw-main">
-      <header class="kw-topbar">
-        <button class="kw-menu-btn" id="kwMenu" type="button" aria-label="Buka menu"><svg class="ic"><use href="#kw-i-menu"/></svg></button>
-        <div class="kw-crumb">Workspace / <b id="kwCrumb">Dashboard</b></div>
-        <div class="kw-top-actions">
-          <span class="kw-pill"><i class="kw-dot"></i> Sistem normal</span>
-        </div>
-      </header>
-
-      <main class="kw-content">
-        <!-- DASHBOARD -->
-        <section data-panel="dashboard">
-          <div class="kw-page-head kw-page-head-home">
-            <div><span class="kw-eyebrow">Ringkasan hari ini</span><h2>Dashboard</h2><p>Cek slot ODP, pilih paket, bayar tagihan, dan pantau koneksi dalam satu tempat.</p></div>
-            <div class="kw-head-side">
-              <span class="kw-date" id="kwToday"><svg class="ic sm"><use href="#kw-i-calendar"/></svg><span id="kwTodayText">Portal aktif</span></span>
-              <div class="kw-head-actions">
-                <a class="kw-btn kw-btn-primary kw-btn-sm" href="https://wa.me/6283873333027?text=Halo%20Admin%20kaliwaru.net,%20saya%20ingin%20cek%20slot%20dan%20jadwal%20pemasangan%20WiFi." target="_blank" rel="noopener"><svg class="ic sm"><use href="#kw-i-chat"/></svg> Chat admin</a>
-                <button class="kw-btn kw-btn-ghost kw-btn-sm" type="button" data-nav="olt"><svg class="ic sm"><use href="#kw-i-pin"/></svg> Cek ODP</button>
-              </div>
-            </div>
-          </div>
-
-          <div class="kw-grid kw-grid-4" style="margin-bottom:16px">
-            <div class="kw-stat tone-blue"><div class="kw-stat-top"><span class="kw-stat-icon"><svg class="ic sm"><use href="#kw-i-pin"/></svg></span><span class="kw-stat-chip">Online</span></div><b>6</b><small>Jalur ODP aktif</small></div>
-            <div class="kw-stat tone-cyan"><div class="kw-stat-top"><span class="kw-stat-icon"><svg class="ic sm"><use href="#kw-i-grid"/></svg></span><span class="kw-stat-chip">Port</span></div><b>72</b><small>Total port PON</small></div>
-            <div class="kw-stat tone-green"><div class="kw-stat-top"><span class="kw-stat-icon"><svg class="ic sm"><use href="#kw-i-signal"/></svg></span><span class="kw-stat-chip">Aktif</span></div><b>3</b><small>Cabang distribusi</small></div>
-            <div class="kw-stat tone-amber"><div class="kw-stat-top"><span class="kw-stat-icon"><svg class="ic sm"><use href="#kw-i-chat"/></svg></span><span class="kw-stat-chip">WA</span></div><b>24/7</b><small>Support WhatsApp</small></div>
-          </div>
-
-          <div class="kw-card">
-            <div class="kw-card-head"><div class="kw-card-title"><span class="kw-card-icon"><svg class="ic sm"><use href="#kw-i-grid"/></svg></span> Akses cepat</div><span class="kw-tag">Paling sering dipakai</span></div>
-            <div class="kw-grid kw-grid-4">
-              <button class="kw-tile" type="button" data-nav="traffic"><span class="kw-card-icon tone-cyan"><svg class="ic sm"><use href="#kw-i-activity"/></svg></span><span><b>Uji kecepatan</b><small>Cek kualitas koneksi</small></span></button>
-              <button class="kw-tile" type="button" data-nav="plans"><span class="kw-card-icon tone-purple"><svg class="ic sm"><use href="#kw-i-box"/></svg></span><span><b>Pilih paket</b><small>11 / 30 / 50 Mbps</small></span></button>
-              <button class="kw-tile" type="button" data-nav="invoices"><span class="kw-card-icon tone-blue"><svg class="ic sm"><use href="#kw-i-wallet"/></svg></span><span><b>Bayar tagihan</b><small>QRIS &amp; e-wallet</small></span></button>
-              <button class="kw-tile" type="button" data-nav="settings"><span class="kw-card-icon tone-green"><svg class="ic sm"><use href="#kw-i-help"/></svg></span><span><b>Bantuan</b><small>FAQ &amp; preferensi</small></span></button>
-            </div>
-          </div>
-        </section>
-
-        <!-- TRAFFIC -->
-        <section data-panel="traffic" class="hidden">
-          <div class="kw-page-head"><div><span class="kw-eyebrow">Operasional</span><h2>Monitoring trafik</h2><p>Simulasi pengukuran kecepatan dan kualitas sinyal rumah Anda.</p></div><span class="kw-date" id="kwTestStatus">Siap uji</span></div>
-          <div class="kw-grid kw-grid-2">
-            <div class="kw-card kw-speed">
-              <div class="kw-speed-value" id="kwSpeed">0.0</div>
-              <div class="kw-speed-unit">Mbps · Download</div>
-              <div class="kw-progress"><i id="kwProgress"></i></div>
-              <div class="kw-metrics">
-                <div class="kw-metric"><small>Ping</small><b id="kwPing">— ms</b></div>
-                <div class="kw-metric"><small>Jitter</small><b id="kwJitter">— ms</b></div>
-                <div class="kw-metric"><small>Download</small><b id="kwDl">— Mbps</b></div>
-              </div>
-              <button class="kw-btn kw-btn-solid" id="kwStart" type="button"><svg class="ic sm"><use href="#kw-i-zap"/></svg> Mulai speedtest</button>
-              <div class="kw-note" id="kwNote">Pastikan tidak sedang mengunduh file besar saat pengujian.</div>
-              <div class="kw-links"><a href="https://www.speedtest.net" target="_blank" rel="noopener">Speedtest.net ↗</a><a href="https://fast.com" target="_blank" rel="noopener">Fast.com ↗</a><a href="https://speed.cloudflare.com" target="_blank" rel="noopener">Cloudflare ↗</a></div>
-            </div>
-            <div class="kw-stack">
-              <div class="kw-card"><div class="kw-card-head"><div class="kw-card-title"><span class="kw-card-icon"><svg class="ic sm"><use href="#kw-i-signal"/></svg></span> Kualitas sinyal</div><span class="kw-tag ok">Normal</span></div>
-                <div class="kw-bars"><i style="height:32%"></i><i style="height:48%"></i><i style="height:66%"></i><i style="height:82%"></i><i style="height:96%"></i><i style="height:74%"></i><i style="height:88%"></i><i style="height:58%"></i></div>
-                <div class="kw-kv"><div><span>Redaman rata-rata</span><b>−17.5 dBm</b></div><div><span>Cabang aktif</span><b>PON-01 / 02 / 03</b></div><div><span>Status ODP</span><b style="color:var(--ok)">6 Online</b></div></div>
-              </div>
-              <div class="kw-card"><div class="kw-card-head"><div class="kw-card-title"><span class="kw-card-icon"><svg class="ic sm"><use href="#kw-i-chat"/></svg></span> Hasil di bawah paket?</div></div><p class="kw-note" style="margin:0 0 12px">Sertakan angka speedtest saat melapor agar teknisi bisa menindaklanjuti lebih cepat.</p><a class="kw-btn kw-btn-wa" href="https://wa.me/6283873333027?text=Halo%20Admin%20kaliwaru.net,%20hasil%20speedtest%20saya%20di%20bawah%20paket.%20Mohon%20ditindaklanjuti." target="_blank" rel="noopener"><svg class="ic sm"><use href="#kw-i-chat"/></svg> Lapor gangguan</a></div>
-            </div>
-          </div>
-        </section>
-
-        <!-- CUSTOMERS -->
-        <section data-panel="customers" class="hidden">
-          <div class="kw-page-head"><div><span class="kw-eyebrow">Operasional</span><h2>Pelanggan</h2><p>Enam wilayah layanan dengan titik ODP aktif di area Kaliwaru, Pacitan.</p></div><span class="kw-date">6 area terjangkau</span></div>
-          <div class="kw-grid kw-grid-3" id="kwAreaCards">
-            <button class="kw-area active" type="button" data-odp="kaliwaru"><span class="kw-code">KLW-01 · 16 PORT</span><b>Kaliwaru</b><small>Status: Aktif Normal</small></button>
-            <button class="kw-area" type="button" data-odp="worawari"><span class="kw-code">WRW-02 · 16 PORT</span><b>Wora-wari</b><small>Status: Aktif Normal</small></button>
-            <button class="kw-area" type="button" data-odp="nglaran"><span class="kw-code">NGL-03 · 8 PORT</span><b>Nglaran</b><small>Status: Aktif Normal</small></button>
-            <button class="kw-area" type="button" data-odp="mantren"><span class="kw-code">MTR-04 · 16 PORT</span><b>Mantren</b><small>Status: Aktif Normal</small></button>
-            <button class="kw-area" type="button" data-odp="klesem"><span class="kw-code">KLS-05 · 8 PORT</span><b>Klesem</b><small>Status: Aktif Normal</small></button>
-            <button class="kw-area" type="button" data-odp="karanganyar"><span class="kw-code">KRA-06 · 16 PORT</span><b>Karanganyar</b><small>Status: Aktif Normal</small></button>
-          </div>
-          <div class="kw-card" style="margin-top:16px"><div class="kw-card-head"><div class="kw-card-title"><span class="kw-card-icon"><svg class="ic sm"><use href="#kw-i-file"/></svg></span> Informasi layanan</div></div><div class="kw-kv"><div><span>Wilayah cakupan</span><b>Kaliwaru, Wora-wari, Nglaran, Mantren, Klesem, Karanganyar</b></div><div><span>Jatuh tempo tagihan</span><b>Tanggal 20 setiap bulan</b></div><div><span>Jam operasional</span><b>Senin–Sabtu, 08.00–20.00 WIB</b></div><div><span>Kontak layanan</span><button class="kw-btn kw-btn-soft" id="kwCopy" type="button" style="padding:5px 10px"><svg class="ic sm"><use href="#kw-i-copy"/></svg> 0838-7333-3027</button></div></div></div>
-        </section>
-
-        <!-- PAYMENTS -->
-        <section data-panel="payments" class="hidden">
-          <div class="kw-page-head"><div><span class="kw-eyebrow">Operasional</span><h2>Pembayaran</h2><p>Bayar tagihan bulanan tanpa perlu akun—cukup pilih metode dan konfirmasi ke admin.</p></div><span class="kw-date">Jatuh tempo tanggal 20</span></div>
-          <div class="kw-grid kw-grid-2">
-            <div class="kw-card"><div class="kw-card-head"><div class="kw-card-title"><span class="kw-card-icon"><svg class="ic sm"><use href="#kw-i-wallet"/></svg></span> Metode pembayaran</div><span class="kw-tag ok">Tersedia</span></div><div class="kw-methods"><span class="kw-method"><b>QRIS</b></span><span class="kw-method"><b>SeaBank</b></span><span class="kw-method"><b>BRI</b></span><span class="kw-method"><b>DANA</b></span><span class="kw-method"><b>Tunai</b></span></div><p class="kw-note">Bulan pertama prorata · tanpa biaya instalasi untuk promo area tertentu.</p><a class="kw-btn kw-btn-solid" href="bayar.html" style="margin-top:12px"><svg class="ic sm"><use href="#kw-i-wallet"/></svg> Buka halaman bayar</a></div>
-            <div class="kw-card"><div class="kw-card-head"><div class="kw-card-title"><span class="kw-card-icon"><svg class="ic sm"><use href="#kw-i-check"/></svg></span> Alur konfirmasi</div></div><ol class="kw-steps"><li class="kw-step tone-blue"><span class="kw-step-n">1</span><div><b>Transfer / scan QRIS</b><p>Gunakan nama pelanggan dan nominal sesuai tagihan.</p></div></li><li class="kw-step tone-cyan"><span class="kw-step-n">2</span><div><b>Simpan bukti bayar</b><p>Foto atau screenshot transaksi Anda.</p></div></li><li class="kw-step tone-green"><span class="kw-step-n">3</span><div><b>Kirim ke admin</b><p>Konfirmasi via WhatsApp agar tagihan ditandai lunas.</p></div></li></ol></div>
-          </div>
-        </section>
-
-        <!-- PLANS -->
-        <section data-panel="plans" class="hidden">
-          <div class="kw-page-head"><div><span class="kw-eyebrow">Operasional</span><h2>Paket</h2><p>Pilih kecepatan yang paling pas untuk kebutuhan rumah Anda.</p></div><span class="kw-tag warn">Promo area</span></div>
-          <div class="kw-grid kw-grid-3" id="kwPlans">
-            <article class="kw-plan"><h4>Rumah Basics</h4><span class="kw-plan-speed">11 Mbps</span><div class="kw-plan-price">Rp 100rb <small>/ bulan</small></div><ul><li>1 unit ONT WiFi</li><li>Kuota tanpa batas</li><li>Support via WhatsApp</li></ul><button class="kw-btn kw-btn-soft" type="button" data-plan="Rumah Basics" data-price="Rp 100.000/bulan">Pilih &amp; chat</button></article>
-            <article class="kw-plan"><span class="kw-tag ok" style="align-self:flex-start">Paling laku</span><h4>Rumah Plus</h4><span class="kw-plan-speed">30 Mbps</span><div class="kw-plan-price">Rp 150rb <small>/ bulan</small></div><ul><li>ONT WiFi dual-band</li><li>Streaming HD lancar</li><li>Prioritas gangguan</li></ul><button class="kw-btn kw-btn-solid" type="button" data-plan="Rumah Plus" data-price="Rp 150.000/bulan">Pilih &amp; chat</button></article>
-            <article class="kw-plan"><h4>Gaming Max</h4><span class="kw-plan-speed">50 Mbps</span><div class="kw-plan-price">Rp 200rb <small>/ bulan</small></div><ul><li>Latensi rendah</li><li>Multi-perangkat stabil</li><li>Bantuan setup router</li></ul><button class="kw-btn kw-btn-soft" type="button" data-plan="Gaming Max" data-price="Rp 200.000/bulan">Pilih &amp; chat</button></article>
-          </div>
-          <p class="kw-note" style="text-align:center;margin-top:14px">Harga dapat berubah; konfirmasi ketersediaan &amp; promo terbaru ke admin.</p>
-        </section>
-
-        <!-- ROUTERS -->
-        <section data-panel="routers" class="hidden">
-          <div class="kw-page-head"><div><span class="kw-eyebrow">Operasional</span><h2>Router</h2><p>Perangkat dan tahapan pemasangan WiFi di rumah pelanggan.</p></div><span class="kw-date">± 1–2 hari</span></div>
-          <div class="kw-grid kw-grid-2">
-            <div class="kw-card"><div class="kw-card-head"><div class="kw-card-title"><span class="kw-card-icon"><svg class="ic sm"><use href="#kw-i-router"/></svg></span> Perangkat pelanggan</div></div><div class="kw-kv"><div><span>Unit utama</span><b>ONT WiFi dual-band</b></div><div><span>Koneksi</span><b>Fiber optic PON</b></div><div><span>Setup</span><b>Dibantu teknisi lokal</b></div><div><span>Garansi perangkat</span><b>Ikuti ketentuan pendaftaran</b></div></div></div>
-            <div class="kw-card"><div class="kw-card-head"><div class="kw-card-title"><span class="kw-card-icon"><svg class="ic sm"><use href="#kw-i-box"/></svg></span> Cara pasang</div></div><ol class="kw-steps"><li class="kw-step tone-blue"><span class="kw-step-n">1</span><div><b>Cek coverage &amp; slot ODP</b><p>Pilih wilayah pada menu OLT &amp; redaman.</p></div></li><li class="kw-step tone-cyan"><span class="kw-step-n">2</span><div><b>Pilih paket &amp; data diri</b><p>Kirim nama, alamat, dan nomor WhatsApp.</p></div></li><li class="kw-step tone-purple"><span class="kw-step-n">3</span><div><b>Survey &amp; penarikan kabel</b><p>Teknisi menentukan jalur drop terbaik.</p></div></li><li class="kw-step tone-green"><span class="kw-step-n">4</span><div><b>Instalasi &amp; aktivasi</b><p>ONT dikonfigurasi dan sinyal diuji.</p></div></li></ol></div>
-          </div>
-          <div class="kw-card" style="margin-top:16px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap"><div><b style="font-size:0.82rem">Tools teknisi lapangan</b><div class="kw-note">Kalkulator redaman splitter rasio &amp; jalur distribusi PON OLT.</div></div><a class="kw-btn kw-btn-soft" href="olt.html"><svg class="ic sm"><use href="#kw-i-chart"/></svg> Buka kalkulator OLT</a></div>
-        </section>
-
-        <!-- OLT -->
-        <section data-panel="olt" class="hidden">
-          <div class="kw-page-head"><div><span class="kw-eyebrow">Operasional</span><h2>OLT &amp; redaman</h2><p>Distribusi kabel fiber dari OLT pusat ke enam titik ODP aktif.</p></div><span class="kw-date">Redaman −17.5 dBm</span></div>
-          <div class="kw-card">
-            <div class="kw-card-head"><div class="kw-card-title"><span class="kw-card-icon"><svg class="ic sm"><use href="#kw-i-signal"/></svg></span> Topologi jalur ODP</div><span class="kw-tag ok">6 ODP online</span></div>
-            <div class="kw-odp-wrap">
-              <div class="kw-legend"><span><i class="kw-live"></i> Sinyal optik aktif (PON)</span><span>6 ODP · 3 cabang PON · ketuk titik untuk detail</span></div>
-              <svg class="kw-svg" viewBox="0 0 460 274" role="img" aria-label="Diagram jalur OLT ke enam titik ODP">
-                <g aria-hidden="true"><path d="M 230 60 V 228" stroke="var(--line)" stroke-width="2" stroke-dasharray="4 6"/><text x="238" y="72" class="trunk">PON-01 / 02 / 03</text></g>
-                <g class="fiber-route" id="kwRoute-kaliwaru"><path class="fiber-base" d="M 230 58 H 74 V 96"/><path class="fiber-pulse" d="M 230 58 H 74 V 96"/></g>
-                <g class="fiber-route" id="kwRoute-worawari"><path class="fiber-base" d="M 230 58 V 96"/><path class="fiber-pulse" style="animation-delay:-0.35s" d="M 230 58 V 96"/></g>
-                <g class="fiber-route" id="kwRoute-nglaran"><path class="fiber-base" d="M 230 58 H 386 V 96"/><path class="fiber-pulse" style="animation-delay:-0.7s" d="M 230 58 H 386 V 96"/></g>
-                <g class="fiber-route" id="kwRoute-mantren"><path class="fiber-base" d="M 230 58 H 74 V 210"/><path class="fiber-pulse" style="animation-delay:-1.05s" d="M 230 58 H 74 V 210"/></g>
-                <g class="fiber-route" id="kwRoute-klesem"><path class="fiber-base" d="M 230 58 V 210"/><path class="fiber-pulse" style="animation-delay:-1.4s" d="M 230 58 V 210"/></g>
-                <g class="fiber-route" id="kwRoute-karanganyar"><path class="fiber-base" d="M 230 58 H 386 V 210"/><path class="fiber-pulse" style="animation-delay:-1.75s" d="M 230 58 H 386 V 210"/></g>
-                <g aria-label="Server OLT pusat"><rect class="olt-pill" x="156" y="12" width="148" height="34" rx="17"/><text class="olt-title" x="230" y="27" text-anchor="middle">SERVER OLT PUSAT</text><text class="olt-sub" x="230" y="39" text-anchor="middle">kaliwaru.net NOC</text></g>
-                <g class="node" id="kwNode-kaliwaru" data-odp="kaliwaru"><circle class="node-ring" cx="74" cy="96" r="10"/><circle class="node-core" cx="74" cy="96" r="5.5"/><rect class="node-box" x="18" y="112" width="112" height="34" rx="9"/><text class="node-label" x="74" y="126" text-anchor="middle">ODP Kaliwaru</text><text class="node-meta" x="74" y="138" text-anchor="middle">KLW-01 • 16 Port</text></g>
-                <g class="node" id="kwNode-worawari" data-odp="worawari"><circle class="node-ring" style="animation-delay:0.4s" cx="230" cy="96" r="10"/><circle class="node-core" cx="230" cy="96" r="5.5"/><rect class="node-box" x="174" y="112" width="112" height="34" rx="9"/><text class="node-label" x="230" y="126" text-anchor="middle">ODP Wora-wari</text><text class="node-meta" x="230" y="138" text-anchor="middle">WRW-02 • 16 Port</text></g>
-                <g class="node" id="kwNode-nglaran" data-odp="nglaran"><circle class="node-ring" style="animation-delay:0.8s" cx="386" cy="96" r="10"/><circle class="node-core" cx="386" cy="96" r="5.5"/><rect class="node-box" x="330" y="112" width="112" height="34" rx="9"/><text class="node-label" x="386" y="126" text-anchor="middle">ODP Nglaran</text><text class="node-meta" x="386" y="138" text-anchor="middle">NGL-03 • 8 Port</text></g>
-                <g class="node" id="kwNode-mantren" data-odp="mantren"><circle class="node-ring" style="animation-delay:1.1s" cx="74" cy="210" r="10"/><circle class="node-core" cx="74" cy="210" r="5.5"/><rect class="node-box" x="18" y="226" width="112" height="34" rx="9"/><text class="node-label" x="74" y="240" text-anchor="middle">ODP Mantren</text><text class="node-meta" x="74" y="252" text-anchor="middle">MTR-04 • 16 Port</text></g>
-                <g class="node" id="kwNode-klesem" data-odp="klesem"><circle class="node-ring" style="animation-delay:1.5s" cx="230" cy="210" r="10"/><circle class="node-core" cx="230" cy="210" r="5.5"/><rect class="node-box" x="174" y="226" width="112" height="34" rx="9"/><text class="node-label" x="230" y="240" text-anchor="middle">ODP Klesem</text><text class="node-meta" x="230" y="252" text-anchor="middle">KLS-05 • 8 Port</text></g>
-                <g class="node" id="kwNode-karanganyar" data-odp="karanganyar"><circle class="node-ring" style="animation-delay:1.8s" cx="386" cy="210" r="10"/><circle class="node-core" cx="386" cy="210" r="5.5"/><rect class="node-box" x="330" y="226" width="112" height="34" rx="9"/><text class="node-label" x="386" y="240" text-anchor="middle">ODP Karanganyar</text><text class="node-meta" x="386" y="252" text-anchor="middle">KRA-06 • 16 Port</text></g>
-              </svg>
-            </div>
-            <div class="kw-detail" role="status" aria-live="polite"><span class="kw-detail-icon"><svg class="ic sm"><use href="#kw-i-signal"/></svg></span><div><b id="kwOdpTitle">Jalur ODP-KLW-01 (PON-01)</b><small id="kwOdpMeta">Status: Aktif Normal • Sinyal −16.8 dBm • Port Tersedia</small></div><span class="kw-tag ok">Online</span></div>
-            <div class="kw-badges" id="kwBadges"><button class="kw-badge active" type="button" data-odp="kaliwaru">Kaliwaru</button><button class="kw-badge" type="button" data-odp="worawari">Wora-wari</button><button class="kw-badge" type="button" data-odp="nglaran">Nglaran</button><button class="kw-badge" type="button" data-odp="mantren">Mantren</button><button class="kw-badge" type="button" data-odp="klesem">Klesem</button><button class="kw-badge" type="button" data-odp="karanganyar">Karanganyar</button></div>
-            <div class="kw-card" style="margin-top:14px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;box-shadow:none;background:var(--surface-2)"><span style="font-size:0.76rem;color:var(--muted)">Mau pasang baru di titik ODP terpilih?</span><a class="kw-btn kw-btn-wa" id="kwOdpWa" href="https://wa.me/6283873333027" target="_blank" rel="noopener"><svg class="ic sm"><use href="#kw-i-chat"/></svg> Tanya slot Kaliwaru</a></div>
-          </div>
-        </section>
-
-        <!-- INVOICES -->
-        <section data-panel="invoices" class="hidden">
-          <div class="kw-page-head"><div><span class="kw-eyebrow">Keuangan</span><h2>Tagihan &amp; invoice</h2><p>Ringkasan pembayaran bulanan dan cara konfirmasi tagihan.</p></div><span class="kw-date">Periode aktif</span></div>
-          <div class="kw-grid kw-grid-3" style="margin-bottom:16px">
-            <div class="kw-stat tone-blue"><div class="kw-stat-top"><span class="kw-stat-icon"><svg class="ic sm"><use href="#kw-i-wallet"/></svg></span></div><b>Rp 150rb</b><small>Paket Rumah Plus</small></div>
-            <div class="kw-stat tone-amber"><div class="kw-stat-top"><span class="kw-stat-icon"><svg class="ic sm"><use href="#kw-i-file"/></svg></span></div><b>20</b><small>Jatuh tempo tiap bulan</small></div>
-            <div class="kw-stat tone-green"><div class="kw-stat-top"><span class="kw-stat-icon"><svg class="ic sm"><use href="#kw-i-check"/></svg></span></div><b>0</b><small>Tagihan tertunggak</small></div>
-          </div>
-          <div class="kw-card"><div class="kw-card-head"><div class="kw-card-title"><span class="kw-card-icon"><svg class="ic sm"><use href="#kw-i-file"/></svg></span> Invoice terbaru</div><span class="kw-tag ok">Lunas</span></div><div class="kw-kv"><div><span>Nomor invoice</span><b>INV-KW-2026-001</b></div><div><span>Paket</span><b>Rumah Plus · 30 Mbps</b></div><div><span>Nominal</span><b>Rp 150.000</b></div><div><span>Status</span><b style="color:var(--ok)">Dikonfirmasi admin</b></div></div><div class="kw-note">Contoh tampilan invoice. Data tagihan sebenarnya dikonfirmasi melalui aplikasi billing Kaliwarunet.</div><a class="kw-btn kw-btn-solid" href="bayar.html" style="margin-top:12px"><svg class="ic sm"><use href="#kw-i-wallet"/></svg> Bayar tagihan</a></div>
-        </section>
-
-        <!-- REPORTS -->
-        <section data-panel="reports" class="hidden">
-          <div class="kw-page-head"><div><span class="kw-eyebrow">Keuangan</span><h2>Laporan keuangan</h2><p>Ringkasan arus pembayaran pelanggan area Kaliwaru.</p></div><span class="kw-date">Ringkasan demo</span></div>
-          <div class="kw-grid kw-grid-3" style="margin-bottom:16px">
-            <div class="kw-stat tone-green"><div class="kw-stat-top"><span class="kw-stat-icon"><svg class="ic sm"><use href="#kw-i-check"/></svg></span></div><b>100%</b><small>Pembayaran terverifikasi</small></div>
-            <div class="kw-stat tone-blue"><div class="kw-stat-top"><span class="kw-stat-icon"><svg class="ic sm"><use href="#kw-i-chart"/></svg></span></div><b>3</b><small>Metode dominan</small></div>
-            <div class="kw-stat tone-purple"><div class="kw-stat-top"><span class="kw-stat-icon"><svg class="ic sm"><use href="#kw-i-users"/></svg></span></div><b>6</b><small>Area pelanggan</small></div>
-          </div>
-          <div class="kw-card"><div class="kw-card-head"><div class="kw-card-title"><span class="kw-card-icon"><svg class="ic sm"><use href="#kw-i-chart"/></svg></span> Komposisi metode bayar</div></div><div class="kw-bars" style="height:88px"><i style="height:78%"></i><i style="height:52%"></i><i style="height:64%"></i><i style="height:44%"></i><i style="height:30%"></i></div><div class="kw-methods"><span class="kw-method"><b>QRIS</b> paling sering</span><span class="kw-method"><b>e-wallet</b> stabil</span><span class="kw-method"><b>transfer bank</b> tersedia</span></div></div>
-        </section>
-
-        <!-- BACKUP -->
-        <section data-panel="backup" class="hidden">
-          <div class="kw-page-head"><div><span class="kw-eyebrow">Sistem</span><h2>Backup &amp; pulihkan</h2><p>Pastikan konfigurasi dan data pelanggan dapat dikembalikan saat dibutuhkan.</p></div><span class="kw-tag ok">Siap</span></div>
-          <div class="kw-grid kw-grid-2">
-            <div class="kw-card"><div class="kw-card-head"><div class="kw-card-title"><span class="kw-card-icon"><svg class="ic sm"><use href="#kw-i-backup"/></svg></span> Cadangan terbaru</div><span class="kw-tag ok">Terverifikasi</span></div><div class="kw-kv"><div><span>Sumber data</span><b>Aplikasi billing Kaliwarunet</b></div><div><span>Jenis cadangan</span><b>Konfigurasi &amp; tagihan</b></div><div><span>Interval</span><b>Harian</b></div><div><span>Status</span><b style="color:var(--ok)">Siap dipulihkan</b></div></div><p class="kw-note">Portal ini menampilkan ringkasan. Proses backup dan pemulihan penuh dilakukan oleh admin billing.</p></div>
-            <div class="kw-card"><div class="kw-card-head"><div class="kw-card-title"><span class="kw-card-icon"><svg class="ic sm"><use href="#kw-i-shield"/></svg></span> Langkah pemulihan</div></div><ol class="kw-steps"><li class="kw-step tone-blue"><span class="kw-step-n">1</span><div><b>Hubungi admin</b><p>Sampaikan wilayah dan data yang perlu dikembalikan.</p></div></li><li class="kw-step tone-cyan"><span class="kw-step-n">2</span><div><b>Verifikasi identitas</b><p>Admin memastikan kepemilikan akun pelanggan.</p></div></li><li class="kw-step tone-green"><span class="kw-step-n">3</span><div><b>Pulihkan dari arsip</b><p>Cadangan diterapkan lalu koneksi diuji kembali.</p></div></li></ol><a class="kw-btn kw-btn-wa" href="https://wa.me/6283873333027?text=Halo%20Admin%20kaliwaru.net,%20saya%20butuh%20bantuan%20backup%20atau%20pemulihan%20data%20pelanggan." target="_blank" rel="noopener"><svg class="ic sm"><use href="#kw-i-chat"/></svg> Minta bantuan pulihkan</a></div>
-          </div>
-        </section>
-
-        <!-- SETTINGS -->
-        <section data-panel="settings" class="hidden">
-          <div class="kw-page-head"><div><span class="kw-eyebrow">Sistem</span><h2>Pengaturan aplikasi</h2><p>Preferensi tampilan dan kanal bantuan pelanggan.</p></div><span class="kw-date">Tersimpan di perangkat</span></div>
-          <div class="kw-grid kw-grid-2">
-            <div class="kw-card"><div class="kw-card-head"><div class="kw-card-title"><span class="kw-card-icon"><svg class="ic sm"><use href="#kw-i-settings"/></svg></span> Preferensi tampilan</div></div><div class="kw-setting"><div><b>Tampilan</b><small>Skema putih bersih dengan aksen biru.</small></div><span class="kw-tag ok">Putih</span></div><div class="kw-setting"><div><b>Bahasa</b><small>Portal menggunakan Bahasa Indonesia.</small></div><span class="kw-tag">ID</span></div><div class="kw-setting"><div><b>Portal utama</b><small>Kembali ke halaman beranda portal yang biasa.</small></div><a class="kw-btn kw-btn-soft" href="/">Buka beranda</a></div></div>
-            <div class="kw-card"><div class="kw-card-head"><div class="kw-card-title"><span class="kw-card-icon"><svg class="ic sm"><use href="#kw-i-help"/></svg></span> Bantuan &amp; FAQ</div></div><div class="kw-faq"><details><summary>Apakah wilayah saya sudah terjangkau?</summary><div class="answer">Cek menu <b>OLT &amp; redaman</b>. Jika wilayah belum ada, tanyakan ke admin via WhatsApp.</div></details><details><summary>Kapan tagihan harus dibayar?</summary><div class="answer">Setiap tanggal 20. Pembayaran lewat QRIS, SeaBank, BRI, DANA, atau tunai.</div></details><details><summary>Berapa lama proses pemasangan?</summary><div class="answer">Umumnya 1–2 hari kerja setelah slot ODP dan jadwal survey dikonfirmasi.</div></details><details><summary>Internet lemot, apa yang harus saya lakukan?</summary><div class="answer">Jalankan speedtest di menu <b>Monitoring trafik</b>, lalu kirim hasilnya ke admin.</div></details></div></div>
-          </div>
-          <div class="kw-cta" style="margin-top:16px"><h3>Siap pasang WiFi di rumah?</h3><p>Cek slot terdekat dan dapatkan jadwal pemasangan hari ini.</p><a class="kw-btn kw-btn-primary" href="https://wa.me/6283873333027?text=Halo%20Admin%20kaliwaru.net,%20saya%20ingin%20cek%20slot%20dan%20jadwal%20pemasangan%20WiFi." target="_blank" rel="noopener"><svg class="ic sm"><use href="#kw-i-chat"/></svg> Chat admin sekarang</a></div>
-        </section>
-
-        <!-- ADMINS -->
-        <section data-panel="admins" class="hidden">
-          <div class="kw-page-head"><div><span class="kw-eyebrow">Sistem</span><h2>Manajemen admin</h2><p>Pengelola portal dan pembagian peran di kaliwaru.net.</p></div><span class="kw-date">3 peran</span></div>
-          <div class="kw-grid kw-grid-3">
-            <div class="kw-card" style="text-align:center"><span class="kw-avatar" style="margin:0 auto 10px;width:52px;height:52px;font-size:1rem">RH</span><b style="font-size:0.84rem">Richo Hardian</b><div class="kw-note" style="margin-top:3px">Admin utama · Blogger &amp; repo</div><span class="kw-tag ok" style="margin-top:12px;display:inline-block">Aktif</span></div>
-            <div class="kw-card" style="text-align:center"><span class="kw-avatar" style="margin:0 auto 10px;width:52px;height:52px;font-size:1rem;background:linear-gradient(135deg,#0891b2,#4f46e5)">TL</span><b style="font-size:0.84rem">Teknisi lapangan</b><div class="kw-note" style="margin-top:3px">Survey ODP &amp; instalasi ONT</div><span class="kw-tag" style="margin-top:12px;display:inline-block">Operasional</span></div>
-            <div class="kw-card" style="text-align:center"><span class="kw-avatar" style="margin:0 auto 10px;width:52px;height:52px;font-size:1rem;background:linear-gradient(135deg,#059669,#d97706)">KF</span><b style="font-size:0.84rem">Keuangan</b><div class="kw-note" style="margin-top:3px">Konfirmasi tagihan &amp; invoice</div><span class="kw-tag" style="margin-top:12px;display:inline-block">Operasional</span></div>
-          </div>
-          <div class="kw-card" style="margin-top:16px"><div class="kw-card-head"><div class="kw-card-title"><span class="kw-card-icon"><svg class="ic sm"><use href="#kw-i-shield"/></svg></span> Akses &amp; keamanan</div></div><div class="kw-kv"><div><span>Login portal</span><b>Akun Google Blogger</b></div><div><span>Perubahan peran</span><b>Sesuai prosedur internal</b></div><div><span>Kontak layanan</span><b>0838-7333-3027</b></div></div></div>
-        </section>
-      </main>
-
-      <footer class="kw-footer"><span>© <span class="kwYearFoot">2026</span> <b>kaliwaru.net / richopctn</b> · PT. Multi Teknologi Telematika</span><span><a href="https://github.com/richopctn/kaliwaru" target="_blank" rel="noopener">Repo kanonik</a> · <a href="https://kaliwarunet.my.id" target="_blank" rel="noopener">Situs resmi</a></span></footer>
-
-      <nav class="kw-bottom-nav" aria-label="Navigasi cepat">
-        <button type="button" class="active" data-nav="dashboard" data-tone="blue" aria-label="Dashboard"><svg class="ic"><use href="#kw-i-grid"/></svg><span>Dashboard</span></button>
-        <button type="button" data-nav="olt" data-tone="indigo" aria-label="ODP"><svg class="ic"><use href="#kw-i-signal"/></svg><span>ODP</span></button>
-        <button type="button" data-nav="plans" data-tone="amber" aria-label="Paket"><svg class="ic"><use href="#kw-i-box"/></svg><span>Paket</span></button>
-        <button type="button" data-nav="invoices" data-tone="green" aria-label="Bayar"><svg class="ic"><use href="#kw-i-wallet"/></svg><span>Bayar</span></button>
-        <a href="https://wa.me/6283873333027?text=Halo%20Admin%20kaliwaru.net,%20saya%20butuh%20bantuan." target="_blank" rel="noopener" aria-label="Chat"><svg class="ic"><use href="#kw-i-chat"/></svg><span>Chat</span></a>
-      </nav>
-    </div>
-  </div>
-  <div class="kw-toast" id="kwToast" role="status"></div>
-
-<script>
-(function () {
-  var root = document.querySelector('.kwportal');
-  if (!root) return;
-  var shell = root.querySelector('.kw-shell');
-  var crumb = document.getElementById('kwCrumb');
-  var panels = root.querySelectorAll('[data-panel]');
-  var navButtons = root.querySelectorAll('.kw-nav button[data-nav], .kw-bottom-nav button[data-nav]');
-  var overlay = document.getElementById('kwOverlay');
-  var menuBtn = document.getElementById('kwMenu');
-  var toast = document.getElementById('kwToast');
-
-  function say(msg) {
-    if (!toast) return;
-    toast.textContent = msg;
-    toast.classList.add('show');
-    clearTimeout(say.timer);
-    say.timer = setTimeout(function () { toast.classList.remove('show'); }, 2200);
-  }
-
-  function show(name) {
-    panels.forEach(function (p) { p.classList.toggle('hidden', p.getAttribute('data-panel') !== name); });
-    navButtons.forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-nav') === name); });
-    var active = root.querySelector('.kw-nav button[data-nav="' + name + '"]');
-    if (crumb) {
-      var label = active ? (active.querySelector('span:not(.count)') || active).textContent.trim() : name;
-      crumb.textContent = label;
+      /* Palet peta jalur ODP */
+      --map-bg: #e9f3ec;
+      --map-park: #cde7d1;
+      --map-water: #a9d6ee;
+      --map-water-2: #d8eef9;
+      --map-block: #c7d6ca;
+      --map-road: #ffffff;
+      --map-road-edge: #d5e2d9;
+      --map-ink: #0f3140;
+      --map-meta: #47656f;
+      --map-boundary: rgba(10, 126, 164, 0.35);
+      --fiber-base: rgba(2, 132, 199, 0.46);
+      --fiber-pulse: #0891b2;
+      --fiber-glow: rgba(8, 145, 178, 0.6);
+      --fiber-active: #059669;
+      --fiber-active-glow: rgba(5, 150, 105, 0.75);
     }
-    shell.classList.remove('nav-open');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }
 
-  root.querySelectorAll('[data-nav]').forEach(function (b) {
-    b.addEventListener('click', function () { show(b.getAttribute('data-nav')); });
-  });
-  menuBtn.addEventListener('click', function () { shell.classList.toggle('nav-open'); });
-  overlay.addEventListener('click', function () { shell.classList.remove('nav-open'); });
+    [data-theme="dark"] {
+      color-scheme: dark;
 
-  var years = root.querySelectorAll('.kwYearFoot, #kwYear');
-  years.forEach(function (y) { y.textContent = new Date().getFullYear(); });
+      --primary: #22d3ee;
+      --primary-dark: #67e8f9;
+      --primary-soft: rgba(34, 211, 238, 0.13);
+      --accent: #22d3ee;
+      --accent-2: #7dd3fc;
+      --success: #34d399;
+      --success-text: #6ee7b7;
+      --success-solid: #059669;
+      --success-soft: rgba(52, 211, 153, 0.14);
+      --warning: #fbbf24;
 
-  var todayText = document.getElementById('kwTodayText');
-  if (todayText) {
-    todayText.textContent = new Intl.DateTimeFormat('id-ID', { day: 'numeric', month: 'short', year: 'numeric' }).format(new Date());
-  }
+      --hero-start: #03151f;
+      --hero-end: #053b4d;
 
-  /* Speedtest */
-  var running = false;
-  document.getElementById('kwStart').addEventListener('click', function () {
-    if (running) return;
-    running = true;
-    var p = 0, val = 0;
-    var btn = document.getElementById('kwStart');
-    btn.disabled = true;
-    document.getElementById('kwTestStatus').textContent = 'Menguji…';
-    document.getElementById('kwNote').textContent = 'Sedang mengukur kualitas koneksi Anda.';
-    var timer = setInterval(function () {
-      p += 4 + Math.random() * 5;
-      if (p >= 100) {
-        p = 100;
-        clearInterval(timer);
-        running = false;
-        btn.disabled = false;
-        document.getElementById('kwTestStatus').textContent = 'Selesai';
-        document.getElementById('kwNote').textContent = 'Selesai. Simulasi ini bukan pengganti speedtest resmi.';
+      --bg: #040d18;
+      --bg-glow-1: rgba(34, 211, 238, 0.18);
+      --bg-glow-2: rgba(52, 211, 153, 0.12);
+      --card: rgba(11, 26, 43, 0.74);
+      --card-2: rgba(15, 34, 54, 0.62);
+      --text: #e8f2fb;
+      --muted: #93aec9;
+      --faint: #6b87a1;
+      --border: rgba(125, 211, 252, 0.15);
+
+      --shadow: 0 24px 60px -34px rgba(0, 0, 0, 0.85);
+      --shadow-hover: 0 32px 74px -28px rgba(0, 0, 0, 0.95);
+      --shadow-hero: 0 44px 90px -34px rgba(0, 0, 0, 0.9);
+      --ring: 0 0 0 3px rgba(34, 211, 238, 0.45);
+
+      /* Palet peta jalur ODP — mode malam */
+      --map-bg: #051a22;
+      --map-park: #0a2b28;
+      --map-water: #0b3444;
+      --map-water-2: #10485e;
+      --map-block: #12313e;
+      --map-road: rgba(170, 215, 230, 0.3);
+      --map-road-edge: rgba(170, 215, 230, 0.1);
+      --map-ink: #eafcff;
+      --map-meta: #8fd3ea;
+      --map-boundary: rgba(34, 211, 238, 0.35);
+      --fiber-base: rgba(56, 189, 248, 0.4);
+      --fiber-pulse: #38bdf8;
+      --fiber-glow: rgba(56, 189, 248, 0.85);
+      --fiber-active: #4ade80;
+      --fiber-active-glow: rgba(74, 222, 128, 0.9);
+    }
+
+    /* ---------- 2. Reset & Dasar ---------- */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 116px;
+    }
+
+    body {
+      position: relative;
+      min-height: 100vh;
+      padding-bottom: 104px;
+      font-family: var(--font-body);
+      font-size: 15px;
+      line-height: 1.55;
+      color: var(--text);
+      background: var(--bg);
+      background-image:
+        radial-gradient(900px 520px at 50% -12%, var(--bg-glow-1), transparent 62%),
+        radial-gradient(760px 480px at 104% 8%, var(--bg-glow-2), transparent 58%),
+        radial-gradient(860px 540px at -8% 34%, rgba(59, 130, 246, 0.12), transparent 60%);
+      background-attachment: fixed;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      transition: background-color 0.35s ease, color 0.35s ease;
+    }
+
+    body::before,
+    body::after {
+      content: "";
+      position: fixed;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Ring sinyal konsentris di latar */
+    body::before {
+      left: 50%;
+      top: -46vh;
+      width: 128vmin;
+      height: 128vmin;
+      transform: translateX(-50%);
+      border-radius: 50%;
+      background: repeating-radial-gradient(circle, rgba(34, 211, 238, 0.2) 0 1px, transparent 1px 62px);
+      -webkit-mask-image: radial-gradient(circle, #000 0 34%, transparent 70%);
+      mask-image: radial-gradient(circle, #000 0 34%, transparent 70%);
+      opacity: 0.75;
+    }
+
+    /* Grid halus / tekstur panel */
+    body::after {
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(10, 90, 130, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(10, 90, 130, 0.05) 1px, transparent 1px);
+      background-size: 46px 46px;
+      -webkit-mask-image: radial-gradient(ellipse 90% 70% at 50% 0%, #000 0, transparent 76%);
+      mask-image: radial-gradient(ellipse 90% 70% at 50% 0%, #000 0, transparent 76%);
+    }
+
+    [data-theme="dark"] body::before { opacity: 0.55; }
+    [data-theme="dark"] body::after {
+      background-image:
+        linear-gradient(rgba(125, 211, 252, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(125, 211, 252, 0.05) 1px, transparent 1px);
+    }
+
+    header, main, footer { position: relative; z-index: 1; }
+
+    a { color: inherit; }
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+    svg { display: block; }
+
+    :focus-visible {
+      outline: 2px solid var(--accent-2);
+      outline-offset: 3px;
+    }
+
+    ::selection {
+      background: rgba(34, 211, 238, 0.3);
+      color: var(--primary-dark);
+    }
+
+    ::-webkit-scrollbar { width: 10px; height: 10px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(14, 116, 144, 0.28);
+      border-radius: 999px;
+      border: 2px solid transparent;
+      background-clip: content-box;
+    }
+
+    .container {
+      width: min(100% - 32px, 720px);
+      margin-inline: auto;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* ---------- 3. Topbar mengambang ---------- */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      padding-top: 12px;
+    }
+
+    .topbar-inner {
+      width: min(100% - 24px, 760px);
+      margin-inline: auto;
+      min-height: 62px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 10px 8px 12px;
+      border-radius: 20px;
+      background: color-mix(in srgb, var(--card) 82%, transparent);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      -webkit-backdrop-filter: blur(18px) saturate(1.2);
+      backdrop-filter: blur(18px) saturate(1.2);
+    }
+
+    .mini-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-weight: 700;
+      letter-spacing: -0.4px;
+      font-size: 1rem;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .mini-logo {
+      position: relative;
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      border-radius: 13px;
+      background: linear-gradient(135deg, #06b6d4, #0a7ea4 55%, #075985);
+      color: #fff;
+      font-size: 1rem;
+      box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.28) inset, 0 8px 20px -6px rgba(6, 182, 212, 0.7);
+    }
+    .mini-logo::after {
+      content: "";
+      position: absolute;
+      inset: -5px;
+      border-radius: 16px;
+      border: 1px solid rgba(34, 211, 238, 0.45);
+      animation: logoPing 2.8s ease-out infinite;
+    }
+
+    .mini-brand span:not(.mini-logo) { color: var(--primary); }
+
+    .topnav {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      margin-left: auto;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 8px, #000 calc(100% - 8px), transparent);
+      mask-image: linear-gradient(90deg, transparent, #000 8px, #000 calc(100% - 8px), transparent);
+    }
+    .topnav::-webkit-scrollbar { display: none; }
+
+    .topnav a {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--muted);
+      text-decoration: none;
+      padding: 8px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+      transition: color 0.18s ease, background 0.18s ease;
+    }
+    .topnav a:hover,
+    .topnav a.active {
+      color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .icon-btn {
+      flex: 0 0 auto;
+      width: 40px;
+      height: 40px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      background: var(--card-2);
+      color: var(--text);
+      font-size: 1rem;
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .icon-btn:hover {
+      transform: translateY(-1px);
+      border-color: var(--accent-2);
+      box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.14);
+    }
+    .icon-btn:active { transform: scale(0.94); }
+
+    /* ---------- 4. Hero / layar portal ---------- */
+    main { padding-top: 18px; }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      color: #fff;
+      border-radius: 32px;
+      padding: 52px 22px 34px;
+      text-align: center;
+      background:
+        radial-gradient(120% 90% at 50% -18%, rgba(34, 211, 238, 0.5), transparent 56%),
+        radial-gradient(90% 70% at 100% 110%, rgba(16, 185, 129, 0.32), transparent 60%),
+        linear-gradient(158deg, var(--hero-start), var(--hero-end) 64%, #0a646f);
+      box-shadow: var(--shadow-hero);
+      margin-bottom: 18px;
+      isolation: isolate;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: -150px;
+      width: 560px;
+      height: 560px;
+      transform: translateX(-50%);
+      border-radius: 50%;
+      background: repeating-radial-gradient(circle, rgba(125, 211, 252, 0.2) 0 1px, transparent 1px 48px);
+      -webkit-mask-image: radial-gradient(circle, #000 0 30%, transparent 68%);
+      mask-image: radial-gradient(circle, #000 0 30%, transparent 68%);
+      animation: ringBreathe 7s ease-in-out infinite;
+      z-index: -1;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 300px;
+      height: 300px;
+      right: -140px;
+      bottom: -170px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(74, 222, 128, 0.4), transparent 68%);
+      z-index: -1;
+    }
+
+    .hero > * { position: relative; z-index: 1; }
+
+    /* Emitor sinyal WiFi */
+    .portal-emitter {
+      position: relative;
+      width: 132px;
+      height: 132px;
+      margin: 0 auto 20px;
+      display: grid;
+      place-items: center;
+    }
+
+    .pe-core {
+      position: relative;
+      width: 78px;
+      height: 78px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      color: #eafcff;
+      background: radial-gradient(circle at 34% 28%, #a5f3fc, #22d3ee 42%, #0891b2 74%, #0e7490);
+      box-shadow:
+        0 0 0 1px rgba(255, 255, 255, 0.4) inset,
+        0 0 26px rgba(34, 211, 238, 0.7),
+        0 0 70px rgba(34, 211, 238, 0.38);
+      z-index: 2;
+    }
+    .pe-core svg {
+      width: 42px;
+      height: 42px;
+    }
+
+    .pe-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 1.5px solid rgba(125, 211, 252, 0.55);
+      animation: pePulse 3.3s cubic-bezier(0.22, 0.61, 0.36, 1) infinite;
+    }
+    .pe-ring.r2 { animation-delay: 1.1s; }
+    .pe-ring.r3 { animation-delay: 2.2s; }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+      padding: 8px 18px 8px 14px;
+      border-radius: 999px;
+      font-size: 1.08rem;
+      font-weight: 700;
+      letter-spacing: -0.4px;
+      margin-bottom: 12px;
+      box-shadow: 0 10px 30px -14px rgba(0, 0, 0, 0.6);
+    }
+    .brand-badge span { color: #7dd3fc; }
+
+    .sub-corp {
+      font-size: 0.7rem;
+      color: #9fe0f0;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.4rem, 5.6vw, 2rem);
+      font-weight: 700;
+      letter-spacing: -0.6px;
+      line-height: 1.16;
+      margin-bottom: 10px;
+      text-shadow: 0 2px 30px rgba(3, 30, 45, 0.6);
+    }
+
+    .hero p {
+      font-size: 0.89rem;
+      color: #c8eaf6;
+      max-width: 52ch;
+      margin-inline: auto;
+    }
+
+    .hero-chips {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 22px;
+    }
+
+    .hero-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.71rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #dff6ff;
+      -webkit-backdrop-filter: blur(6px);
+      backdrop-filter: blur(6px);
+    }
+    .hero-chip::before {
+      content: "";
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #34d399;
+      box-shadow: 0 0 8px #34d399;
+      flex: 0 0 auto;
+    }
+
+    /* ---------- 5. Statistik ringkas ---------- */
+    .stat-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .stat {
+      position: relative;
+      overflow: hidden;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px 6px 12px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(14px);
+    }
+    .stat::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 18%;
+      right: 18%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(34, 211, 238, 0.9), transparent);
+    }
+    .stat b {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 1.3rem;
+      line-height: 1.1;
+      color: var(--primary);
+      font-weight: 700;
+      letter-spacing: -1px;
+      text-shadow: 0 0 22px rgba(34, 211, 238, 0.35);
+    }
+    .stat small {
+      display: block;
+      margin-top: 3px;
+      font-size: 0.6rem;
+      color: var(--muted);
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    /* ---------- 6. Tombol & navigasi cepat ---------- */
+    .action-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .btn-nav {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      padding: 18px 14px;
+      border-radius: 20px;
+      font-weight: 700;
+      font-size: 0.94rem;
+      text-align: center;
+      overflow: hidden;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, filter 0.16s ease;
+    }
+    .btn-nav:hover { transform: translateY(-3px); box-shadow: var(--shadow-hover); }
+    .btn-nav:active { transform: scale(0.98); }
+
+    .btn-pay {
+      background: linear-gradient(135deg, #22d3ee, #0891b2 55%, #0e7490);
+      color: #04202e;
+      box-shadow: 0 16px 34px -14px rgba(8, 145, 178, 0.75);
+    }
+    .btn-pay::after {
+      content: "";
+      position: absolute;
+      top: -60%;
+      left: -30%;
+      width: 60%;
+      height: 220%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+      transform: rotate(18deg);
+      transition: left 0.6s ease;
+    }
+    .btn-pay:hover::after { left: 120%; }
+
+    .btn-wa {
+      background: var(--card);
+      color: var(--success-text);
+      border: 1.5px solid color-mix(in srgb, var(--success) 38%, var(--border));
+      box-shadow: var(--shadow);
+      -webkit-backdrop-filter: blur(16px);
+      backdrop-filter: blur(16px);
+    }
+    .btn-nav small {
+      font-weight: 500;
+      font-size: 0.72rem;
+      opacity: 0.85;
+      margin-top: 4px;
+      letter-spacing: 0.01em;
+    }
+
+    .quick-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+    .quick-link {
+      flex: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 10px 4px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--muted);
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-decoration: none;
+      white-space: nowrap;
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+      transition: color 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
+    }
+    .quick-link:hover {
+      color: var(--primary);
+      border-color: var(--accent-2);
+      transform: translateY(-1px);
+    }
+
+    /* ---------- 7. Kartu & bagian umum ---------- */
+    .section {
+      margin-bottom: 18px;
+      scroll-margin-top: 100px;
+    }
+
+    .card {
+      position: relative;
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      -webkit-backdrop-filter: blur(18px) saturate(1.15);
+      backdrop-filter: blur(18px) saturate(1.15);
+      transition: box-shadow 0.25s ease, transform 0.25s ease, border-color 0.25s ease;
+    }
+    .card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 26px;
+      right: 26px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(34, 211, 238, 0.65), transparent);
+      pointer-events: none;
+    }
+    .card:hover { box-shadow: var(--shadow-hover); }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .card-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.03rem;
+      font-weight: 700;
+      letter-spacing: -0.25px;
+    }
+    .card-title .emoji {
+      flex: 0 0 auto;
+      width: 32px;
+      height: 32px;
+      display: grid;
+      place-items: center;
+      border-radius: 10px;
+      background: var(--primary-soft);
+      border: 1px solid color-mix(in srgb, var(--accent-2) 25%, var(--border));
+      font-size: 0.95rem;
+      line-height: 1;
+    }
+
+    .section-sub {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .status-pill {
+      flex: 0 0 auto;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid color-mix(in srgb, var(--accent-2) 28%, transparent);
+      white-space: nowrap;
+    }
+    .status-pill.green {
+      background: var(--success-soft);
+      color: var(--success-text);
+      border-color: color-mix(in srgb, var(--success) 30%, transparent);
+    }
+    .status-pill.muted {
+      background: var(--card-2);
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 2px 6px 12px;
+    }
+    .section-heading h2 {
+      font-size: 1.14rem;
+      letter-spacing: -0.35px;
+      font-weight: 700;
+    }
+    .section-heading p {
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    /* ---------- 8. Topologi ODP ---------- */
+    .coverage-desc {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .odp-topology-wrap {
+      position: relative;
+      overflow: hidden;
+      background: var(--map-bg);
+      border-radius: 20px;
+      padding: 14px 12px 10px;
+      margin-bottom: 12px;
+      border: 1px solid color-mix(in srgb, var(--map-boundary) 55%, var(--border));
+      box-shadow: 0 18px 40px -24px rgba(7, 59, 87, 0.5), inset 0 0 0 1px rgba(255, 255, 255, 0.25);
+    }
+    [data-theme="dark"] .odp-topology-wrap {
+      box-shadow: 0 18px 40px -24px rgba(0, 0, 0, 0.9), inset 0 0 0 1px rgba(56, 189, 248, 0.08);
+    }
+
+    .odp-map {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      background-color: var(--map-bg);
+      background-image: url("assets/odp-map.jpg");
+      background-size: cover;
+      background-position: center;
+      filter: saturate(0.92) contrast(0.97) brightness(1.02);
+      pointer-events: none;
+      transition: filter 0.35s ease;
+    }
+    [data-theme="dark"] .odp-map {
+      filter: brightness(0.55) saturate(0.6) contrast(1.05);
+    }
+
+    .odp-topology-wrap::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(180deg, rgba(244, 250, 247, 0.3), rgba(244, 250, 247, 0.14)),
+        radial-gradient(120% 90% at 12% -10%, rgba(255, 255, 255, 0.45), transparent 55%),
+        radial-gradient(130% 110% at 100% 100%, rgba(6, 60, 82, 0.14), transparent 60%);
+      pointer-events: none;
+      z-index: 1;
+    }
+    [data-theme="dark"] .odp-topology-wrap::before {
+      background:
+        linear-gradient(180deg, rgba(3, 16, 26, 0.42), rgba(3, 16, 26, 0.56)),
+        radial-gradient(120% 90% at 12% -10%, rgba(34, 211, 238, 0.1), transparent 55%);
+    }
+
+    .odp-legend {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 0.68rem;
+      color: var(--map-meta);
+      padding: 8px 10px;
+      border: 1px solid color-mix(in srgb, var(--map-boundary) 35%, transparent);
+      border-radius: 11px;
+      background: color-mix(in srgb, var(--map-bg) 76%, transparent);
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+      margin-bottom: 8px;
+    }
+    .odp-legend span { display: inline-flex; align-items: center; gap: 5px; }
+
+    .odp-map-attrib {
+      position: relative;
+      z-index: 2;
+      margin-top: 6px;
+      text-align: right;
+      font-size: 0.56rem;
+      line-height: 1.3;
+      color: var(--map-meta);
+      opacity: 0.92;
+    }
+    .odp-map-attrib a {
+      color: inherit;
+      text-decoration: none;
+      border-bottom: 1px dotted color-mix(in srgb, currentColor 55%, transparent);
+    }
+    .odp-map-attrib a:hover { color: var(--primary); }
+
+    .pulse-dot-inline {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #38bdf8;
+      box-shadow: 0 0 10px #38bdf8;
+      display: inline-block;
+      animation: blink 1.6s ease-in-out infinite;
+    }
+
+    .odp-svg {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: auto;
+      user-select: none;
+    }
+
+    .fiber-base {
+      fill: none;
+      stroke: var(--fiber-base);
+      stroke-width: 2.4;
+      stroke-linecap: round;
+      transition: stroke 0.25s ease, stroke-width 0.25s ease;
+    }
+    .fiber-pulse {
+      fill: none;
+      stroke: var(--fiber-pulse);
+      stroke-width: 2.6;
+      stroke-linecap: round;
+      stroke-dasharray: 12 44;
+      animation: opticalFlow 1.9s linear infinite;
+      filter: drop-shadow(0 0 4px var(--fiber-glow));
+      transition: stroke 0.25s ease, stroke-width 0.25s ease;
+    }
+    .fiber-route.active .fiber-base {
+      stroke: color-mix(in srgb, var(--fiber-active) 45%, transparent);
+      stroke-width: 3.6;
+    }
+    .fiber-route.active .fiber-pulse {
+      stroke: var(--fiber-active);
+      stroke-width: 3.8;
+      animation-duration: 1.15s;
+      filter: drop-shadow(0 0 6px var(--fiber-active-glow));
+    }
+
+    @keyframes opticalFlow {
+      from { stroke-dashoffset: 112; }
+      to { stroke-dashoffset: 0; }
+    }
+    @keyframes nodeRadar {
+      0% { transform: scale(0.95); opacity: 0.75; }
+      70% { transform: scale(1.8); opacity: 0; }
+      100% { transform: scale(1.8); opacity: 0; }
+    }
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.35; }
+    }
+
+    .odp-node {
+      cursor: pointer;
+      color: var(--fiber-pulse);
+      outline: none;
+    }
+    .odp-node.active { color: var(--fiber-active); }
+    .odp-node-box {
+      fill: rgba(255, 255, 255, 0.94);
+      stroke: currentColor;
+      stroke-width: 1.4;
+      filter: drop-shadow(0 2px 4px rgba(7, 59, 87, 0.2));
+      transition: fill 0.2s ease, stroke 0.2s ease;
+    }
+    [data-theme="dark"] .odp-node-box { fill: rgba(6, 40, 59, 0.92); }
+    .odp-node.active .odp-node-box { fill: #dcfce7; stroke: var(--fiber-active); stroke-width: 1.8; }
+    [data-theme="dark"] .odp-node.active .odp-node-box { fill: #0f5132; stroke: #86efac; }
+    .odp-node:hover .odp-node-box,
+    .odp-node:focus-visible .odp-node-box { fill: #e0f2fe; }
+    [data-theme="dark"] .odp-node:hover .odp-node-box,
+    [data-theme="dark"] .odp-node:focus-visible .odp-node-box { fill: #075985; }
+    .odp-node.active:hover .odp-node-box,
+    .odp-node.active:focus-visible .odp-node-box { fill: #bbf7d0; }
+    [data-theme="dark"] .odp-node.active:hover .odp-node-box,
+    [data-theme="dark"] .odp-node.active:focus-visible .odp-node-box { fill: #166534; }
+    .odp-node:focus-visible .odp-node-box { stroke-width: 2.4; }
+    .odp-node-ring {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: nodeRadar 2.2s ease-out infinite;
+      stroke: currentColor;
+    }
+    .odp-core { fill: currentColor; }
+    .odp-node-label { fill: var(--map-ink); font-size: 11px; font-weight: 700; }
+    .odp-node-meta { fill: var(--map-meta); font-size: 9.2px; }
+    .odp-node.active .odp-node-label { fill: var(--success-text); }
+    .odp-node.active .odp-node-meta { fill: var(--success-text); }
+
+    .odp-detail-panel {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--success);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+    }
+    .odp-detail-icon { font-size: 1.1rem; }
+    .odp-detail-title {
+      font-weight: 700;
+      font-size: 0.81rem;
+      color: var(--text);
+    }
+    .odp-detail-meta {
+      color: var(--muted);
+      font-size: 0.73rem;
+      margin-top: 2px;
+    }
+
+    .area-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .area-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--card-2);
+      color: var(--primary);
+      border: 1px solid color-mix(in srgb, var(--accent-2) 30%, var(--border));
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      transition: all 0.18s ease;
+    }
+    .area-badge::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--success);
+      box-shadow: 0 0 7px var(--success);
+    }
+    .area-badge:hover { transform: translateY(-2px); border-color: var(--accent-2); }
+    .area-badge.active {
+      background: linear-gradient(135deg, #22d3ee, #0a7ea4 70%);
+      color: #04202e;
+      border-color: transparent;
+      box-shadow: 0 10px 24px -10px rgba(8, 145, 178, 0.8);
+    }
+    .area-badge.active::before { background: #04202e; box-shadow: none; }
+
+    .coverage-note {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 11px 14px;
+      font-size: 0.77rem;
+      color: var(--muted);
+    }
+    .coverage-note a {
+      color: var(--primary);
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .coverage-note a:hover { text-decoration: underline; }
+
+    /* ---------- 9. Paket layanan ---------- */
+    .plans {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .plan-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 20px 18px;
+      border-radius: 22px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      -webkit-backdrop-filter: blur(16px);
+      backdrop-filter: blur(16px);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .plan-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-hover);
+      border-color: color-mix(in srgb, var(--accent-2) 45%, var(--border));
+    }
+    .plan-card.selected {
+      border-color: var(--success);
+      box-shadow: 0 0 0 3px var(--success-soft), var(--shadow-hover);
+    }
+    .plan-card.featured {
+      background:
+        radial-gradient(120% 100% at 100% 0%, rgba(34, 211, 238, 0.2), transparent 58%),
+        var(--card);
+      border-color: color-mix(in srgb, var(--accent-2) 45%, var(--border));
+    }
+    .plan-tag {
+      position: absolute;
+      top: -11px;
+      right: 16px;
+      font-size: 0.62rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #04202e;
+      background: linear-gradient(135deg, #67e8f9, #34d399);
+      padding: 5px 11px;
+      border-radius: 999px;
+      box-shadow: 0 8px 20px -8px rgba(34, 211, 238, 0.85);
+    }
+
+    .plan-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .plan-name { font-weight: 700; font-size: 0.97rem; }
+    .plan-speed {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .plan-price {
+      font-size: 1.7rem;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: -1.2px;
+      line-height: 1.05;
+    }
+    .plan-price small {
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: var(--muted);
+      letter-spacing: 0;
+    }
+    .plan-features {
+      list-style: none;
+      display: grid;
+      gap: 6px;
+      font-size: 0.77rem;
+      color: var(--muted);
+    }
+    .plan-features li { display: flex; align-items: center; gap: 8px; }
+    .plan-features li::before {
+      content: "✓";
+      flex: 0 0 auto;
+      width: 16px;
+      height: 16px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--success-soft);
+      color: var(--success);
+      font-size: 0.6rem;
+      font-weight: 800;
+    }
+
+    .plan-btn {
+      margin-top: auto;
+      width: 100%;
+      padding: 11px;
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      background: var(--card-2);
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.82rem;
+      transition: background 0.18s ease, color 0.18s ease, transform 0.16s ease, box-shadow 0.18s ease;
+    }
+    .plan-btn:hover {
+      background: linear-gradient(135deg, #22d3ee, #0891b2);
+      color: #04202e;
+      border-color: transparent;
+      transform: translateY(-1px);
+      box-shadow: 0 12px 24px -12px rgba(8, 145, 178, 0.8);
+    }
+    .plan-card.selected .plan-btn {
+      background: var(--success-solid);
+      border-color: var(--success-solid);
+      color: #fff;
+    }
+
+    @media (min-width: 560px) {
+      .plans { grid-template-columns: repeat(3, 1fr); }
+      .plan-card { padding: 20px 15px; }
+      .plan-price { font-size: 1.32rem; }
+      .plan-features { font-size: 0.73rem; }
+    }
+
+    /* ---------- 10. Alur pemasangan ---------- */
+    .steps { list-style: none; display: grid; gap: 0; }
+    .step {
+      position: relative;
+      display: grid;
+      grid-template-columns: 44px 1fr;
+      gap: 14px;
+      padding-bottom: 20px;
+    }
+    .step:last-child { padding-bottom: 0; }
+    .step:not(:last-child)::after {
+      content: "";
+      position: absolute;
+      left: 21px;
+      top: 48px;
+      bottom: 4px;
+      width: 2px;
+      background: repeating-linear-gradient(to bottom, color-mix(in srgb, var(--accent-2) 55%, transparent) 0 5px, transparent 5px 11px);
+    }
+    .step-num {
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      border-radius: 14px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.92rem;
+      border: 1px solid color-mix(in srgb, var(--accent-2) 40%, var(--border));
+      box-shadow: 0 0 20px -6px rgba(34, 211, 238, 0.5);
+      z-index: 1;
+    }
+    .step-body h3 { font-size: 0.88rem; font-weight: 700; margin-bottom: 3px; }
+    .step-body p { font-size: 0.78rem; color: var(--muted); }
+
+    /* ---------- 11. Speedtest ---------- */
+    .speed-display {
+      position: relative;
+      text-align: center;
+      padding: 26px 16px 20px;
+      background:
+        radial-gradient(circle at 50% 0%, var(--primary-soft), transparent 70%),
+        var(--card-2);
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      margin-bottom: 14px;
+      overflow: hidden;
+    }
+    .speed-display::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 240px;
+      height: 240px;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      background: repeating-radial-gradient(circle, rgba(34, 211, 238, 0.14) 0 1px, transparent 1px 26px);
+      -webkit-mask-image: radial-gradient(circle, #000, transparent 70%);
+      mask-image: radial-gradient(circle, #000, transparent 70%);
+      pointer-events: none;
+    }
+    .speed-value {
+      position: relative;
+      font-family: var(--font-mono);
+      font-size: clamp(2.7rem, 12vw, 3.5rem);
+      font-weight: 700;
+      color: var(--primary);
+      line-height: 1.02;
+      letter-spacing: -3px;
+      font-variant-numeric: tabular-nums;
+      text-shadow: 0 0 36px rgba(34, 211, 238, 0.4);
+    }
+    .speed-unit {
+      position: relative;
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-top: 4px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+    .progress-wrap {
+      position: relative;
+      width: 100%;
+      height: 10px;
+      background: color-mix(in srgb, var(--muted) 20%, transparent);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 18px;
+      box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.18);
+    }
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, #22d3ee, #34d399);
+      box-shadow: 0 0 16px rgba(34, 211, 238, 0.65);
+      transition: width 0.25s ease;
+    }
+    .progress-wrap::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(90deg, transparent 0 9px, rgba(4, 32, 46, 0.35) 9px 10px);
+      pointer-events: none;
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .metric-box {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 8px;
+      text-align: center;
+    }
+    .metric-label {
+      font-size: 0.6rem;
+      color: var(--muted);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+    .metric-val {
+      font-family: var(--font-mono);
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-top: 3px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .btn-test {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #22d3ee, #0891b2 70%);
+      color: #04202e;
+      font-size: 0.94rem;
+      font-weight: 700;
+      box-shadow: 0 16px 34px -16px rgba(8, 145, 178, 0.9);
+      transition: opacity 0.2s ease, transform 0.16s ease, box-shadow 0.2s ease;
+    }
+    .btn-test:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 20px 38px -14px rgba(8, 145, 178, 0.95);
+    }
+    .btn-test:disabled { opacity: 0.65; cursor: not-allowed; }
+
+    .result-note {
+      margin-top: 12px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      text-align: center;
+      min-height: 20px;
+    }
+    .ext-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px 18px;
+      margin-top: 14px;
+      padding-top: 13px;
+      border-top: 1px dashed var(--border);
+      font-size: 0.76rem;
+    }
+    .ext-links a { color: var(--primary); text-decoration: none; font-weight: 600; }
+    .ext-links a:hover { text-decoration: underline; }
+
+    /* ---------- 12. Info, status & keunggulan ---------- */
+    .info-list { list-style: none; font-size: 0.84rem; }
+    .info-list li {
+      padding: 11px 0;
+      border-bottom: 1px dashed var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .info-list li:last-child { border-bottom: none; }
+    .info-list span:first-child { color: var(--muted); }
+    .info-list span:last-child { font-weight: 600; text-align: right; }
+
+    .inline-copy {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .copy-btn {
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--muted);
+      border-radius: 8px;
+      padding: 3px 8px;
+      font-size: 0.66rem;
+      font-weight: 700;
+      transition: color 0.16s ease, border-color 0.16s ease;
+    }
+    .copy-btn:hover { color: var(--primary); border-color: var(--accent-2); }
+
+    .status-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--border);
+    }
+    .status-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--success-text);
+      background: var(--success-soft);
+      border: 1px solid color-mix(in srgb, var(--success) 25%, transparent);
+      padding: 5px 10px;
+      border-radius: 999px;
+    }
+    .status-chip::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+      box-shadow: 0 0 0 3px color-mix(in srgb, currentColor 20%, transparent);
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .feature {
+      display: flex;
+      gap: 11px;
+      align-items: flex-start;
+      padding: 14px;
+      border-radius: 16px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(14px);
+      transition: transform 0.18s ease, border-color 0.18s ease;
+    }
+    .feature:hover {
+      transform: translateY(-2px);
+      border-color: color-mix(in srgb, var(--accent-2) 40%, var(--border));
+    }
+    .feature-icon {
+      flex: 0 0 auto;
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      border-radius: 11px;
+      background: var(--primary-soft);
+      border: 1px solid color-mix(in srgb, var(--accent-2) 22%, var(--border));
+      font-size: 0.95rem;
+    }
+    .feature b { display: block; font-size: 0.78rem; margin-bottom: 2px; }
+    .feature small { font-size: 0.71rem; color: var(--muted); line-height: 1.42; }
+
+    /* ---------- 13. FAQ ---------- */
+    .faq { display: grid; gap: 9px; }
+    details.faq-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(14px);
+      transition: border-color 0.2s ease;
+    }
+    details.faq-item[open] { border-color: color-mix(in srgb, var(--accent-2) 55%, var(--border)); }
+    summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 16px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::after {
+      content: "+";
+      flex: 0 0 auto;
+      width: 26px;
+      height: 26px;
+      display: grid;
+      place-items: center;
+      border-radius: 9px;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      color: var(--primary);
+      font-size: 1.05rem;
+      line-height: 1;
+      transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+    }
+    details[open] summary::after {
+      transform: rotate(45deg);
+      background: var(--primary-soft);
+    }
+    .faq-answer {
+      padding: 0 16px 15px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      line-height: 1.62;
+    }
+    .faq-answer a { color: var(--primary); font-weight: 700; text-decoration: none; }
+    .faq-answer a:hover { text-decoration: underline; }
+
+    /* ---------- 14. Teknisi & CTA ---------- */
+    .tech-card {
+      background:
+        radial-gradient(120% 100% at 100% 0%, rgba(34, 211, 238, 0.14), transparent 55%),
+        var(--card-2);
+      border: 1.5px dashed color-mix(in srgb, var(--accent-2) 50%, var(--border));
+    }
+    .tech-desc { font-size: 0.79rem; color: var(--muted); margin-bottom: 13px; }
+    .btn-tech {
+      display: block;
+      width: 100%;
+      text-align: center;
+      padding: 13px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, #0b2f45, #075985);
+      color: #e6fbff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.86rem;
+      box-shadow: 0 14px 30px -14px rgba(7, 89, 133, 0.9);
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+    .btn-tech:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 18px 34px -12px rgba(7, 89, 133, 0.95);
+    }
+
+    .cta {
+      position: relative;
+      overflow: hidden;
+      border-radius: 28px;
+      padding: 32px 22px;
+      text-align: center;
+      color: #fff;
+      background:
+        radial-gradient(100% 80% at 50% 0%, rgba(34, 211, 238, 0.34), transparent 60%),
+        linear-gradient(140deg, #04202f, #07566b 60%, #0b7a54);
+      box-shadow: var(--shadow-hero);
+      isolation: isolate;
+    }
+    .cta::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 460px;
+      height: 460px;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      background: repeating-radial-gradient(circle, rgba(255, 255, 255, 0.1) 0 1px, transparent 1px 46px);
+      -webkit-mask-image: radial-gradient(circle, #000, transparent 68%);
+      mask-image: radial-gradient(circle, #000, transparent 68%);
+      z-index: -1;
+    }
+    .cta h2 { font-size: 1.24rem; margin-bottom: 6px; letter-spacing: -0.4px; }
+    .cta p { font-size: 0.82rem; color: #cdeee0; margin-bottom: 8px; }
+    .cta-plan {
+      display: inline-block;
+      font-size: 0.71rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      margin-bottom: 18px;
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+    }
+    .btn-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      max-width: 310px;
+      padding: 13px;
+      border-radius: 14px;
+      background: #eafcff;
+      color: #06414f;
+      font-weight: 700;
+      font-size: 0.88rem;
+      text-decoration: none;
+      box-shadow: 0 16px 34px -14px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.4) inset;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+    .btn-cta:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 22px 40px -14px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.5) inset;
+    }
+
+    /* ---------- 15. Aksi mengambang & toast ---------- */
+    .fab-group {
+      position: fixed;
+      right: 16px;
+      bottom: 20px;
+      z-index: 50;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      align-items: flex-end;
+    }
+    .fab {
+      position: relative;
+      width: 52px;
+      height: 52px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      border: none;
+      text-decoration: none;
+      font-size: 1.3rem;
+      box-shadow: 0 14px 30px -10px rgba(0, 0, 0, 0.4);
+      transition: transform 0.18s ease, opacity 0.18s ease;
+    }
+    .fab:hover { transform: translateY(-3px) scale(1.05); }
+    .fab-wa {
+      background: linear-gradient(135deg, #34d399, #0ea472);
+      color: #04231a;
+      box-shadow: 0 14px 34px -10px rgba(16, 185, 129, 0.75);
+    }
+    .fab-wa::before {
+      content: "";
+      position: absolute;
+      inset: -6px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(52, 211, 153, 0.55);
+      animation: fabPing 2.6s ease-out infinite;
+    }
+    .fab-top {
+      background: var(--card);
+      color: var(--primary);
+      border: 1px solid var(--border);
+      font-size: 1.1rem;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(8px);
+      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(14px);
+    }
+    .fab-top.visible { opacity: 1; pointer-events: auto; transform: none; }
+
+    /* ---------- Chatbox asisten ---------- */
+    .chat-panel {
+      position: fixed;
+      right: 16px;
+      bottom: 84px;
+      z-index: 55;
+      width: min(370px, calc(100vw - 32px));
+      max-height: min(570px, calc(100vh - 110px));
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      box-shadow: 0 30px 70px -20px rgba(3, 24, 42, 0.55);
+      -webkit-backdrop-filter: blur(22px) saturate(1.2);
+      backdrop-filter: blur(22px) saturate(1.2);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translateY(14px) scale(0.98);
+      transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+    }
+    .chat-panel.open { opacity: 1; visibility: visible; pointer-events: auto; transform: none; }
+
+    .chat-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 15px;
+      color: #fff;
+      background:
+        radial-gradient(130% 120% at 0% 0%, rgba(34, 211, 238, 0.4), transparent 60%),
+        linear-gradient(135deg, #04202f, #07566b);
+    }
+    .chat-avatar {
+      width: 38px; height: 38px; flex: 0 0 auto;
+      display: grid; place-items: center;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      font-size: 1.05rem;
+    }
+    .chat-ident strong { display: block; font-size: 0.85rem; line-height: 1.2; }
+    .chat-ident span { display: block; font-size: 0.66rem; color: #bdf0ff; margin-top: 2px; }
+    .chat-head-actions { margin-left: auto; display: flex; gap: 6px; }
+    .chat-icon-btn {
+      width: 30px; height: 30px;
+      display: grid; place-items: center;
+      padding: 0;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .chat-icon-btn:hover { background: rgba(255, 255, 255, 0.24); }
+
+    .chat-body {
+      flex: 1;
+      min-height: 150px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      padding: 15px;
+      background: var(--card-2);
+    }
+    .chat-msg {
+      max-width: 84%;
+      padding: 9px 12px;
+      border-radius: 15px;
+      font-size: 0.78rem;
+      line-height: 1.45;
+      white-space: pre-line;
+    }
+    .chat-msg.bot {
+      align-self: flex-start;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-bottom-left-radius: 5px;
+    }
+    .chat-msg.user {
+      align-self: flex-end;
+      background: linear-gradient(135deg, #22d3ee, #0891b2);
+      color: #04202e;
+      font-weight: 500;
+      border-bottom-right-radius: 5px;
+    }
+    .chat-time { display: block; font-size: 0.58rem; opacity: 0.66; margin-top: 3px; }
+
+    .chat-typing { display: inline-flex !important; align-items: center; gap: 4px; padding: 11px 13px !important; }
+    .chat-typing i {
+      width: 5px; height: 5px; border-radius: 50%;
+      background: var(--muted);
+      animation: chatBlink 1.1s infinite ease-in-out;
+    }
+    .chat-typing i:nth-child(2) { animation-delay: 0.15s; }
+    .chat-typing i:nth-child(3) { animation-delay: 0.3s; }
+    @keyframes chatBlink {
+      0%, 60%, 100% { opacity: 0.25; transform: translateY(0); }
+      30% { opacity: 1; transform: translateY(-3px); }
+    }
+
+    .chat-quick {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 10px 13px 0;
+      background: var(--card-2);
+      border-top: 1px solid var(--border);
+    }
+    .chat-chip {
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--primary);
+      font-size: 0.67rem;
+      font-weight: 700;
+      transition: border-color 0.16s ease, background 0.16s ease;
+    }
+    .chat-chip:hover { border-color: var(--accent); background: var(--primary-soft); }
+
+    .chat-form {
+      display: flex;
+      gap: 8px;
+      padding: 10px 13px 8px;
+      background: var(--card-2);
+    }
+    .chat-input {
+      flex: 1;
+      min-width: 0;
+      padding: 10px 12px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 0.78rem;
+    }
+    .chat-input:focus { outline: none; border-color: var(--accent); box-shadow: var(--ring); }
+    .chat-send {
+      flex: 0 0 auto;
+      border: none;
+      border-radius: 11px;
+      padding: 0 14px;
+      background: linear-gradient(135deg, #22d3ee, #0891b2);
+      color: #04202e;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+    .chat-note {
+      margin: 0;
+      padding: 0 13px 10px;
+      text-align: center;
+      font-size: 0.62rem;
+      color: var(--muted);
+      background: var(--card-2);
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 26px;
+      z-index: 60;
+      transform: translate(-50%, 20px);
+      background: rgba(4, 32, 46, 0.94);
+      color: #eafcff;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 11px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(34, 211, 238, 0.35);
+      box-shadow: 0 18px 40px -12px rgba(0, 0, 0, 0.6);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+      max-width: calc(100vw - 32px);
+      text-align: center;
+      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(14px);
+    }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+    /* ---------- 16. Footer & animasi ---------- */
+    footer {
+      text-align: center;
+      font-size: 0.73rem;
+      color: var(--muted);
+      padding: 12px 0 4px;
+    }
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 6px 15px;
+      margin-bottom: 10px;
+    }
+    .footer-links a { color: var(--muted); text-decoration: none; font-weight: 500; }
+    .footer-links a:hover { color: var(--primary); }
+
+    .js .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.6s cubic-bezier(0.2, 0.7, 0.3, 1), transform 0.6s cubic-bezier(0.2, 0.7, 0.3, 1);
+    }
+    .js .reveal.show { opacity: 1; transform: none; }
+
+    @keyframes pePulse {
+      0% { transform: scale(0.56); opacity: 0.9; }
+      80% { transform: scale(1.06); opacity: 0; }
+      100% { transform: scale(1.06); opacity: 0; }
+    }
+    @keyframes ringBreathe {
+      0%, 100% { opacity: 0.55; transform: translateX(-50%) scale(1); }
+      50% { opacity: 0.9; transform: translateX(-50%) scale(1.06); }
+    }
+    @keyframes logoPing {
+      0% { transform: scale(0.9); opacity: 0.8; }
+      70% { transform: scale(1.15); opacity: 0; }
+      100% { transform: scale(1.15); opacity: 0; }
+    }
+    @keyframes fabPing {
+      0% { transform: scale(0.9); opacity: 0.8; }
+      70% { transform: scale(1.2); opacity: 0; }
+      100% { transform: scale(1.2); opacity: 0; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+        scroll-behavior: auto !important;
       }
-      val = (30 + Math.random() * 12).toFixed(1);
-      document.getElementById('kwSpeed').textContent = val;
-      document.getElementById('kwDl').textContent = val + ' Mbps';
-      document.getElementById('kwPing').textContent = (8 + Math.random() * 9).toFixed(0) + ' ms';
-      document.getElementById('kwJitter').textContent = (1 + Math.random() * 4).toFixed(1) + ' ms';
-      document.getElementById('kwProgress').style.width = p + '%';
-    }, 180);
-  });
+      .js .reveal { opacity: 1; transform: none; }
+    }
 
-  /* Salin nomor */
-  var copy = document.getElementById('kwCopy');
-  copy.addEventListener('click', function () {
-    var text = '0838-7333-3027';
-    if (navigator.clipboard) navigator.clipboard.writeText(text).then(function () { say('Nomor WhatsApp disalin'); });
-    else say(text);
-  });
+    @media (max-width: 560px) {
+      .topnav { display: none; }
+      .icon-btn { margin-left: auto; }
+      .hero { padding: 44px 18px 30px; border-radius: 28px; }
+      .portal-emitter { width: 112px; height: 112px; margin-bottom: 18px; }
+      .pe-core { width: 68px; height: 68px; }
+      .pe-core svg { width: 36px; height: 36px; }
+      .card { padding: 18px; border-radius: 22px; }
+      .stat b { font-size: 1.1rem; }
+    }
 
-  /* Pilih paket */
-  root.querySelectorAll('[data-plan]').forEach(function (b) {
-    b.addEventListener('click', function () {
-      var msg = 'Halo Admin kaliwaru.net, saya mau pasang paket ' + b.dataset.plan + ' (' + b.dataset.price + '). Mohon info slot & jadwalnya.';
-      say('Paket ' + b.dataset.plan + ' dipilih');
-      window.open('https://wa.me/6283873333027?text=' + encodeURIComponent(msg), '_blank', 'noopener');
-    });
-  });
+    @media (max-width: 380px) {
+      .stat b { font-size: 1rem; }
+      .feature-grid { grid-template-columns: 1fr; }
+      .chat-panel { right: 12px; bottom: 78px; width: calc(100vw - 24px); }
+      .action-grid { gap: 9px; }
+      .btn-nav { padding: 15px 10px; font-size: 0.88rem; }
+    }
 
-  /* ODP */
-  var data = {
-    kaliwaru: { code: 'ODP-KLW-01 (PON-01)', status: 'Status: Aktif Normal • Sinyal −16.8 dBm • Port Tersedia' },
-    worawari: { code: 'ODP-WRW-02 (PON-01)', status: 'Status: Aktif Normal • Sinyal −17.4 dBm • Port Tersedia' },
-    nglaran: { code: 'ODP-NGL-03 (PON-02)', status: 'Status: Aktif Normal • Sinyal −18.1 dBm • Port Tersedia' },
-    mantren: { code: 'ODP-MTR-04 (PON-02)', status: 'Status: Aktif Normal • Sinyal −17.9 dBm • Port Tersedia' },
-    klesem: { code: 'ODP-KLS-05 (PON-03)', status: 'Status: Aktif Normal • Sinyal −18.5 dBm • Port Tersedia' },
-    karanganyar: { code: 'ODP-KRA-06 (PON-03)', status: 'Status: Aktif Normal • Sinyal −18.2 dBm • Port Tersedia' }
-  };
-  function pick(key) {
-    var info = data[key];
-    if (!info) return;
-    Object.keys(data).forEach(function (k) {
-      var on = k === key;
-      ['#kwRoute-' + k, '#kwNode-' + k].forEach(function (sel) {
-        var el = root.querySelector(sel);
-        if (el) el.classList.toggle('active', on);
+  </style>
+</head>
+<body>
+  <script>document.documentElement.classList.add('js');</script>
+
+  <!-- ===================== TOPBAR ===================== -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="mini-brand" href="#top" aria-label="kaliwaru.net, kembali ke atas">
+        <span class="mini-logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <path d="M2.5 8.6a15 15 0 0 1 19 0" />
+            <path d="M5.6 12.1a10.4 10.4 0 0 1 12.8 0" />
+            <path d="M8.7 15.6a6 6 0 0 1 6.6 0" />
+            <circle cx="12" cy="19" r="1.3" fill="currentColor" stroke="none" />
+          </svg>
+        </span>
+        kaliwaru<span>.net</span>
+      </a>
+
+      <nav class="topnav" aria-label="Navigasi utama">
+        <a href="#cakupan">Cakupan</a>
+        <a href="#paket">Paket</a>
+        <a href="#pasang">Cara Pasang</a>
+        <a href="#speedtest">Speedtest</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <button class="icon-btn" id="themeToggle" type="button" aria-label="Aktifkan mode gelap" aria-pressed="false" title="Ganti tema">🌙</button>
+    </div>
+  </header>
+
+  <main id="top">
+    <div class="container">
+
+      <!-- ===================== HERO ===================== -->
+      <section class="hero reveal" aria-labelledby="heroTitle">
+        <div class="portal-emitter" aria-hidden="true">
+          <span class="pe-ring r1"></span>
+          <span class="pe-ring r2"></span>
+          <span class="pe-ring r3"></span>
+          <span class="pe-core">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <path d="M2.5 8.6a15 15 0 0 1 19 0" />
+              <path d="M5.6 12.1a10.4 10.4 0 0 1 12.8 0" />
+              <path d="M8.7 15.6a6 6 0 0 1 6.6 0" />
+              <circle cx="12" cy="19" r="1.3" fill="currentColor" stroke="none" />
+            </svg>
+          </span>
+        </div>
+        <div class="brand-badge">📶 kaliwaru<span>.net</span></div>
+        <div class="sub-corp">PT. Multi Teknologi Telematika</div>
+        <h1 id="heroTitle">Portal Layanan Pelanggan</h1>
+        <p>Koneksi Internet Fiber Optic &amp; WiFi Rumah Area Kaliwaru, Wora-wari, Nglaran, Mantren, Klesem, Karanganyar &amp; sekitarnya.</p>
+        <div class="hero-chips" aria-label="Keunggulan layanan">
+          <span class="hero-chip">⚡ Fiber Optic PON</span>
+          <span class="hero-chip">🛠️ Teknisi Lokal</span>
+          <span class="hero-chip">💬 Support WhatsApp</span>
+          <span class="hero-chip">🔒 Akses HTTPS</span>
+        </div>
+      </section>
+
+      <!-- ===================== STATS ===================== -->
+      <div class="stat-strip reveal" aria-label="Ringkasan jaringan">
+        <div class="stat"><b>6</b><small>Jalur ODP</small></div>
+        <div class="stat"><b>72</b><small>Total Port</small></div>
+        <div class="stat"><b>3</b><small>Cabang PON</small></div>
+        <div class="stat"><b>24/7</b><small>Support</small></div>
+      </div>
+
+      <!-- ===================== AKSI CEPAT ===================== -->
+      <div class="action-grid reveal">
+        <a href="bayar.html" class="btn-nav btn-pay">
+          💳 Bayar Tagihan
+          <small>QRIS, SeaBank, BRI, DANA</small>
+        </a>
+        <a href="https://wa.me/6283873333027?text=Halo%20Admin%20kaliwaru.net,%20saya%20ingin%20konfirmasi%20/%20bantuan%20layanan%20WiFi." target="_blank" rel="noopener" class="btn-nav btn-wa">
+          💬 Hubungi Admin
+          <small>Konfirmasi &amp; Gangguan</small>
+        </a>
+      </div>
+
+      <div class="quick-row reveal">
+        <a class="quick-link" href="#cakupan">📍 Cek Slot ODP</a>
+        <a class="quick-link" href="#speedtest">⚡ Uji Kecepatan</a>
+        <a class="quick-link" href="#faq">❓ Bantuan</a>
+      </div>
+
+      <!-- ===================== CAKUPAN & ODP ===================== -->
+      <section class="section reveal" id="cakupan" aria-labelledby="cakupanTitle">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title"><span class="emoji" aria-hidden="true">📍</span><span id="cakupanTitle">Jalur ODP &amp; Area Terjangkau</span></div>
+            <div class="status-pill green">6 ODP Aktif</div>
+          </div>
+          <p class="coverage-desc">Visualisasi distribusi kabel fiber optik dari OLT pusat ke titik ODP wilayah. Ketuk titik ODP atau nama area untuk melihat detail port dan jalur sinyalnya.</p>
+
+          <div class="odp-topology-wrap">
+            <div class="odp-map" aria-hidden="true"></div>
+
+            <div class="odp-legend">
+              <span><i class="pulse-dot-inline" aria-hidden="true"></i> Sinyal Optik Aktif (PON)</span>
+              <span>Redaman rata-rata: −17.5 dBm</span>
+            </div>
+
+            <svg class="odp-svg" viewBox="0 0 460 235" role="img" aria-label="Diagram jalur OLT ke enam titik ODP: Kaliwaru, Wora-wari, Nglaran, Mantren, Klesem, dan Karanganyar">
+              <defs>
+                <radialGradient id="oltGlow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.65" />
+                  <stop offset="100%" stop-color="#38bdf8" stop-opacity="0" />
+                </radialGradient>
+              </defs>
+
+              <g class="fiber-route" id="route-kaliwaru">
+                <path class="fiber-base" d="M 230 34 C 155 34, 82 52, 74 96" />
+                <path class="fiber-pulse" style="animation-delay:0s" d="M 230 34 C 155 34, 82 52, 74 96" />
+              </g>
+              <g class="fiber-route" id="route-worawari">
+                <path class="fiber-base" d="M 230 34 C 230 62, 230 72, 230 96" />
+                <path class="fiber-pulse" style="animation-delay:-0.35s" d="M 230 34 C 230 62, 230 72, 230 96" />
+              </g>
+              <g class="fiber-route" id="route-nglaran">
+                <path class="fiber-base" d="M 230 34 C 305 34, 378 52, 386 96" />
+                <path class="fiber-pulse" style="animation-delay:-0.7s" d="M 230 34 C 305 34, 378 52, 386 96" />
+              </g>
+              <g class="fiber-route" id="route-mantren">
+                <path class="fiber-base" d="M 230 34 C 180 95, 92 128, 74 182" />
+                <path class="fiber-pulse" style="animation-delay:-1.05s" d="M 230 34 C 180 95, 92 128, 74 182" />
+              </g>
+              <g class="fiber-route" id="route-klesem">
+                <path class="fiber-base" d="M 230 34 C 215 105, 245 135, 230 182" />
+                <path class="fiber-pulse" style="animation-delay:-1.4s" d="M 230 34 C 215 105, 245 135, 230 182" />
+              </g>
+              <g class="fiber-route" id="route-karanganyar">
+                <path class="fiber-base" d="M 230 34 C 280 95, 368 128, 386 182" />
+                <path class="fiber-pulse" style="animation-delay:-1.75s" d="M 230 34 C 280 95, 368 128, 386 182" />
+              </g>
+
+              <g aria-label="Server OLT pusat kaliwaru.net">
+                <circle cx="230" cy="30" r="26" fill="url(#oltGlow)" />
+                <rect x="164" y="12" width="132" height="32" rx="16" fill="#0ea5e9" stroke="#e0f2fe" stroke-width="1.5" />
+                <text x="230" y="26" text-anchor="middle" fill="#ffffff" font-size="9.5" font-weight="800">SERVER OLT PUSAT</text>
+                <text x="230" y="38" text-anchor="middle" fill="#e0f2fe" font-size="8" font-weight="600">kaliwaru.net NOC</text>
+              </g>
+
+              <g class="odp-node" id="node-kaliwaru" data-odp="kaliwaru">
+                <circle class="odp-node-ring" style="animation-delay:0s" cx="74" cy="96" r="10" fill="none" stroke-width="1.5" />
+                <circle class="odp-core" cx="74" cy="96" r="5.5" stroke="#ffffff" stroke-width="1.5" />
+                <rect class="odp-node-box" x="18" y="106" width="112" height="30" rx="8" />
+                <text class="odp-node-label" x="74" y="119" text-anchor="middle">ODP Kaliwaru</text>
+                <text class="odp-node-meta" x="74" y="130" text-anchor="middle">Online • 16 Port</text>
+              </g>
+              <g class="odp-node" id="node-worawari" data-odp="worawari">
+                <circle class="odp-node-ring" style="animation-delay:0.4s" cx="230" cy="96" r="10" fill="none" stroke-width="1.5" />
+                <circle class="odp-core" cx="230" cy="96" r="5.5" stroke="#ffffff" stroke-width="1.5" />
+                <rect class="odp-node-box" x="174" y="106" width="112" height="30" rx="8" />
+                <text class="odp-node-label" x="230" y="119" text-anchor="middle">ODP Wora-wari</text>
+                <text class="odp-node-meta" x="230" y="130" text-anchor="middle">Online • 16 Port</text>
+              </g>
+              <g class="odp-node" id="node-nglaran" data-odp="nglaran">
+                <circle class="odp-node-ring" style="animation-delay:0.8s" cx="386" cy="96" r="10" fill="none" stroke-width="1.5" />
+                <circle class="odp-core" cx="386" cy="96" r="5.5" stroke="#ffffff" stroke-width="1.5" />
+                <rect class="odp-node-box" x="330" y="106" width="112" height="30" rx="8" />
+                <text class="odp-node-label" x="386" y="119" text-anchor="middle">ODP Nglaran</text>
+                <text class="odp-node-meta" x="386" y="130" text-anchor="middle">Online • 8 Port</text>
+              </g>
+              <g class="odp-node" id="node-mantren" data-odp="mantren">
+                <circle class="odp-node-ring" style="animation-delay:1.1s" cx="74" cy="182" r="10" fill="none" stroke-width="1.5" />
+                <circle class="odp-core" cx="74" cy="182" r="5.5" stroke="#ffffff" stroke-width="1.5" />
+                <rect class="odp-node-box" x="18" y="192" width="112" height="30" rx="8" />
+                <text class="odp-node-label" x="74" y="205" text-anchor="middle">ODP Mantren</text>
+                <text class="odp-node-meta" x="74" y="216" text-anchor="middle">Online • 16 Port</text>
+              </g>
+              <g class="odp-node" id="node-klesem" data-odp="klesem">
+                <circle class="odp-node-ring" style="animation-delay:1.5s" cx="230" cy="182" r="10" fill="none" stroke-width="1.5" />
+                <circle class="odp-core" cx="230" cy="182" r="5.5" stroke="#ffffff" stroke-width="1.5" />
+                <rect class="odp-node-box" x="174" y="192" width="112" height="30" rx="8" />
+                <text class="odp-node-label" x="230" y="205" text-anchor="middle">ODP Klesem</text>
+                <text class="odp-node-meta" x="230" y="216" text-anchor="middle">Online • 8 Port</text>
+              </g>
+              <g class="odp-node" id="node-karanganyar" data-odp="karanganyar">
+                <circle class="odp-node-ring" style="animation-delay:1.8s" cx="386" cy="182" r="10" fill="none" stroke-width="1.5" />
+                <circle class="odp-core" cx="386" cy="182" r="5.5" stroke="#ffffff" stroke-width="1.5" />
+                <rect class="odp-node-box" x="330" y="192" width="112" height="30" rx="8" />
+                <text class="odp-node-label" x="386" y="205" text-anchor="middle">ODP Karanganyar</text>
+                <text class="odp-node-meta" x="386" y="216" text-anchor="middle">Online • 16 Port</text>
+              </g>
+            </svg>
+            <div class="odp-map-attrib">Peta: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a></div>
+          </div>
+
+          <div class="odp-detail-panel" role="status" aria-live="polite">
+            <span class="odp-detail-icon" aria-hidden="true">🟢</span>
+            <div>
+              <div class="odp-detail-title" id="odpDetailTitle">Jalur ODP-KLW-01 (PON-01)</div>
+              <div class="odp-detail-meta" id="odpDetailMeta">Status: Aktif Normal • Sinyal −16.8 dBm • Port Tersedia</div>
+            </div>
+          </div>
+
+          <div class="area-grid" role="group" aria-label="Pilih area ODP">
+            <button type="button" class="area-badge" data-odp="kaliwaru" aria-pressed="true">Kaliwaru</button>
+            <button type="button" class="area-badge" data-odp="worawari" aria-pressed="false">Wora-wari</button>
+            <button type="button" class="area-badge" data-odp="nglaran" aria-pressed="false">Nglaran</button>
+            <button type="button" class="area-badge" data-odp="mantren" aria-pressed="false">Mantren</button>
+            <button type="button" class="area-badge" data-odp="klesem" aria-pressed="false">Klesem</button>
+            <button type="button" class="area-badge" data-odp="karanganyar" aria-pressed="false">Karanganyar</button>
+          </div>
+
+          <div class="coverage-note">
+            <span>Mau pasang baru di titik ODP terpilih?</span>
+            <a id="odpWaLink" href="https://wa.me/6283873333027?text=Halo%20Admin%20kaliwaru.net,%20saya%20mau%20cek%20slot%20ODP%20untuk%20pasang%20WiFi%20di%20area%20Kaliwaru." target="_blank" rel="noopener">Tanya Slot Kaliwaru ↗</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== PAKET ===================== -->
+      <section class="section reveal" id="paket" aria-labelledby="paketTitle">
+        <div class="section-heading">
+          <div>
+            <h2 id="paketTitle">Pilih Paket Internet</h2>
+            <p>Bulan pertama prorata • tanpa biaya instalasi</p>
+          </div>
+          <span class="status-pill">Promo Area</span>
+        </div>
+
+        <div class="plans" role="group" aria-label="Daftar paket layanan">
+          <article class="plan-card">
+            <div class="plan-head">
+              <span class="plan-name">Rumah Basics</span>
+              <span class="plan-speed">11 Mbps</span>
+            </div>
+            <div class="plan-price">Rp 100rb <small>/ bulan</small></div>
+            <ul class="plan-features">
+              <li>1 unit ONT WiFi</li>
+              <li>Kuota tanpa batas</li>
+              <li>Support via WhatsApp</li>
+            </ul>
+            <button type="button" class="plan-btn" data-plan="Rumah Basics" data-speed="11 Mbps" data-price="Rp 100.000/bulan">Pilih &amp; Chat WA</button>
+          </article>
+
+          <article class="plan-card featured">
+            <span class="plan-tag">Paling Laku</span>
+            <div class="plan-head">
+              <span class="plan-name">Rumah Plus</span>
+              <span class="plan-speed">30 Mbps</span>
+            </div>
+            <div class="plan-price">Rp 150rb <small>/ bulan</small></div>
+            <ul class="plan-features">
+              <li>ONT WiFi dual-band</li>
+              <li>Streaming HD lancar</li>
+              <li>Prioritas gangguan</li>
+            </ul>
+            <button type="button" class="plan-btn" data-plan="Rumah Plus" data-speed="30 Mbps" data-price="Rp 150.000/bulan">Pilih &amp; Chat WA</button>
+          </article>
+
+          <article class="plan-card">
+            <div class="plan-head">
+              <span class="plan-name">Gaming Max</span>
+              <span class="plan-speed">50 Mbps</span>
+            </div>
+            <div class="plan-price">Rp 200rb <small>/ bulan</small></div>
+            <ul class="plan-features">
+              <li>Latensi rendah</li>
+              <li>Multi-perangkat stabil</li>
+              <li>Bantuan setup router</li>
+            </ul>
+            <button type="button" class="plan-btn" data-plan="Gaming Max" data-speed="50 Mbps" data-price="Rp 200.000/bulan">Pilih &amp; Chat WA</button>
+          </article>
+        </div>
+        <p class="section-sub" style="text-align:center;margin-top:10px">Harga dapat berubah; konfirmasi ketersediaan &amp; promo terbaru ke admin.</p>
+      </section>
+
+      <!-- ===================== CARA PASANG ===================== -->
+      <section class="section reveal" id="pasang" aria-labelledby="pasangTitle">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title"><span class="emoji" aria-hidden="true">🧰</span><span id="pasangTitle">Cara Pasang WiFi</span></div>
+            <div class="status-pill muted">± 1–2 Hari</div>
+          </div>
+          <ol class="steps">
+            <li class="step">
+              <span class="step-num">1</span>
+              <div class="step-body"><h3>Cek coverage &amp; slot ODP</h3><p>Pilih wilayah Anda pada diagram di atas, lalu tanyakan slot port ke admin via WhatsApp.</p></div>
+            </li>
+            <li class="step">
+              <span class="step-num">2</span>
+              <div class="step-body"><h3>Pilih paket &amp; data diri</h3><p>Kirim nama, alamat lengkap, dan nomor WhatsApp untuk pendaftaran pelanggan.</p></div>
+            </li>
+            <li class="step">
+              <span class="step-num">3</span>
+              <div class="step-body"><h3>Survey &amp; penarikan kabel</h3><p>Teknisi lapangan menentukan jalur drop kabel terbaik dari ODP terdekat ke rumah.</p></div>
+            </li>
+            <li class="step">
+              <span class="step-num">4</span>
+              <div class="step-body"><h3>Instalasi &amp; aktivasi</h3><p>Pemasangan ONT, konfigurasi WiFi, pengujian sinyal, lalu akun siap digunakan.</p></div>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- ===================== SPEEDTEST ===================== -->
+      <section class="section reveal" id="speedtest" aria-labelledby="speedTitle">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title"><span class="emoji" aria-hidden="true">⚡</span><span id="speedTitle">Uji Kecepatan</span></div>
+            <div class="status-pill" id="testStatus">Siap Uji</div>
+          </div>
+
+          <div class="speed-display">
+            <div class="speed-value" id="liveSpeed" aria-live="polite">0.0</div>
+            <div class="speed-unit">Mbps • Download</div>
+            <div class="progress-wrap" role="progressbar" aria-label="Progres pengujian" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressWrap">
+              <div class="progress-bar" id="progressBar"></div>
+            </div>
+          </div>
+
+          <div class="metrics-grid">
+            <div class="metric-box"><div class="metric-label">Ping</div><div class="metric-val" id="pingVal">— ms</div></div>
+            <div class="metric-box"><div class="metric-label">Jitter</div><div class="metric-val" id="jitterVal">— ms</div></div>
+            <div class="metric-box"><div class="metric-label">Download</div><div class="metric-val" id="dlVal">— Mbps</div></div>
+          </div>
+
+          <button class="btn-test" id="startBtn" type="button">Mulai Speedtest Sekarang</button>
+          <div class="result-note" id="resultNote" role="status">Pastikan tidak sedang mengunduh file besar saat pengujian.</div>
+
+          <div class="ext-links">
+            <a href="https://www.speedtest.net" target="_blank" rel="noopener">Speedtest.net ↗</a>
+            <a href="https://fast.com" target="_blank" rel="noopener">Fast.com ↗</a>
+            <a href="https://speed.cloudflare.com" target="_blank" rel="noopener">Cloudflare ↗</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== INFO & STATUS ===================== -->
+      <section class="section reveal" aria-labelledby="infoTitle">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title"><span class="emoji" aria-hidden="true">ℹ️</span><span id="infoTitle">Informasi Layanan</span></div>
+          </div>
+          <ul class="info-list">
+            <li><span>Wilayah cakupan</span><span>Kaliwaru, Wora-wari, Nglaran, Mantren, Klesem, Karanganyar</span></li>
+            <li><span>Jatuh tempo</span><span>Tanggal 20 setiap bulan</span></li>
+            <li><span>Metode pembayaran</span><span>QRIS, SeaBank, BRI, DANA, Tunai</span></li>
+            <li><span>Layanan gangguan</span><span class="inline-copy">0838-7333-3027 <button type="button" class="copy-btn" id="copyPhone" aria-label="Salin nomor WhatsApp">Salin</button></span></li>
+            <li><span>Jam operasional</span><span>Senin–Sabtu, 08.00–20.00 WIB</span></li>
+            <li><span>Status halaman</span><span style="color:var(--success-text)">● Online (HTTPS)</span></li>
+          </ul>
+          <div class="status-row" aria-label="Status cabang PON">
+            <span class="status-chip">PON-01 Normal</span>
+            <span class="status-chip">PON-02 Normal</span>
+            <span class="status-chip">PON-03 Normal</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== KEUNGGULAN ===================== -->
+      <section class="section reveal" aria-labelledby="unggulTitle">
+        <div class="section-heading">
+          <div>
+            <h2 id="unggulTitle">Kenapa kaliwaru.net?</h2>
+            <p>Layanan internet yang dekat dengan lingkungan Anda</p>
+          </div>
+        </div>
+        <div class="feature-grid">
+          <div class="feature"><span class="feature-icon" aria-hidden="true">📍</span><div><b>Teknisi Lokal</b><small>Tim lapangan yang mengenal jalur &amp; wilayah setempat.</small></div></div>
+          <div class="feature"><span class="feature-icon" aria-hidden="true">💳</span><div><b>Bayar Mudah</b><small>QRIS, e-wallet, dan transfer bank tanpa antre.</small></div></div>
+          <div class="feature"><span class="feature-icon" aria-hidden="true">🛠️</span><div><b>Respons Cepat</b><small>Lapor gangguan langsung via WhatsApp, dibantu teknisi.</small></div></div>
+          <div class="feature"><span class="feature-icon" aria-hidden="true">📈</span><div><b>Jalur Terpantau</b><small>Status ODP dan kualitas sinyal bisa dicek kapan saja.</small></div></div>
+        </div>
+      </section>
+
+      <!-- ===================== FAQ ===================== -->
+      <section class="section reveal" id="faq" aria-labelledby="faqTitle">
+        <div class="section-heading">
+          <div>
+            <h2 id="faqTitle">Pertanyaan Umum</h2>
+            <p>Klik pertanyaan untuk melihat jawaban</p>
+          </div>
+        </div>
+        <div class="faq">
+          <details class="faq-item">
+            <summary>Apakah wilayah saya sudah terjangkau?</summary>
+            <div class="faq-answer">Cek daftar area pada <a href="#cakupan">peta jalur ODP</a>. Jika nama wilayah Anda belum ada, silakan tanya ke admin melalui WhatsApp—biasanya area sekitar tetap bisa dicek ketersediaan kabelnya.</div>
+          </details>
+          <details class="faq-item">
+            <summary>Kapan tagihan harus dibayar?</summary>
+            <div class="faq-answer">Tagihan bulanan jatuh tempo setiap tanggal 20. Pembayaran dapat dilakukan lewat halaman <a href="bayar.html">bayar tagihan</a> menggunakan QRIS, SeaBank, BRI, atau DANA.</div>
+          </details>
+          <details class="faq-item">
+            <summary>Berapa lama proses pemasangan?</summary>
+            <div class="faq-answer">Umumnya 1–2 hari kerja sejak survey dan ketersediaan slot ODP dikonfirmasi. Jarak rumah dari titik ODP dan kondisi jalur kabel dapat memengaruhi waktu pemasangan.</div>
+          </details>
+          <details class="faq-item">
+            <summary>Internet lemot, apa yang harus saya lakukan?</summary>
+            <div class="faq-answer">Jalankan <a href="#speedtest">uji kecepatan</a> di halaman ini terlebih dahulu. Jika hasil jauh di bawah paket yang Anda ambil, hubungi admin dengan menyertakan hasil speedtest agar bisa ditindaklanjuti teknisi.</div>
+          </details>
+          <details class="faq-item">
+            <summary>Bisa pindah paket atau berhenti langganan?</summary>
+            <div class="faq-answer">Bisa. Perubahan paket dan pengajuan berhenti langganan dilakukan dengan menghubungi admin lewat WhatsApp, mengikuti ketentuan yang berlaku di sistem pendaftaran pelanggan.</div>
+          </details>
+        </div>
+      </section>
+
+      <!-- ===================== TEKNISI ===================== -->
+      <section class="section reveal" aria-labelledby="teknisiTitle">
+        <div class="card tech-card">
+          <div class="card-header" style="margin-bottom:8px">
+            <div class="card-title" style="font-size:0.94rem"><span class="emoji" aria-hidden="true">🛠️</span><span id="teknisiTitle">Tools Teknisi Lapangan</span></div>
+            <span class="status-pill muted">Internal</span>
+          </div>
+          <p class="tech-desc">Kalkulator redaman splitter rasio &amp; perhitungan jalur distribusi PON OLT.</p>
+          <a href="olt.html" class="btn-tech">📐 Buka Kalkulator Rasio OLT</a>
+        </div>
+      </section>
+
+      <!-- ===================== CTA ===================== -->
+      <section class="section reveal" id="cta" aria-labelledby="ctaTitle">
+        <div class="cta">
+          <h2 id="ctaTitle">Siap pasang WiFi di rumah?</h2>
+          <p>Cek slot terdekat dan dapatkan jadwal pemasangan hari ini.</p>
+          <div class="cta-plan" id="ctaPlan">Belum ada paket dipilih • klik paket untuk chat WhatsApp</div>
+          <a class="btn-cta" id="ctaWa" href="https://wa.me/6283873333027?text=Halo%20Admin%20kaliwaru.net,%20saya%20ingin%20cek%20slot%20dan%20jadwal%20pemasangan%20WiFi." target="_blank" rel="noopener">💬 Chat Admin Sekarang</a>
+        </div>
+      </section>
+
+      <footer>
+        <div class="footer-links">
+          <a href="#cakupan">Cakupan</a>
+          <a href="#paket">Paket</a>
+          <a href="#speedtest">Speedtest</a>
+          <a href="#faq">FAQ</a>
+          <a href="bayar.html">Bayar</a>
+        </div>
+        <div>&copy; <span id="year">2026</span> kaliwaru.net &bull; PT. Multi Teknologi Telematika</div>
+        <div style="margin-top:3px;font-size:0.7rem">Dibuat untuk pelanggan Kaliwaru &amp; sekitarnya, Pacitan.</div>
+      </footer>
+    </div>
+  </main>
+
+  <!-- ===================== FLOATING ===================== -->
+  <div class="fab-group">
+    <button class="fab fab-top" id="backTop" type="button" aria-label="Kembali ke atas">↑</button>
+    <button class="fab fab-wa" id="chatToggle" type="button" aria-label="Buka chat admin" aria-expanded="false" aria-controls="chatPanel">💬</button>
+  </div>
+
+  <!-- ===================== CHATBOX WEB ===================== -->
+  <section id="chatPanel" class="chat-panel" role="dialog" aria-label="Chat asisten kaliwaru.net">
+    <div class="chat-head">
+      <div class="chat-avatar" aria-hidden="true">🤖</div>
+      <div class="chat-ident">
+        <strong>Asisten kaliwaru.net</strong>
+        <span id="chatStatus">Online • balasan otomatis</span>
+      </div>
+      <div class="chat-head-actions">
+        <button class="chat-icon-btn" id="chatReset" type="button" aria-label="Hapus percakapan" title="Hapus percakapan">↻</button>
+        <button class="chat-icon-btn" id="chatClose" type="button" aria-label="Tutup chat">✕</button>
+      </div>
+    </div>
+
+    <div class="chat-body" id="chatLog" role="log" aria-live="polite" aria-relevant="additions">
+      <div class="chat-msg bot">Halo! 👋 Saya asisten kaliwaru.net. Bisa bantu cek slot ODP, info paket, pembayaran, atau gangguan. Mau mulai dari mana?</div>
+    </div>
+
+    <div class="chat-quick" aria-label="Pertanyaan cepat">
+      <button type="button" class="chat-chip" data-chat="Cek slot">📍 Cek slot</button>
+      <button type="button" class="chat-chip" data-chat="Info paket">📦 Info paket</button>
+      <button type="button" class="chat-chip" data-chat="Cara bayar">💳 Cara bayar</button>
+      <button type="button" class="chat-chip" data-chat="Gangguan">🛠️ Gangguan</button>
+    </div>
+
+    <form class="chat-form" id="chatForm">
+      <input class="chat-input" id="chatInput" type="text" placeholder="Tulis pesan..." aria-label="Tulis pesan" autocomplete="off" />
+      <button class="chat-send" type="submit">Kirim</button>
+    </form>
+    <p class="chat-note">Balasan otomatis dari asisten web kaliwaru.net.</p>
+  </section>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ---------- Toast ---------- */
+      var toastEl = document.getElementById('toast');
+      var toastTimer;
+      function showToast(message) {
+        if (!toastEl) return;
+        toastEl.textContent = message;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 2600);
+      }
+
+      /* ---------- Tema ---------- */
+      var root = document.documentElement;
+      var themeBtn = document.getElementById('themeToggle');
+      var savedTheme = null;
+      try { savedTheme = localStorage.getItem('kw-theme'); } catch (e) {}
+
+      if (savedTheme === 'dark' || savedTheme === 'light') {
+        root.dataset.theme = savedTheme;
+      } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        root.dataset.theme = 'dark';
+      }
+
+      function syncThemeButton() {
+        if (!themeBtn) return;
+        var isDark = root.dataset.theme === 'dark';
+        themeBtn.textContent = isDark ? '☀️' : '🌙';
+        themeBtn.setAttribute('aria-pressed', String(isDark));
+        themeBtn.setAttribute('aria-label', isDark ? 'Aktifkan mode terang' : 'Aktifkan mode gelap');
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute('content', isDark ? '#0b1220' : '#093154');
+      }
+      syncThemeButton();
+
+      if (themeBtn) {
+        themeBtn.addEventListener('click', function () {
+          var next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+          root.dataset.theme = next;
+          try { localStorage.setItem('kw-theme', next); } catch (e) {}
+          syncThemeButton();
+          showToast(next === 'dark' ? 'Mode gelap aktif' : 'Mode terang aktif');
+        });
+      }
+
+      /* ---------- Data & interaksi ODP ---------- */
+      var WA_NUMBER = '6283873333027';
+      var odpData = {
+        kaliwaru:    { name: 'Kaliwaru',    code: 'ODP-KLW-01 (PON-01)', status: 'Status: Aktif Normal • Sinyal −16.8 dBm • Port Tersedia' },
+        worawari:    { name: 'Wora-wari',    code: 'ODP-WRW-02 (PON-01)', status: 'Status: Aktif Normal • Sinyal −17.4 dBm • Port Tersedia' },
+        nglaran:     { name: 'Nglaran',     code: 'ODP-NGL-03 (PON-02)', status: 'Status: Aktif Normal • Sinyal −18.1 dBm • Port Tersedia' },
+        mantren:     { name: 'Mantren',     code: 'ODP-MTR-04 (PON-02)', status: 'Status: Aktif Normal • Sinyal −17.9 dBm • Port Tersedia' },
+        klesem:      { name: 'Klesem',      code: 'ODP-KLS-05 (PON-03)', status: 'Status: Aktif Normal • Sinyal −18.5 dBm • Port Tersedia' },
+        karanganyar: { name: 'Karanganyar', code: 'ODP-KRA-06 (PON-03)', status: 'Status: Aktif Normal • Sinyal −18.2 dBm • Port Tersedia' }
+      };
+
+      var detailTitle = document.getElementById('odpDetailTitle');
+      var detailMeta = document.getElementById('odpDetailMeta');
+      var waLink = document.getElementById('odpWaLink');
+      var currentOdpKey = 'kaliwaru';
+
+      function selectOdp(key) {
+        var info = odpData[key];
+        if (!info) return;
+        currentOdpKey = key;
+
+        Object.keys(odpData).forEach(function (k) {
+          var active = k === key;
+          ['route-' + k, 'node-' + k].forEach(function (id) {
+            var el = document.getElementById(id);
+            if (el) el.classList.toggle('active', active);
+          });
+          var node = document.getElementById('node-' + k);
+          if (node) node.setAttribute('aria-pressed', String(active));
+          document.querySelectorAll('.area-badge[data-odp="' + k + '"]').forEach(function (badge) {
+            badge.classList.toggle('active', active);
+            badge.setAttribute('aria-pressed', String(active));
+          });
+        });
+
+        if (detailTitle) detailTitle.textContent = 'Jalur ' + info.code;
+        if (detailMeta) detailMeta.textContent = info.status;
+        if (waLink) {
+          var message = 'Halo Admin kaliwaru.net, saya mau cek slot ODP untuk pasang WiFi di area ' + info.name + '.';
+          waLink.href = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(message);
+          waLink.textContent = 'Tanya Slot ' + info.name + ' ↗';
+        }
+      }
+
+      document.querySelectorAll('[data-odp]').forEach(function (el) {
+        var key = el.getAttribute('data-odp');
+        el.addEventListener('click', function () { selectOdp(key); });
+        if (el.tagName.toLowerCase() === 'g') {
+          el.setAttribute('tabindex', '0');
+          el.setAttribute('role', 'button');
+          el.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              selectOdp(key);
+            }
+          });
+        }
       });
-      root.querySelectorAll('[data-odp="' + k + '"]').forEach(function (el) {
-        el.classList.toggle('active', on);
-        if (el.tagName === 'BUTTON') el.setAttribute('aria-pressed', String(on));
-      });
-    });
-    document.getElementById('kwOdpTitle').textContent = 'Jalur ' + info.code;
-    document.getElementById('kwOdpMeta').textContent = info.status;
-    var name = root.querySelector('.kw-badge[data-odp="' + key + '"]').textContent;
-    var link = document.getElementById('kwOdpWa');
-    link.href = 'https://wa.me/6283873333027?text=' + encodeURIComponent('Halo Admin kaliwaru.net, saya mau cek slot ODP untuk pasang WiFi di area ' + name + '.');
-    link.innerHTML = '<svg class="ic sm"><use href="#kw-i-chat"/></svg> Tanya slot ' + name;
-  }
-  root.querySelectorAll('[data-odp]').forEach(function (el) {
-    el.setAttribute('tabindex', '0');
-    if (el.tagName === 'g') el.setAttribute('role', 'button');
-    el.addEventListener('click', function () { pick(el.getAttribute('data-odp')); });
-    el.addEventListener('keydown', function (e) {
-      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(el.getAttribute('data-odp')); }
-    });
-  });
-  pick('kaliwaru');
-})();
-</script>
+      selectOdp('kaliwaru');
 
+      /* ---------- Pilih paket → langsung buka WhatsApp ---------- */
+      var ctaPlan = document.getElementById('ctaPlan');
+      var ctaWa = document.getElementById('ctaWa');
+
+      function openExternal(url) {
+        var link = document.createElement('a');
+        link.href = url;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+      }
+
+      document.querySelectorAll('.plan-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var card = btn.closest('.plan-card');
+          document.querySelectorAll('.plan-card').forEach(function (c) { c.classList.remove('selected'); });
+          if (card) card.classList.add('selected');
+
+          var plan = btn.dataset.plan;
+          var speed = btn.dataset.speed;
+          var price = btn.dataset.price;
+          var area = (odpData[currentOdpKey] || odpData.kaliwaru).name;
+
+          var message = 'Halo Admin kaliwaru.net, saya mau pasang paket ' + plan +
+            ' (' + speed + ', ' + price + ') di area ' + area +
+            '. Mohon info slot ODP & jadwal pemasangan.';
+          var waUrl = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(message);
+
+          if (ctaPlan) ctaPlan.textContent = plan + ' • ' + speed + ' • ' + price;
+          if (ctaWa) ctaWa.href = waUrl;
+
+          showToast('Membuka WhatsApp untuk paket ' + plan);
+          openExternal(waUrl);
+        });
+      });
+
+      /* ---------- Chatbox Web ---------- */
+      var chatPanel = document.getElementById('chatPanel');
+      var chatToggle = document.getElementById('chatToggle');
+      var chatClose = document.getElementById('chatClose');
+      var chatReset = document.getElementById('chatReset');
+      var chatLog = document.getElementById('chatLog');
+      var chatForm = document.getElementById('chatForm');
+      var chatInput = document.getElementById('chatInput');
+      var chatState = { area: null, plan: null, topic: null, step: 'idle', pending: false };
+
+      var chatGreeting = 'Halo! 👋 Saya asisten kaliwaru.net. Bisa bantu cek slot ODP, info paket, pembayaran, atau gangguan. Mau mulai dari mana?';
+
+      function chatClock() {
+        return new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+      }
+
+      function appendChat(text, who) {
+        if (!chatLog || !text) return;
+        var bubble = document.createElement('div');
+        bubble.className = 'chat-msg ' + who;
+        var parts = String(text).split('\n');
+        parts.forEach(function (part, i) {
+          if (i) bubble.appendChild(document.createElement('br'));
+          bubble.appendChild(document.createTextNode(part));
+        });
+        var time = document.createElement('span');
+        time.className = 'chat-time';
+        time.textContent = chatClock();
+        bubble.appendChild(time);
+        chatLog.appendChild(bubble);
+        chatLog.scrollTop = chatLog.scrollHeight;
+      }
+
+      function setChatOpen(open) {
+        if (!chatPanel || !chatToggle) return;
+        chatPanel.classList.toggle('open', open);
+        chatToggle.setAttribute('aria-expanded', String(open));
+        chatToggle.setAttribute('aria-label', open ? 'Tutup chat asisten' : 'Buka chat asisten');
+        chatToggle.textContent = open ? '✕' : '💬';
+        if (open && chatInput) setTimeout(function () { chatInput.focus(); }, 120);
+      }
+
+      function norm(text) {
+        return String(text || '').toLowerCase()
+          .replace(/[àáâãäå]/g, 'a')
+          .replace(/[èéêë]/g, 'e')
+          .replace(/[ìíîï]/g, 'i')
+          .replace(/[òóôõö]/g, 'o')
+          .replace(/[ùúûü]/g, 'u')
+          .replace(/[^a-z0-9\s.]/g, ' ')
+          .replace(/\s+/g, ' ')
+          .trim();
+      }
+
+      function detectArea(text) {
+        var lower = norm(text);
+        var keys = Object.keys(odpData || {});
+        for (var i = 0; i < keys.length; i += 1) {
+          var data = odpData[keys[i]];
+          var candidates = [data.name, data.code, keys[i]];
+          for (var j = 0; j < candidates.length; j += 1) {
+            var candidate = norm(candidates[j]);
+            if (candidate && lower.indexOf(candidate) !== -1) return keys[i];
+          }
+        }
+        return null;
+      }
+
+      function detectPlan(text) {
+        var lower = norm(text);
+        if (/(gaming|game|50)/.test(lower)) return 'Gaming Max';
+        if (/(plus|30)/.test(lower)) return 'Rumah Plus';
+        if (/(basic|basics|rumah|11)/.test(lower)) return 'Rumah Basics';
+        return null;
+      }
+
+      function getBotReply(text) {
+        var lower = norm(text);
+        var answer;
+
+        if (chatState.step === 'area') {
+          var foundArea = detectArea(text);
+          if (foundArea) {
+            var area = odpData[foundArea];
+            chatState.area = foundArea;
+            chatState.step = 'idle';
+            answer = 'Oke, area ' + area.name + ' (' + area.code + ') tersimpan.\n' + area.status +
+              '\nUntuk cek slot kosong hari ini, silakan konfirmasi ke admin WA 0838-7333-3027.';
+          } else if (/(skip|lewat|tidak|batal)/.test(lower)) {
+            chatState.step = 'idle';
+            answer = 'Oke, dilewati. Mau bahas paket atau pembayaran?';
+          } else {
+            answer = 'Area yang tersedia: ' + Object.keys(odpData || {}).map(function (key) {
+              return odpData[key].name;
+            }).join(', ') + '.\nKetik salah satu nama area, atau ketik "skip".';
+          }
+          return answer;
+        }
+
+        if (chatState.step === 'plan') {
+          var foundPlan = detectPlan(text);
+          if (foundPlan) {
+            chatState.plan = foundPlan;
+            chatState.step = 'idle';
+            var price = foundPlan === 'Gaming Max' ? 'Rp 200rb' : (foundPlan === 'Rumah Plus' ? 'Rp 150rb' : 'Rp 100rb');
+            answer = 'Oke, paket ' + foundPlan + ' (' + price + ' per bulan) dipilih.\n' +
+              'Harga bisa berubah sesuai promo, jadi konfirmasi dulu ke admin ya.';
+          } else if (/(skip|lewat|tidak|batal)/.test(lower)) {
+            chatState.step = 'idle';
+            answer = 'Oke, dilewati. Ada lagi yang bisa dibantu?';
+          } else {
+            answer = 'Pilih salah satu: Rumah Basics (11 Mbps / Rp 100rb), Rumah Plus (30 Mbps / Rp 150rb), atau Gaming Max (50 Mbps / Rp 200rb).';
+          }
+          return answer;
+        }
+
+        if (/(ganti.*area|ubah.*area|pindah.*area|area lain)/.test(lower)) {
+          chatState.step = 'area';
+          answer = 'Oke, mau cek area mana? Pilih: ' + Object.keys(odpData || {}).map(function (key) {
+            return odpData[key].name;
+          }).join(', ') + '.';
+        } else if (/(slot|odp|area|jalur|cakupan)/.test(lower)) {
+          chatState.topic = 'slot';
+          var area = chatState.area ? odpData[chatState.area] : (odpData[currentOdpKey] || odpData.kaliwaru);
+          if (chatState.area || currentOdpKey) {
+            answer = 'Area ' + area.name + ' menggunakan ' + area.code + '.\n' + area.status +
+              '\nMau ganti area? Ketik nama area, atau ketik "paket" / "bayar".';
+          } else {
+            chatState.step = 'area';
+            answer = 'Mau cek area mana? Pilih: ' + Object.keys(odpData || {}).map(function (key) {
+              return odpData[key].name;
+            }).join(', ') + '.';
+          }
+        } else if (/(paket|harga|price|mbps|rp|biaya|berlangganan)/.test(lower)) {
+          chatState.topic = 'paket';
+          answer = 'Paket tersedia:\n• Rumah Basics — 11 Mbps / Rp 100rb\n• Rumah Plus — 30 Mbps / Rp 150rb\n• Gaming Max — 50 Mbps / Rp 200rb\nSemua per bulan. Mau pilih paket? Ketik nama paketnya.';
+          if (!chatState.plan) chatState.step = 'plan';
+        } else if (/(bayar|pembayaran|qris|transfer|tagihan|rekening|dana)/.test(lower)) {
+          chatState.topic = 'bayar';
+          answer = 'Pembayaran bisa via QRIS, SeaBank, BRI, atau DANA.\nKlik menu "Bayar Tagihan" di halaman untuk nomor rekening dan cara kirim bukti bayar.\nKalau sudah bayar, konfirmasi ke admin WA 0838-7333-3027.';
+        } else if (/(ganggu|mati|lambat|rusak|teknisi|speed|internet)/.test(lower)) {
+          chatState.topic = 'gangguan';
+          answer = 'Maaf atas ketidaknyamanannya 🙏 Bisa sebutkan:\n1. Nama & alamat pelanggan\n2. Area/ODP\n3. Keluhan (mati/lambat)\n\nLaporan bisa dikirim ke admin WA 0838-7333-3027 agar teknisi segera cek.';
+        } else if (/(halo|hai|hi|assalam|permisi)/.test(lower)) {
+          answer = 'Halo! 👋 Ada yang bisa dibantu? Pilih topik cepat atau ketik pertanyaan Anda.';
+        } else if (/(terima kasih|makasih|thanks|sip|oke|ok)/.test(lower)) {
+          answer = 'Sama-sama! Kalau ada pertanyaan lain, saya siap bantu 😊';
+        } else if (/(admin|manusia|orang|wa|whatsapp)/.test(lower)) {
+          answer = 'Untuk balasan langsung dari admin, silakan hubungi WA 0838-7333-3027. Saya asisten otomatis di web dan siap bantu info cepat di sini.';
+        } else {
+          answer = 'Saya belum paham pertanyaan itu 🤔 Bisa coba kata kunci: slot, paket, harga, bayar, gangguan, atau admin.';
+        }
+        return answer;
+      }
+
+      function showTyping() {
+        if (!chatLog) return null;
+        var typing = document.createElement('div');
+        typing.className = 'chat-typing';
+        typing.setAttribute('aria-label', 'Asisten sedang mengetik');
+        typing.setAttribute('role', 'status');
+        typing.innerHTML = '<i></i><i></i><i></i>';
+        chatLog.appendChild(typing);
+        chatLog.scrollTop = chatLog.scrollHeight;
+        return typing;
+      }
+
+      function sendChat(text) {
+        var message = String(text || '').trim();
+        if (!message || chatState.pending) return;
+        appendChat(message, 'user');
+        if (chatInput) {
+          chatInput.value = '';
+          chatInput.disabled = true;
+        }
+        chatState.pending = true;
+        var typing = showTyping();
+        setTimeout(function () {
+          if (typing && typing.parentNode) typing.parentNode.removeChild(typing);
+          appendChat(getBotReply(message), 'bot');
+          chatState.pending = false;
+          if (chatInput) {
+            chatInput.disabled = false;
+            chatInput.focus();
+          }
+        }, 650);
+      }
+
+      function resetChat() {
+        chatState = { area: null, plan: null, topic: null, step: 'idle', pending: false };
+        if (chatLog) {
+          chatLog.textContent = '';
+          appendChat(chatGreeting, 'bot');
+        }
+        if (chatInput) {
+          chatInput.value = '';
+          chatInput.disabled = false;
+          chatInput.focus();
+        }
+      }
+
+      if (chatToggle) {
+        chatToggle.addEventListener('click', function () {
+          setChatOpen(!chatPanel.classList.contains('open'));
+        });
+      }
+      if (chatClose) {
+        chatClose.addEventListener('click', function () {
+          setChatOpen(false);
+          if (chatToggle) chatToggle.focus();
+        });
+      }
+      if (chatReset) {
+        chatReset.addEventListener('click', resetChat);
+      }
+      if (chatForm) {
+        chatForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          sendChat(chatInput ? chatInput.value : '');
+        });
+      }
+      document.querySelectorAll('.chat-chip').forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          sendChat(chip.getAttribute('data-chat') || chip.textContent.trim());
+        });
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && chatPanel && chatPanel.classList.contains('open')) {
+          setChatOpen(false);
+          if (chatToggle) chatToggle.focus();
+        }
+      });
+      document.addEventListener('click', function (e) {
+        if (!chatPanel || !chatPanel.classList.contains('open')) return;
+        if (chatPanel.contains(e.target) || (chatToggle && chatToggle.contains(e.target))) return;
+        setChatOpen(false);
+      });
+
+      /* ---------- Salin nomor ---------- */
+      var copyBtn = document.getElementById('copyPhone');
+      if (copyBtn) {
+        copyBtn.addEventListener('click', function () {
+          var number = '0838-7333-3027';
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(number)
+              .then(function () { showToast('Nomor WhatsApp disalin'); })
+              .catch(function () { showToast('Nomor: ' + number); });
+          } else {
+            showToast('Nomor: ' + number);
+          }
+        });
+      }
+
+      /* ---------- Reveal saat scroll ---------- */
+      var revealItems = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        var revealObserver = new IntersectionObserver(function (entries, observer) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('show');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+        revealItems.forEach(function (el) { revealObserver.observe(el); });
+      } else {
+        revealItems.forEach(function (el) { el.classList.add('show'); });
+      }
+
+      /* ---------- Nav aktif & tombol ke atas ---------- */
+      var navLinks = document.querySelectorAll('.topnav a');
+      var backTop = document.getElementById('backTop');
+      var sections = ['cakupan', 'paket', 'pasang', 'speedtest', 'faq']
+        .map(function (id) { return document.getElementById(id); })
+        .filter(Boolean);
+
+      if ('IntersectionObserver' in window && sections.length) {
+        var navObserver = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (!entry.isIntersecting) return;
+            navLinks.forEach(function (link) {
+              link.classList.toggle('active', link.getAttribute('href') === '#' + entry.target.id);
+            });
+          });
+        }, { rootMargin: '-25% 0px -65% 0px' });
+        sections.forEach(function (section) { navObserver.observe(section); });
+      }
+
+      function onScroll() {
+        if (backTop) backTop.classList.toggle('visible', window.scrollY > 320);
+      }
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+
+      if (backTop) {
+        backTop.addEventListener('click', function () {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      }
+
+      /* ---------- Speedtest ---------- */
+      var testing = false;
+      var startBtn = document.getElementById('startBtn');
+      var testStatus = document.getElementById('testStatus');
+      var liveSpeed = document.getElementById('liveSpeed');
+      var progressBar = document.getElementById('progressBar');
+      var progressWrap = document.getElementById('progressWrap');
+      var pingVal = document.getElementById('pingVal');
+      var jitterVal = document.getElementById('jitterVal');
+      var dlVal = document.getElementById('dlVal');
+      var resultNote = document.getElementById('resultNote');
+
+      function setProgress(pct) {
+        if (progressBar) progressBar.style.width = pct + '%';
+        if (progressWrap) progressWrap.setAttribute('aria-valuenow', String(Math.round(pct)));
+      }
+
+      function fetchWithTimeout(url, ms) {
+        var controller = new AbortController();
+        var timer = setTimeout(function () { controller.abort(); }, ms);
+        return fetch(url, { cache: 'no-store', signal: controller.signal })
+          .finally(function () { clearTimeout(timer); });
+      }
+
+      async function measurePing() {
+        var samples = [];
+        var url = 'https://speed.cloudflare.com/__down?bytes=0';
+        for (var i = 0; i < 6; i++) {
+          var t0 = performance.now();
+          try {
+            await fetchWithTimeout(url + '&r=' + Math.random(), 4000);
+            var dt = performance.now() - t0;
+            if (i > 0) samples.push(dt);
+          } catch (e) {}
+        }
+        if (!samples.length) return { ping: 0, jitter: 0 };
+        var avg = samples.reduce(function (a, b) { return a + b; }, 0) / samples.length;
+        var jitterSum = 0;
+        for (var j = 1; j < samples.length; j++) jitterSum += Math.abs(samples[j] - samples[j - 1]);
+        return {
+          ping: Math.round(avg),
+          jitter: samples.length > 1 ? Math.round(jitterSum / (samples.length - 1)) : 0
+        };
+      }
+
+      async function runSpeedtest() {
+        if (testing) return;
+        testing = true;
+
+        startBtn.disabled = true;
+        startBtn.textContent = 'Sedang Menguji Jaringan…';
+        if (testStatus) testStatus.textContent = 'Uji Ping…';
+        if (liveSpeed) liveSpeed.textContent = '0.0';
+        if (pingVal) pingVal.textContent = '…';
+        if (jitterVal) jitterVal.textContent = '…';
+        if (dlVal) dlVal.textContent = '…';
+        if (resultNote) resultNote.textContent = 'Mengukur latensi respon server…';
+        setProgress(8);
+
+        var latency = await measurePing();
+        if (pingVal) pingVal.textContent = latency.ping > 0 ? latency.ping + ' ms' : 'N/A';
+        if (jitterVal) jitterVal.textContent = latency.ping > 0 ? latency.jitter + ' ms' : 'N/A';
+        setProgress(28);
+
+        if (testStatus) testStatus.textContent = 'Uji Download…';
+        if (resultNote) resultNote.textContent = 'Mengukur kecepatan unduh aktual…';
+
+        var sizes = [5000000, 15000000];
+        var finalMbps = 0;
+        try {
+          for (var s = 0; s < sizes.length; s++) {
+            var bytes = sizes[s];
+            var started = performance.now();
+            var response = await fetchWithTimeout(
+              'https://speed.cloudflare.com/__down?bytes=' + bytes + '&r=' + Math.random(), 15000
+            );
+            if (!response.ok || !response.body) throw new Error('Server tidak merespons');
+
+            var reader = response.body.getReader();
+            var received = 0;
+            while (true) {
+              var chunk = await reader.read();
+              if (chunk.done) break;
+              received += chunk.value.length;
+
+              var elapsed = (performance.now() - started) / 1000;
+              if (elapsed > 0.15) {
+                var current = (received * 8) / (elapsed * 1000000);
+                if (liveSpeed) liveSpeed.textContent = current.toFixed(1);
+                var base = s === 0 ? 28 : 62;
+                setProgress(base + Math.min(36, (received / bytes) * 36));
+              }
+            }
+            var total = (performance.now() - started) / 1000;
+            finalMbps = (received * 8) / (total * 1000000);
+            if (liveSpeed) liveSpeed.textContent = finalMbps.toFixed(1);
+          }
+
+          setProgress(100);
+          if (dlVal) dlVal.textContent = finalMbps.toFixed(1) + ' Mbps';
+          if (testStatus) testStatus.textContent = 'Selesai';
+          if (resultNote) {
+            if (finalMbps >= 20) {
+              resultNote.textContent = '✅ Koneksi sangat lancar untuk streaming 4K, gaming, dan video call.';
+            } else if (finalMbps >= 5) {
+              resultNote.textContent = '✅ Koneksi stabil untuk streaming HD, browsing, dan media sosial.';
+            } else {
+              resultNote.textContent = '⚠️ Kecepatan rendah. Coba dekatkan perangkat ke router atau hubungi admin.';
+            }
+          }
+          showToast('Speedtest selesai: ' + finalMbps.toFixed(1) + ' Mbps');
+        } catch (err) {
+          setProgress(0);
+          if (testStatus) testStatus.textContent = 'Gagal';
+          if (resultNote) resultNote.textContent = 'Gagal terhubung ke server uji. Periksa koneksi internet Anda.';
+          showToast('Speedtest gagal, coba lagi');
+        } finally {
+          testing = false;
+          startBtn.disabled = false;
+          startBtn.textContent = 'Uji Ulang Speedtest';
+        }
+      }
+
+      if (startBtn) startBtn.addEventListener('click', runSpeedtest);
+
+      /* ---------- Tahun footer ---------- */
+      var yearEl = document.getElementById('year');
+      if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+    })();
+  </script>
 </body>
 </html>
