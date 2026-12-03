@@ -2895,6 +2895,14 @@ Baca AGENTS.md, CREDITS.md, LICENSE, dan NOTICE.
         });
       }
 
+      function waitForFonts(ms) {
+        if (!document.fonts || !document.fonts.ready) return Promise.resolve();
+        return Promise.race([
+          document.fonts.ready,
+          new Promise(function (resolve) { setTimeout(resolve, ms); })
+        ]);
+      }
+
       async function measurePing() {
         var samples = [];
         try { await pingOnce(); } catch (e) {}
@@ -2999,6 +3007,7 @@ Baca AGENTS.md, CREDITS.md, LICENSE, dan NOTICE.
         setProgress(5);
 
         await waitForPageLoad(2500);
+        await waitForFonts(1500);
         var latency = await measurePing();
         if (pingVal) pingVal.textContent = latency.ping > 0 ? latency.ping + ' ms' : 'N/A';
         if (jitterVal) jitterVal.textContent = latency.ping > 0 ? latency.jitter + ' ms' : 'N/A';
