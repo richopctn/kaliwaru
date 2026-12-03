@@ -2857,32 +2857,131 @@ Baca AGENTS.md, CREDITS.md, LICENSE, dan NOTICE.
         if (progressWrap) progressWrap.setAttribute('aria-valuenow', String(Math.round(pct)));
       }
 
-      function fetchWithTimeout(url, ms) {
+      var SPEEDTEST_URL = 'https://speed.cloudflare.com/__down';
+      var SPEED_STREAMS = 4;
+      var SPEED_CHUNK = 50000000;
+      var SPEED_DURATION = 8000;
+      var SPEED_RAMP = 1500;
+      var SPEED_MAX_BYTES = 250000000;
+
+      function beginRequest(url, ms) {
         var controller = new AbortController();
         var timer = setTimeout(function () { controller.abort(); }, ms);
-        return fetch(url, { cache: 'no-store', signal: controller.signal })
+        var promise = fetch(url, { cache: 'no-store', signal: controller.signal })
           .finally(function () { clearTimeout(timer); });
+        return { controller: controller, promise: promise };
+      }
+
+      async function pingOnce() {
+        var started = performance.now();
+        var response = await beginRequest(SPEEDTEST_URL + '?bytes=0&r=' + Math.random(), 5000).promise;
+        if (!response.ok) throw new Error('HTTP ' + response.status);
+        await response.arrayBuffer();
+        return performance.now() - started;
+      }
+
+      function waitForPageLoad(ms) {
+        if (document.readyState === 'complete') return Promise.resolve();
+        return new Promise(function (resolve) {
+          var done = false;
+          function finish() {
+            if (done) return;
+            done = true;
+            window.removeEventListener('load', finish);
+            resolve();
+          }
+          window.addEventListener('load', finish);
+          setTimeout(finish, ms);
+        });
       }
 
       async function measurePing() {
         var samples = [];
-        var url = 'https://speed.cloudflare.com/__down?bytes=0';
-        for (var i = 0; i < 6; i++) {
-          var t0 = performance.now();
-          try {
-            await fetchWithTimeout(url + '&r=' + Math.random(), 4000);
-            var dt = performance.now() - t0;
-            if (i > 0) samples.push(dt);
-          } catch (e) {}
+        try { await pingOnce(); } catch (e) {}
+        try { await pingOnce(); } catch (e) {}
+        for (var i = 0; i < 7; i++) {
+          try { samples.push(await pingOnce()); } catch (e) {}
         }
         if (!samples.length) return { ping: 0, jitter: 0 };
-        var avg = samples.reduce(function (a, b) { return a + b; }, 0) / samples.length;
-        var jitterSum = 0;
-        for (var j = 1; j < samples.length; j++) jitterSum += Math.abs(samples[j] - samples[j - 1]);
+        var jitter = 0;
+        for (var j = 1; j < samples.length; j++) jitter += Math.abs(samples[j] - samples[j - 1]);
         return {
-          ping: Math.round(avg),
-          jitter: samples.length > 1 ? Math.round(jitterSum / (samples.length - 1)) : 0
+          ping: Math.round(Math.min.apply(null, samples)),
+          jitter: samples.length > 1 ? Math.round(jitter / (samples.length - 1)) : 0
         };
+      }
+
+      async function measureDownload(onSample) {
+        var started = performance.now();
+        var deadline = started + SPEED_DURATION;
+        var rampUntil = started + SPEED_RAMP;
+        var controllers = [];
+        var stopped = false;
+        var total = 0;
+        var rampBytes = null;
+        var rampEnd = rampUntil;
+        var lastTick = started;
+        var lastBytes = 0;
+        var smooth = 0;
+
+        function abortAll() {
+          stopped = true;
+          for (var c = 0; c < controllers.length; c++) {
+            try { controllers[c].abort(); } catch (e) {}
+          }
+        }
+
+        function report(now) {
+          if (now - lastTick < 180) return;
+          var seconds = (now - lastTick) / 1000;
+          var instant = ((total - lastBytes) * 8) / (seconds * 1000000);
+          smooth = smooth ? smooth * 0.65 + instant * 0.35 : instant;
+          lastTick = now;
+          lastBytes = total;
+          if (onSample) onSample(smooth, now);
+        }
+
+        async function openStream() {
+          while (!stopped && performance.now() < deadline && total < SPEED_MAX_BYTES) {
+            var controller = new AbortController();
+            controllers.push(controller);
+            try {
+              var response = await fetch(
+                SPEEDTEST_URL + '?bytes=' + SPEED_CHUNK + '&r=' + Math.random(),
+                { cache: 'no-store', signal: controller.signal }
+              );
+              if (!response.ok || !response.body) throw new Error('HTTP ' + response.status);
+              var reader = response.body.getReader();
+              while (!stopped) {
+                var chunk = await reader.read();
+                if (chunk.done) break;
+                var now = performance.now();
+                total += chunk.value.length;
+                if (rampBytes === null && now >= rampUntil) {
+                  rampBytes = total;
+                  rampEnd = now;
+                }
+                report(now);
+                if (now >= deadline || total >= SPEED_MAX_BYTES) { abortAll(); break; }
+              }
+            } catch (err) {
+              if (stopped || err.name === 'AbortError') break;
+            }
+          }
+        }
+
+        var lanes = [];
+        for (var lane = 0; lane < SPEED_STREAMS; lane++) lanes.push(openStream());
+        await Promise.all(lanes);
+
+        var ended = performance.now();
+        if (rampBytes === null) {
+          rampBytes = total;
+          rampEnd = started;
+        }
+        var measuredBytes = total - rampBytes;
+        var measuredSeconds = Math.max(0.001, (ended - rampEnd) / 1000);
+        return (measuredBytes * 8) / (measuredSeconds * 1000000);
       }
 
       async function runSpeedtest() {
@@ -2897,48 +2996,29 @@ Baca AGENTS.md, CREDITS.md, LICENSE, dan NOTICE.
         if (jitterVal) jitterVal.textContent = '…';
         if (dlVal) dlVal.textContent = '…';
         if (resultNote) resultNote.textContent = 'Mengukur latensi respon server…';
-        setProgress(8);
+        setProgress(5);
 
+        await waitForPageLoad(2500);
         var latency = await measurePing();
         if (pingVal) pingVal.textContent = latency.ping > 0 ? latency.ping + ' ms' : 'N/A';
         if (jitterVal) jitterVal.textContent = latency.ping > 0 ? latency.jitter + ' ms' : 'N/A';
-        setProgress(28);
+        setProgress(25);
 
         if (testStatus) testStatus.textContent = 'Uji Download…';
-        if (resultNote) resultNote.textContent = 'Mengukur kecepatan unduh aktual…';
+        if (resultNote) resultNote.textContent = 'Mengukur kecepatan unduh aktual dengan 4 koneksi paralel…';
 
-        var sizes = [5000000, 15000000];
-        var finalMbps = 0;
         try {
-          for (var s = 0; s < sizes.length; s++) {
-            var bytes = sizes[s];
-            var started = performance.now();
-            var response = await fetchWithTimeout(
-              'https://speed.cloudflare.com/__down?bytes=' + bytes + '&r=' + Math.random(), 15000
-            );
-            if (!response.ok || !response.body) throw new Error('Server tidak merespons');
-
-            var reader = response.body.getReader();
-            var received = 0;
-            while (true) {
-              var chunk = await reader.read();
-              if (chunk.done) break;
-              received += chunk.value.length;
-
-              var elapsed = (performance.now() - started) / 1000;
-              if (elapsed > 0.15) {
-                var current = (received * 8) / (elapsed * 1000000);
-                if (liveSpeed) liveSpeed.textContent = current.toFixed(1);
-                var base = s === 0 ? 28 : 62;
-                setProgress(base + Math.min(36, (received / bytes) * 36));
-              }
-            }
-            var total = (performance.now() - started) / 1000;
-            finalMbps = (received * 8) / (total * 1000000);
-            if (liveSpeed) liveSpeed.textContent = finalMbps.toFixed(1);
-          }
+          var downloadStart = performance.now();
+          var finalMbps = await measureDownload(function (mbps, now) {
+            if (liveSpeed) liveSpeed.textContent = mbps.toFixed(1);
+            var progress = Math.min(1, (now - downloadStart) / SPEED_DURATION);
+            setProgress(25 + progress * 70);
+          });
+          if (!isFinite(finalMbps) || finalMbps <= 0) throw new Error('Tidak ada data terukur');
+          finalMbps = Math.round(finalMbps * 10) / 10;
 
           setProgress(100);
+          if (liveSpeed) liveSpeed.textContent = finalMbps.toFixed(1);
           if (dlVal) dlVal.textContent = finalMbps.toFixed(1) + ' Mbps';
           if (testStatus) testStatus.textContent = 'Selesai';
           if (resultNote) {
@@ -2954,7 +3034,11 @@ Baca AGENTS.md, CREDITS.md, LICENSE, dan NOTICE.
         } catch (err) {
           setProgress(0);
           if (testStatus) testStatus.textContent = 'Gagal';
-          if (resultNote) resultNote.textContent = 'Gagal terhubung ke server uji. Periksa koneksi internet Anda.';
+          if (resultNote) {
+            resultNote.textContent = navigator.onLine
+              ? 'Gagal mengukur. Server uji tidak merespons — coba lagi beberapa saat lagi.'
+              : 'Perangkat sedang offline. Sambungkan ke WiFi lalu coba lagi.';
+          }
           showToast('Speedtest gagal, coba lagi');
         } finally {
           testing = false;
