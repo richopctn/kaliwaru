@@ -1,0 +1,1556 @@
+<!doctype html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>X-Nime — Streaming Anime Subtitle Indonesia</title>
+  <meta name="description" content="Platform streaming anime subtitle Indonesia dengan koleksi episode terbaru, jadwal rilis, dan pemutar teater terintegrasi wajik-anime-api." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #070709;
+      --bg-alt: #0b0c10;
+      --surface: #111318;
+      --surface-hover: #181a20;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --text: #f4f4f6;
+      --text-muted: #a1a1aa;
+      --text-dim: #71717a;
+      --accent: #e11d48;
+      --accent-hover: #f43f5e;
+      --font-display: "Outfit", system-ui, -apple-system, sans-serif;
+      --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--text);
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    h1, h2, h3, .font-display { font-family: var(--font-display); }
+    .tabular { font-variant-numeric: tabular-nums; }
+    .mono { font-family: var(--font-mono); }
+
+    button, input, select { font: inherit; color: inherit; }
+    button { cursor: pointer; background: none; border: none; }
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      width: 100%;
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+    @media (min-width: 640px) { .container { padding: 0 24px; } }
+    @media (min-width: 1024px) { .container { padding: 0 32px; } }
+
+    /* Header (3-Zone Contract) */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      border-bottom: 1px solid var(--border);
+      background: rgba(7, 7, 9, 0.92);
+      backdrop-filter: blur(12px);
+    }
+    .topbar-inner {
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 32px;
+    }
+    .brand {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+      flex-shrink: 0;
+      color: #fff;
+    }
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 28px;
+    }
+    @media (min-width: 768px) { .nav-links { display: flex; } }
+    .nav-link {
+      position: relative;
+      padding: 4px 0;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-muted);
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: color 0.15s ease;
+    }
+    .nav-link:hover, .nav-link.active { color: #fff; }
+    .nav-link.active::after {
+      content: "";
+      position: absolute;
+      left: 0; right: 0; bottom: -21px;
+      height: 2px;
+      background: var(--accent);
+    }
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      height: 40px;
+      padding: 0 18px;
+      border-radius: 8px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background 0.15s ease;
+    }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-primary:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      height: 40px;
+      padding: 0 16px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 500;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .btn-secondary:hover { background: rgba(255, 255, 255, 0.1); }
+    .btn-secondary:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    .mobile-menu-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+    @media (min-width: 768px) { .mobile-menu-btn { display: none; } }
+    .mobile-drawer {
+      border-top: 1px solid var(--border);
+      background: var(--bg-alt);
+      padding: 12px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    @media (min-width: 768px) { .mobile-drawer { display: none !important; } }
+    .mobile-nav-item {
+      height: 44px;
+      padding: 0 12px;
+      border-radius: 8px;
+      text-align: left;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+    .mobile-nav-item.active {
+      background: rgba(225, 29, 72, 0.14);
+      color: #fda4af;
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border);
+      background:
+        radial-gradient(ellipse 80% 70% at 75% 20%, rgba(225, 29, 72, 0.18), transparent 65%),
+        radial-gradient(ellipse 70% 80% at 20% 90%, rgba(30, 41, 59, 0.35), transparent 60%),
+        #070709;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+      align-items: center;
+      padding: 40px 0;
+    }
+    @media (min-width: 1024px) {
+      .hero-grid {
+        grid-template-columns: 1fr 270px;
+        gap: 48px;
+        padding: 54px 0;
+      }
+    }
+    .hero-kicker {
+      font-size: 12px;
+      font-weight: 600;
+      color: #fb7185;
+      letter-spacing: 0.02em;
+    }
+    .hero-title {
+      margin-top: 12px;
+      font-size: clamp(1.85rem, 4vw, 3rem);
+      font-weight: 700;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      text-wrap: balance;
+      color: #fff;
+    }
+    .hero-desc {
+      margin-top: 14px;
+      max-width: 60ch;
+      font-size: 15px;
+      line-height: 1.65;
+      color: #d4d4d8;
+    }
+    .hero-cta {
+      margin-top: 26px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .hero-poster-wrap {
+      display: none;
+    }
+    @media (min-width: 1024px) { .hero-poster-wrap { display: block; } }
+    .hero-poster-card {
+      position: relative;
+      aspect-ratio: 3 / 4;
+      width: 100%;
+      overflow: hidden;
+      border-radius: 16px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      display: block;
+    }
+    .hero-poster-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Source Toolbar */
+    .toolbar {
+      border-bottom: 1px solid var(--border);
+      background: var(--bg-alt);
+    }
+    .toolbar-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 14px 0;
+    }
+    @media (min-width: 768px) {
+      .toolbar-inner {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+    .source-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .segmented {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+    }
+    .seg-btn {
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-muted);
+      white-space: nowrap;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .seg-btn:hover { color: #fff; }
+    .seg-btn.active {
+      background: var(--accent);
+      color: #fff;
+      font-weight: 600;
+    }
+    .input-dark {
+      height: 40px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      padding: 0 14px;
+      font-size: 13px;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+    .input-dark:focus { border-color: var(--accent); }
+
+    /* Sections & Cards */
+    main { flex: 1; }
+    .section-block { padding: 40px 0 0; }
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    .section-title {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: #fff;
+    }
+    .section-sub {
+      margin-top: 4px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+    .poster-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    @media (min-width: 640px) { .poster-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    @media (min-width: 768px) { .poster-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+    @media (min-width: 1024px) { .poster-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+
+    .card {
+      display: flex;
+      flex-direction: column;
+      text-align: left;
+      width: 100%;
+    }
+    .card-thumb {
+      position: relative;
+      aspect-ratio: 3 / 4;
+      width: 100%;
+      overflow: hidden;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .card-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .card:hover .card-thumb img { transform: scale(1.04); }
+    .card-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(7, 7, 9, 0.9), rgba(7, 7, 9, 0.12) 45%, transparent);
+      pointer-events: none;
+    }
+    .card-ep {
+      position: absolute;
+      left: 10px;
+      right: 10px;
+      bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #f4f4f6;
+      pointer-events: none;
+    }
+    .card-title {
+      margin-top: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.35;
+      color: #f4f4f6;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      transition: color 0.15s ease;
+    }
+    .card:hover .card-title { color: #fb7185; }
+    .card-meta {
+      margin-top: 4px;
+      font-size: 12px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .fallback-art {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      text-align: center;
+      background: radial-gradient(circle at 50% 35%, rgba(225, 29, 72, 0.22), #111318 70%);
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    /* Detail & Theater */
+    .detail-split {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+      padding-top: 24px;
+    }
+    @media (min-width: 768px) {
+      .detail-split { grid-template-columns: 280px 1fr; gap: 44px; }
+    }
+    .ep-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 16px;
+    }
+    @media (min-width: 640px) { .ep-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    @media (min-width: 1024px) { .ep-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+    .ep-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 12px;
+      font-weight: 600;
+      text-align: left;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .ep-btn:hover { background: var(--surface-hover); border-color: var(--border-strong); }
+    .ep-btn.watched {
+      border-color: rgba(225, 29, 72, 0.4);
+      background: rgba(225, 29, 72, 0.12);
+      color: #fecdd3;
+    }
+
+    .theater-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      margin-top: 20px;
+    }
+    @media (min-width: 1024px) {
+      .theater-grid { grid-template-columns: 1fr 320px; }
+    }
+    .player-box {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      width: 100%;
+      overflow: hidden;
+      border-radius: 16px;
+      border: 1px solid var(--border-strong);
+      background: #000;
+    }
+    .player-box video, .player-box iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+    .ep-sidebar {
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      padding: 16px;
+      max-height: 620px;
+      overflow-y: auto;
+    }
+    .sidebar-ep {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 500;
+      color: #d4d4d8;
+      text-align: left;
+      margin-bottom: 4px;
+    }
+    .sidebar-ep:hover { background: rgba(255, 255, 255, 0.05); color: #fff; }
+    .sidebar-ep.active { background: var(--accent); color: #fff; font-weight: 600; }
+
+    .mirror-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .mirror-btn {
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      font-size: 12px;
+      font-weight: 500;
+      color: #d4d4d8;
+    }
+    .mirror-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .dl-card {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      margin-top: 10px;
+    }
+    .dl-link {
+      padding: 5px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: rgba(255, 255, 255, 0.05);
+      font-size: 12px;
+      font-weight: 500;
+      color: #e4e4e7;
+    }
+    .dl-link:hover { background: rgba(225, 29, 72, 0.2); border-color: rgba(225, 29, 72, 0.5); color: #fff; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(0, 0, 0, 0.78);
+      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-panel {
+      width: 100%;
+      max-width: 540px;
+      border-radius: 16px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      padding: 24px;
+    }
+
+    .box-state {
+      margin-top: 20px;
+      padding: 36px 24px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      text-align: center;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .skeleton-box {
+      aspect-ratio: 3 / 4;
+      border-radius: 12px;
+      background: var(--surface);
+      animation: pulse 1.5s ease-in-out infinite;
+    }
+    @keyframes pulse { 0%, 100% { opacity: 0.5; } 50% { opacity: 0.9; } }
+
+    .footer {
+      margin-top: 64px;
+      border-top: 1px solid var(--border);
+      padding: 28px 0;
+      font-size: 12px;
+      color: var(--text-dim);
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+  </style>
+<script src="/_aistudio-iframe.js?v=659ba4cc"></script></head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <button type="button" class="brand" onclick="app.navigate('home')">X-Nime</button>
+
+      <nav class="nav-links" aria-label="Navigasi utama">
+        <button type="button" class="nav-link" data-nav="home" onclick="app.navigate('home')">Beranda</button>
+        <button type="button" class="nav-link" data-nav="catalog" onclick="app.navigate('catalog')">Katalog</button>
+        <button type="button" class="nav-link" data-nav="schedule" onclick="app.navigate('schedule')">Jadwal</button>
+        <button type="button" class="nav-link" data-nav="collection" onclick="app.navigate('collection')">Koleksi</button>
+        <button type="button" class="nav-link" onclick="app.openApiModal()">Server API</button>
+      </nav>
+
+      <div class="topbar-actions">
+        <button type="button" class="btn-primary" onclick="app.navigate('catalog')">Cari Anime</button>
+        <button type="button" class="mobile-menu-btn" aria-label="Menu" onclick="app.toggleMobileMenu()">☰</button>
+      </div>
+    </div>
+    <div id="mobile-drawer" class="mobile-drawer" style="display:none;">
+      <button type="button" class="mobile-nav-item" data-nav="home" onclick="app.navigate('home')">Beranda</button>
+      <button type="button" class="mobile-nav-item" data-nav="catalog" onclick="app.navigate('catalog')">Katalog</button>
+      <button type="button" class="mobile-nav-item" data-nav="schedule" onclick="app.navigate('schedule')">Jadwal</button>
+      <button type="button" class="mobile-nav-item" data-nav="collection" onclick="app.navigate('collection')">Koleksi</button>
+      <button type="button" class="mobile-nav-item" onclick="app.openApiModal()">Pengaturan Server API</button>
+    </div>
+  </header>
+
+  <main id="app-root"></main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <strong style="color:#e4e4e7;font-family:var(--font-display);font-size:14px;">X-Nime</strong>
+        <span style="margin:0 8px;">·</span>
+        <span>Streaming Anime Subtitle Indonesia</span>
+      </div>
+      <div style="display:flex;gap:16px;">
+        <button type="button" onclick="app.navigate('catalog')">Katalog</button>
+        <button type="button" onclick="app.navigate('schedule')">Jadwal Rilis</button>
+        <button type="button" onclick="app.openApiModal()">Server API</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- API Server Settings Modal -->
+  <div id="api-modal" class="modal-backdrop" style="display:none;" role="dialog" aria-modal="true" aria-labelledby="api-modal-title">
+    <div class="modal-panel">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:16px;border-bottom:1px solid var(--border);padding-bottom:14px;">
+        <div>
+          <h2 id="api-modal-title" style="font-size:18px;font-weight:700;color:#fff;">Pengaturan Server wajik-anime-api</h2>
+          <p style="margin-top:6px;font-size:12px;line-height:1.5;color:var(--text-muted);">
+            Masukkan URL server backend <strong>wajik-anime-api</strong> Anda (contoh: <span class="mono">https://api-anda.vercel.app</span> atau <span class="mono">http://localhost:3001</span>).
+          </p>
+        </div>
+        <button type="button" class="btn-secondary" style="height:34px;padding:0 12px;" onclick="app.closeApiModal()">Tutup</button>
+      </div>
+
+      <form onsubmit="app.saveApiBaseUrl(event)" style="margin-top:18px;display:flex;flex-direction:column;gap:12px;">
+        <label for="api-url-input" style="font-size:12px;font-weight:600;color:#d4d4d8;">Base URL API</label>
+        <input id="api-url-input" type="url" required placeholder="https://wajik-anime-api.vercel.app" class="input-dark mono" style="width:100%;" />
+        <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:4px;">
+          <button type="button" class="btn-secondary" onclick="app.resetApiBaseUrl()">Reset Default</button>
+          <button type="submit" class="btn-primary">Simpan &amp; Muat Ulang</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const SOURCES = [
+        { id: "kuramanime", label: "Kuramanime" },
+        { id: "oploverz", label: "Oploverz" },
+        { id: "otakudesu", label: "Otakudesu" },
+        { id: "samehadaku", label: "Samehadaku" },
+      ];
+
+      function detectDefaultApiBase() {
+        const host = window.location.hostname || "";
+        if (window.location.protocol.startsWith("http") && (host.includes("ais-") || host === "localhost" || host === "127.0.0.1")) {
+          return window.location.origin + "/api/anime";
+        }
+        return "http://localhost:3001";
+      }
+
+      const state = {
+        apiBaseUrl: localStorage.getItem("xnime_api_base_url") || detectDefaultApiBase(),
+        source: localStorage.getItem("xnime_source") || "kuramanime",
+        view: { type: "section", section: "home" },
+        mobileMenuOpen: false,
+        homeData: null,
+        homeLoading: true,
+        homeError: null,
+        catalog: { query: "", status: "all", sort: "updated", genreId: "", page: 1, items: [], pagination: null, genres: [], loading: false, error: null },
+        schedule: { days: [], selectedDay: ["sunday","monday","tuesday","wednesday","thursday","friday","saturday"][new Date().getDay()], loading: false, error: null },
+        detail: { data: null, loading: false, error: null, epQuery: "", sortAsc: false },
+        stream: { data: null, episodes: [], selectedMirrorIdx: 0, resolvedUrl: "", playerMode: "iframe", loading: false, error: null },
+        watchlist: safeRead("xnime_watchlist", []),
+        history: safeRead("xnime_history", []),
+      };
+
+      function safeRead(key, fallback) {
+        try {
+          const raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch { return fallback; }
+      }
+
+      function saveStorage(key, val) {
+        try { localStorage.setItem(key, JSON.stringify(val)); } catch {}
+      }
+
+      function cleanText(str) {
+        return String(str || "").replace(/\s+/g, " ").trim();
+      }
+
+      function esc(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function getPosterUrl(rawUrl) {
+        if (!rawUrl || !rawUrl.startsWith("http")) return "";
+        const base = state.apiBaseUrl.replace(/\/$/, "");
+        if (base.endsWith("/api/anime")) {
+          const origin = base.slice(0, -"/api/anime".length);
+          return origin + "/api/image-proxy?url=" + encodeURIComponent(rawUrl);
+        }
+        return rawUrl;
+      }
+
+      async function apiGet(path) {
+        const base = state.apiBaseUrl.replace(/\/$/, "");
+        const res = await fetch(base + path);
+        const json = await res.json().catch(() => null);
+        if (!res.ok) {
+          throw new Error((json && json.message) || "Gagal memuat data dari server API (HTTP " + res.status + ")");
+        }
+        return { data: json && json.data, pagination: (json && json.pagination) || null };
+      }
+
+      function extractOploverzAnimeId(href) {
+        if (!href) return "";
+        const m = href.match(/\/anime\/([^/]+)\/?/);
+        if (m && m[1]) return m[1];
+        return href.split("/").filter(Boolean).pop() || "";
+      }
+
+      function extractOploverzEpisodeId(href) {
+        if (!href) return "";
+        return href.split("/").filter(Boolean).pop() || "";
+      }
+
+      function looksLikeDirectVideo(url) {
+        if (!url) return false;
+        const l = url.toLowerCase();
+        return l.includes(".mp4") || l.includes(".webm") || l.includes(".m3u8") || l.includes("kuramadrive") || l.includes("videoplayback");
+      }
+
+      async function loadHome() {
+        state.homeLoading = true;
+        state.homeError = null;
+        render();
+        const src = state.source;
+        try {
+          if (src === "kuramanime") {
+            const { data } = await apiGet("/kuramanime/home");
+            const ongoing = (data?.ongoing?.episodeList || []).map((ep) => ({
+              id: ep.animeId, slug: ep.animeSlug, episodeId: ep.episodeId, source: src,
+              title: cleanText(ep.title), poster: getPosterUrl(ep.poster),
+              type: cleanText(ep.type), quality: cleanText(ep.quality),
+              episodeLabel: ep.episodes ? "Ep " + ep.episodes + (ep.totalEpisodes ? " / " + ep.totalEpisodes : "") : "",
+              isEpisodeTarget: true,
+            }));
+            const completed = (data?.completed?.animeList || []).map((a) => ({
+              id: a.animeId, slug: a.animeSlug, source: src,
+              title: cleanText(a.title), poster: getPosterUrl(a.poster),
+              type: cleanText(a.type), quality: cleanText(a.quality), episodeLabel: cleanText(a.highlight),
+            }));
+            const movie = (data?.movie?.animeList || []).map((a) => ({
+              id: a.animeId, slug: a.animeSlug, source: src,
+              title: cleanText(a.title), poster: getPosterUrl(a.poster),
+              type: cleanText(a.type) || "Movie", quality: cleanText(a.quality), episodeLabel: cleanText(a.highlight),
+            }));
+            state.homeData = { featured: ongoing[0] || completed[0] || null, ongoing, secondaryTitle: "Anime Tamat Pilihan", secondaryList: completed, tertiaryTitle: "Anime Layar Lebar", tertiaryList: movie };
+          } else if (src === "oploverz") {
+            const { data } = await apiGet("/oploverz/home");
+            const latest = (data?.latestRelease?.animeList || []).map((item) => {
+              const isEp = !item.href?.includes("/anime/");
+              return {
+                id: extractOploverzAnimeId(item.href),
+                episodeId: isEp ? extractOploverzEpisodeId(item.href) : undefined,
+                source: src, title: cleanText(item.title), poster: getPosterUrl(item.poster),
+                type: cleanText(item.type) || "TV", episodeLabel: cleanText(item.episode),
+                score: cleanText(item.score), releaseInfo: cleanText(item.releaseTime), isEpisodeTarget: isEp,
+              };
+            });
+            const popular = (data?.popularToday?.animeList || []).map((item) => {
+              const epId = extractOploverzEpisodeId(item.href);
+              return {
+                id: epId, episodeId: epId, source: src, title: cleanText(item.title),
+                poster: getPosterUrl(item.poster), type: cleanText(item.type) || "TV",
+                episodeLabel: cleanText(item.episode), isEpisodeTarget: true,
+              };
+            });
+            state.homeData = { featured: popular[0] || latest[0] || null, ongoing: latest, secondaryTitle: "Populer Hari Ini", secondaryList: popular };
+          } else if (src === "otakudesu") {
+            const { data } = await apiGet("/otakudesu/home");
+            const ongoing = (data?.ongoing?.animeList || []).map((a) => ({
+              id: a.animeId, source: src, title: cleanText(a.title), poster: getPosterUrl(a.poster),
+              episodeLabel: a.episodes ? "Ep " + a.episodes : "", day: cleanText(a.releaseDay), releaseInfo: cleanText(a.latestReleaseDate),
+            }));
+            const completed = (data?.completed?.animeList || []).map((a) => ({
+              id: a.animeId, source: src, title: cleanText(a.title), poster: getPosterUrl(a.poster),
+              episodeLabel: a.episodes ? a.episodes + " Ep" : "", score: cleanText(a.score),
+            }));
+            state.homeData = { featured: ongoing[0] || completed[0] || null, ongoing, secondaryTitle: "Koleksi Tamat", secondaryList: completed };
+          } else {
+            const { data } = await apiGet("/samehadaku/home");
+            const recent = (data?.recent?.animeList || []).map((a) => ({
+              id: a.animeId, source: src, title: cleanText(a.title), poster: getPosterUrl(a.poster),
+              episodeLabel: a.episodes ? "Ep " + a.episodes : "", releaseInfo: cleanText(a.releasedOn),
+            }));
+            const movie = (data?.movie?.animeList || []).map((a) => ({
+              id: a.animeId, source: src, title: cleanText(a.title), poster: getPosterUrl(a.poster), type: "Movie",
+            }));
+            state.homeData = { featured: recent[0] || movie[0] || null, ongoing: recent, secondaryTitle: "Anime Movie", secondaryList: movie };
+          }
+        } catch (err) {
+          state.homeData = null;
+          state.homeError = err.message || "Gagal memuat data beranda.";
+        } finally {
+          state.homeLoading = false;
+          render();
+        }
+      }
+
+      async function loadCatalog() {
+        const c = state.catalog;
+        c.loading = true;
+        c.error = null;
+        render();
+        const src = state.source;
+        try {
+          if (src === "kuramanime") {
+            if (c.genreId && !c.query) {
+              const { data, pagination } = await apiGet(`/kuramanime/properties/genre/${encodeURIComponent(c.genreId)}?page=${c.page}`);
+              c.items = (data?.animeList || []).map((a) => ({ id: a.animeId, slug: a.animeSlug, source: src, title: cleanText(a.title), poster: getPosterUrl(a.poster), type: cleanText(a.type), quality: cleanText(a.quality), episodeLabel: cleanText(a.highlight) }));
+              c.pagination = pagination;
+            } else {
+              const sp = new URLSearchParams({ page: String(c.page) });
+              if (c.query) sp.set("search", c.query);
+              if (c.status !== "all") sp.set("status", c.status);
+              if (c.sort) sp.set("sort", c.sort);
+              const { data, pagination } = await apiGet("/kuramanime/anime?" + sp.toString());
+              c.items = (data?.animeList || []).map((a) => ({ id: a.animeId, slug: a.animeSlug, source: src, title: cleanText(a.title), poster: getPosterUrl(a.poster), type: cleanText(a.type), quality: cleanText(a.quality), episodeLabel: cleanText(a.highlight) }));
+              c.pagination = pagination;
+            }
+          } else if (src === "oploverz") {
+            if (c.query) {
+              const { data } = await apiGet("/oploverz/search?q=" + encodeURIComponent(c.query));
+              c.items = (data?.animeList || []).map((a) => ({ id: a.slug || extractOploverzAnimeId(a.href), source: src, title: cleanText(a.title), poster: getPosterUrl(a.poster), type: cleanText(a.type), status: cleanText(a.status) }));
+              c.pagination = null;
+            } else {
+              const sp = new URLSearchParams();
+              if (c.status !== "all") sp.set("status", c.status === "movie" ? "completed" : c.status);
+              if (c.status === "movie") sp.set("type", "movie");
+              if (c.genreId) sp.set("genre", c.genreId);
+              sp.set("order", c.sort === "popular" ? "popular" : c.sort === "a-z" ? "title" : "update");
+              const { data } = await apiGet("/oploverz/anime?" + sp.toString());
+              c.items = (data?.animeList || []).map((a) => ({ id: a.slug || extractOploverzAnimeId(a.href), source: src, title: cleanText(a.title), poster: getPosterUrl(a.poster), type: cleanText(a.type), status: cleanText(a.status) }));
+              c.pagination = null;
+            }
+          } else if (src === "otakudesu") {
+            const path = c.query ? `/otakudesu/search?q=${encodeURIComponent(c.query)}` : c.genreId ? `/otakudesu/genre/${encodeURIComponent(c.genreId)}?page=${c.page}` : `/otakudesu/${c.status === "completed" ? "completed" : "ongoing"}?page=${c.page}`;
+            const { data, pagination } = await apiGet(path);
+            c.items = (data?.animeList || []).map((a) => ({ id: a.animeId, source: src, title: cleanText(a.title), poster: getPosterUrl(a.poster), score: cleanText(a.score), episodeLabel: a.episodes ? "Ep " + a.episodes : "" }));
+            c.pagination = pagination;
+          } else {
+            const path = c.query ? `/samehadaku/search?q=${encodeURIComponent(c.query)}&page=${c.page}` : `/samehadaku/${c.status === "completed" ? "completed" : "ongoing"}?page=${c.page}`;
+            const { data, pagination } = await apiGet(path);
+            c.items = (data?.animeList || []).map((a) => ({ id: a.animeId, source: src, title: cleanText(a.title), poster: getPosterUrl(a.poster), type: cleanText(a.type), score: cleanText(a.score) }));
+            c.pagination = pagination;
+          }
+        } catch (err) {
+          c.items = [];
+          c.error = err.message || "Gagal memuat katalog.";
+        } finally {
+          c.loading = false;
+          render();
+        }
+      }
+
+      async function loadSchedule() {
+        const s = state.schedule;
+        s.loading = true;
+        s.error = null;
+        render();
+        const src = state.source;
+        const dayNames = { monday:"Senin", tuesday:"Selasa", wednesday:"Rabu", thursday:"Kamis", friday:"Jumat", saturday:"Sabtu", sunday:"Minggu", senin:"Senin", selasa:"Selasa", rabu:"Rabu", kamis:"Kamis", jumat:"Jumat", "jum'at":"Jumat", sabtu:"Sabtu", minggu:"Minggu" };
+        try {
+          if (src === "kuramanime") {
+            const keys = ["monday","tuesday","wednesday","thursday","friday","saturday","sunday"];
+            const results = await Promise.allSettled(keys.map((d) => apiGet(`/kuramanime/schedule?day=${d}&page=1`)));
+            s.days = keys.map((d, i) => ({
+              day: dayNames[d], dayKey: d,
+              items: results[i].status === "fulfilled" ? (results[i].value.data?.animeList || []).map((a) => ({ id: a.animeId, slug: a.animeSlug, source: src, title: cleanText(a.title), poster: getPosterUrl(a.poster), type: cleanText(a.type), releaseInfo: cleanText(a.releaseTime) })) : [],
+            }));
+          } else if (src === "oploverz") {
+            const { data } = await apiGet("/oploverz/schedule");
+            s.days = (data?.scheduleList || []).map((g) => {
+              const key = cleanText(g.day).toLowerCase();
+              return { day: dayNames[key] || cleanText(g.day), dayKey: key, items: (g.animeList || []).map((a) => ({ id: a.slug || extractOploverzAnimeId(a.href), source: src, title: cleanText(a.title), poster: getPosterUrl(a.poster), episodeLabel: cleanText(a.episode) })) };
+            });
+          } else if (src === "otakudesu") {
+            const { data } = await apiGet("/otakudesu/schedule");
+            s.days = (data?.scheduleList || []).map((g) => ({ day: cleanText(g.title), dayKey: cleanText(g.title).toLowerCase(), items: (g.animeList || []).map((a) => ({ id: a.animeId, source: src, title: cleanText(a.title), poster: "" })) }));
+          } else {
+            const { data } = await apiGet("/samehadaku/schedule");
+            s.days = (data?.days || []).map((g) => ({ day: cleanText(g.day), dayKey: cleanText(g.day).toLowerCase(), items: (g.animeList || []).map((a) => ({ id: a.animeId, source: src, title: cleanText(a.title), poster: getPosterUrl(a.poster), score: cleanText(a.score) })) }));
+          }
+          if (s.days.length && !s.days.some((d) => d.dayKey === s.selectedDay)) {
+            s.selectedDay = s.days[0].dayKey;
+          }
+        } catch (err) {
+          s.error = err.message || "Gagal memuat jadwal.";
+        } finally {
+          s.loading = false;
+          render();
+        }
+      }
+
+      async function openDetail(source, animeId, animeSlug) {
+        state.view = { type: "detail", source, animeId, animeSlug };
+        state.detail = { data: null, loading: true, error: null, epQuery: "", sortAsc: false };
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        render();
+        try {
+          let detail;
+          if (source === "kuramanime") {
+            const slug = animeSlug || animeId;
+            const { data } = await apiGet(`/kuramanime/anime/${animeId}/${slug}`);
+            const d = data.details;
+            const eps = [];
+            const first = Number(d?.episode?.first), last = Number(d?.episode?.last);
+            if (!isNaN(first) && !isNaN(last) && last >= first && last > 0) {
+              for (let i = last; i >= first; i--) {
+                eps.push({ episodeId: String(i), animeId: d.animeId || animeId, animeSlug: d.animeSlug || slug, numberLabel: "Episode " + i });
+              }
+            }
+            detail = {
+              id: d.animeId || animeId, slug: d.animeSlug || slug, source, title: cleanText(d.title),
+              alternativeTitle: cleanText(d.alternativeTitle), poster: getPosterUrl(d.poster),
+              score: cleanText(d.score), status: cleanText(d.status?.title), type: cleanText(d.type?.title),
+              duration: cleanText(d.duration), season: cleanText(d.season?.title),
+              studios: (d.studioList || []).map((s) => cleanText(s.title)).join(", "),
+              synopsis: d.synopsis?.paragraphList || [],
+              genres: (d.genreList || []).map((g) => ({ id: g.propertyId, title: cleanText(g.title) })),
+              episodes: eps,
+            };
+          } else if (source === "oploverz") {
+            const { data } = await apiGet(`/oploverz/anime/${animeId}`);
+            const d = data.details;
+            detail = {
+              id: animeId, source, title: cleanText(d.title), poster: getPosterUrl(d.poster),
+              score: cleanText(d.rating), status: cleanText(d.status), type: cleanText(d.type),
+              duration: cleanText(d.duration), season: cleanText(d.season), studios: cleanText(d.studio),
+              synopsis: d.synopsis?.paragraphList || [],
+              genres: (d.genres || []).map((g) => ({ id: g.toLowerCase().replace(/\s+/g, "-"), title: cleanText(g) })),
+              episodes: (d.episodeList || []).map((ep) => ({ episodeId: extractOploverzEpisodeId(ep.href), animeId, numberLabel: "Ep " + (cleanText(ep.episode) || "?"), date: cleanText(ep.date) })),
+            };
+          } else {
+            const { data } = await apiGet(`/${source}/anime/${animeId}`);
+            const d = data.details;
+            detail = {
+              id: animeId, source, title: cleanText(d.title), alternativeTitle: cleanText(d.japanese),
+              poster: getPosterUrl(d.poster), score: cleanText(typeof d.score === "object" ? d.score?.value : d.score),
+              status: cleanText(d.status), type: cleanText(d.type), duration: cleanText(d.duration),
+              studios: cleanText(d.studios), synopsis: d.synopsis?.paragraphList || [],
+              genres: (d.genreList || []).map((g) => ({ id: g.genreId, title: cleanText(g.title) })),
+              episodes: (d.episodeList || []).map((ep) => ({ episodeId: ep.episodeId, animeId, numberLabel: cleanText(ep.title) || "Episode" })),
+            };
+          }
+          state.detail.data = detail;
+        } catch (err) {
+          state.detail.error = err.message || "Gagal memuat detail anime.";
+        } finally {
+          state.detail.loading = false;
+          render();
+        }
+      }
+
+      async function openWatch(source, animeId, episodeId, animeSlug) {
+        state.view = { type: "watch", source, animeId, animeSlug, episodeId };
+        state.stream = { data: null, episodes: state.detail.data?.id === animeId ? state.detail.data.episodes : [], selectedMirrorIdx: 0, resolvedUrl: "", playerMode: "iframe", loading: true, error: null };
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        render();
+        try {
+          let s;
+          if (source === "kuramanime") {
+            const slug = animeSlug || animeId;
+            const { data } = await apiGet(`/kuramanime/episode/${animeId}/${slug}/${episodeId}`);
+            const d = data.details;
+            const mirrors = [];
+            for (const q of d?.server?.qualityList || []) {
+              for (const u of q.urlList || []) {
+                if (u.url) mirrors.push({ quality: cleanText(q.title) || "Auto", label: cleanText(u.title) || "Server", url: u.url });
+              }
+            }
+            const preferred = mirrors.find((m) => m.quality.includes("720")) || mirrors[0];
+            s = {
+              source, animeId: d.animeId || animeId, animeSlug: d.animeSlug || slug, episodeId,
+              animeTitle: cleanText(d.title), episodeTitle: cleanText(d.episodeTitle) || "Episode " + episodeId,
+              lastUpdated: cleanText(d.lastUpdated), mirrors, defaultUrl: preferred?.url || "",
+              downloads: (d?.download?.qualityList || []).map((q) => ({ quality: cleanText(q.title), size: cleanText(q.size), links: (q.urlList || []).map((u) => ({ title: cleanText(u.title), url: u.url })) })),
+              prevEpisode: d.prevEpisode ? { episodeId: d.prevEpisode.episodeId, animeId: d.prevEpisode.animeId, animeSlug: d.prevEpisode.animeSlug } : null,
+              nextEpisode: d.nextEpisode ? { episodeId: d.nextEpisode.episodeId, animeId: d.nextEpisode.animeId, animeSlug: d.nextEpisode.animeSlug } : null,
+            };
+          } else if (source === "oploverz") {
+            const { data } = await apiGet(`/oploverz/episode/${episodeId}`);
+            const d = data.details;
+            const downloads = [];
+            for (const fmt of d?.download || []) {
+              for (const q of fmt.qualityList || []) {
+                downloads.push({ quality: cleanText(fmt.title) + " · " + cleanText(q.title), links: (q.urlList || []).map((u) => ({ title: cleanText(u.title), url: u.url })) });
+              }
+            }
+            s = {
+              source, animeId: d.seriesSlug || animeId, episodeId,
+              animeTitle: cleanText(d.seriesName) || cleanText(d.title), episodeTitle: cleanText(d.title),
+              lastUpdated: cleanText(d.releasedOn), defaultUrl: d.streamingUrl || "",
+              mirrors: d.streamingUrl ? [{ quality: "Default", label: "Oploverz Embed", url: d.streamingUrl }] : [],
+              downloads,
+              prevEpisode: d.prevEpisode ? { episodeId: extractOploverzEpisodeId(d.prevEpisode.href), animeId: d.seriesSlug || animeId } : null,
+              nextEpisode: d.nextEpisode ? { episodeId: extractOploverzEpisodeId(d.nextEpisode.href), animeId: d.seriesSlug || animeId } : null,
+            };
+          } else {
+            const { data } = await apiGet(`/${source}/episode/${episodeId}`);
+            const d = data.details;
+            const mirrors = [];
+            if (d?.defaultStreamingUrl) mirrors.push({ quality: "Default", label: "Player Default", url: d.defaultStreamingUrl });
+            for (const q of d?.server?.qualityList || []) {
+              for (const sv of q.serverList || []) mirrors.push({ quality: cleanText(q.title), label: cleanText(sv.title), serverId: sv.serverId });
+            }
+            s = {
+              source, animeId: d.animeId || animeId, episodeId, animeTitle: cleanText(d.title), episodeTitle: cleanText(d.title),
+              lastUpdated: cleanText(d.releaseTime || d.releasedOn), defaultUrl: d.defaultStreamingUrl || "", mirrors,
+              downloads: (d?.download?.qualityList || []).map((q) => ({ quality: cleanText(q.title), size: cleanText(q.size), links: (q.urlList || []).map((u) => ({ title: cleanText(u.title), url: u.url })) })),
+              prevEpisode: d.prevEpisode ? { episodeId: d.prevEpisode.episodeId, animeId: d.animeId || animeId } : null,
+              nextEpisode: d.nextEpisode ? { episodeId: d.nextEpisode.episodeId, animeId: d.animeId || animeId } : null,
+            };
+          }
+          state.stream.data = s;
+          state.stream.resolvedUrl = s.defaultUrl || "";
+          state.stream.playerMode = looksLikeDirectVideo(s.defaultUrl) ? "video" : "iframe";
+
+          const key = s.source + ":" + (s.animeId || s.episodeId);
+          const poster = state.detail.data?.id === s.animeId ? state.detail.data.poster : "";
+          state.history = [{ key, source: s.source, animeId: s.animeId, animeSlug: s.animeSlug, episodeId: s.episodeId, animeTitle: s.animeTitle, episodeTitle: s.episodeTitle, poster, watchedAt: Date.now() }, ...state.history.filter((h) => h.key !== key)].slice(0, 24);
+          saveStorage("xnime_history", state.history);
+        } catch (err) {
+          state.stream.error = err.message || "Gagal memuat streaming.";
+        } finally {
+          state.stream.loading = false;
+          render();
+        }
+      }
+
+      function renderCard(card, clickHandler) {
+        const meta = [card.type, card.episodeLabel, card.score ? "★ " + card.score : "", card.releaseInfo || card.day].filter(Boolean).slice(0, 3).join(" · ");
+        return `
+          <button type="button" class="card" onclick='${clickHandler}'>
+            <div class="card-thumb">
+              ${card.poster
+                ? `<img src="${esc(card.poster)}" alt="${esc(card.title)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="fallback-art" style="display:none;"><span>${esc(card.title)}</span></div>`
+                : `<div class="fallback-art"><span>${esc(card.title)}</span></div>`
+              }
+              <div class="card-scrim"></div>
+              ${card.episodeLabel ? `<div class="card-ep tabular"><span>${esc(card.episodeLabel)}</span>${card.quality ? `<span class="mono" style="font-size:11px;color:#d4d4d8;">${esc(card.quality)}</span>` : ""}</div>` : ""}
+            </div>
+            <h3 class="card-title">${esc(card.title)}</h3>
+            ${meta ? `<p class="card-meta tabular">${esc(meta)}</p>` : ""}
+          </button>
+        `;
+      }
+
+      function renderSourceToolbar() {
+        return `
+          <div class="toolbar">
+            <div class="container toolbar-inner">
+              <div class="source-group">
+                <span style="font-size:12px;font-weight:500;color:var(--text-muted);">Sumber Tayangan:</span>
+                <div class="segmented">
+                  ${SOURCES.map((s) => `<button type="button" class="seg-btn ${state.source === s.id ? "active" : ""}" onclick="app.setSource('${s.id}')">${esc(s.label)}</button>`).join("")}
+                </div>
+              </div>
+              <form onsubmit="app.quickSearch(event)" style="display:flex;gap:8px;">
+                <input id="quick-search-input" type="search" placeholder="Cari judul anime..." class="input-dark" style="width:240px;" />
+                <button type="submit" class="btn-secondary" style="height:40px;">Cari</button>
+              </form>
+            </div>
+          </div>
+        `;
+      }
+
+      function render() {
+        const activeNav = state.view.type === "section" ? state.view.section : "home";
+        document.querySelectorAll("[data-nav]").forEach((el) => {
+          el.classList.toggle("active", el.getAttribute("data-nav") === activeNav);
+        });
+        document.getElementById("mobile-drawer").style.display = state.mobileMenuOpen ? "flex" : "none";
+
+        const root = document.getElementById("app-root");
+        if (state.view.type === "section" && state.view.section === "home") {
+          const f = state.homeData?.featured;
+          const isExternalHost = !state.apiBaseUrl.includes("/api/anime") && state.apiBaseUrl.includes("localhost:3001");
+          root.innerHTML = `
+            <section class="hero">
+              <div class="container hero-grid">
+                <div>
+                  <p class="hero-kicker">Sorotan Rilis Terbaru · ${esc(state.source.toUpperCase())}${f?.episodeLabel ? " · " + esc(f.episodeLabel) : ""}</p>
+                  <h1 class="hero-title">${state.homeLoading ? "Memuat Tayangan Terbaru..." : esc(f?.title || "Streaming Anime Subtitle Indonesia")}</h1>
+                  <p class="hero-desc">Nikmati episode terbaru dan koleksi anime tamat dengan subtitle Indonesia berkualitas HD langsung dari teater X-Nime.</p>
+                  <div class="hero-cta">
+                    ${f
+                      ? `<button type="button" class="btn-primary" onclick='app.openCard(${esc(JSON.stringify(f))})'>Tonton Sekarang</button>
+                         <button type="button" class="btn-secondary" onclick='app.openCardDetail(${esc(JSON.stringify(f))})'>Detail Anime</button>`
+                      : `<button type="button" class="btn-primary" onclick="app.navigate('catalog')">Jelajahi Katalog</button>`
+                    }
+                    ${isExternalHost ? `<button type="button" class="btn-secondary" onclick="app.openApiModal()">Atur URL API</button>` : ""}
+                  </div>
+                </div>
+                <div class="hero-poster-wrap">
+                  ${f?.poster
+                    ? `<button type="button" class="hero-poster-card" onclick='app.openCardDetail(${esc(JSON.stringify(f))})'><img src="${esc(f.poster)}" alt="${esc(f.title)}" referrerpolicy="no-referrer" /></button>`
+                    : `<div class="hero-poster-card"><div class="fallback-art">X-Nime Cinema</div></div>`
+                  }
+                </div>
+              </div>
+            </section>
+            ${renderSourceToolbar()}
+            <div class="container">
+              ${state.history.length ? `
+                <section class="section-block">
+                  <div class="section-head">
+                    <div><h2 class="section-title">Lanjutkan Menonton</h2></div>
+                    <button type="button" style="font-size:12px;font-weight:600;color:#fb7185;" onclick="app.navigate('collection')">Semua Riwayat →</button>
+                  </div>
+                  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;">
+                    ${state.history.slice(0, 4).map((h) => `
+                      <button type="button" onclick='app.openWatchDirect("${esc(h.source)}","${esc(h.animeId)}","${esc(h.episodeId)}","${esc(h.animeSlug || "")}")' style="display:flex;align-items:center;gap:12px;padding:10px;border-radius:12px;border:1px solid var(--border);background:var(--surface);text-align:left;">
+                        <div style="width:46px;height:64px;border-radius:8px;overflow:hidden;background:var(--bg);flex-shrink:0;">
+                          ${h.poster ? `<img src="${esc(h.poster)}" style="width:100%;height:100%;object-fit:cover;" referrerpolicy="no-referrer" />` : `<div class="fallback-art"></div>`}
+                        </div>
+                        <div style="min-width:0;flex:1;">
+                          <p style="font-size:13px;font-weight:600;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(h.animeTitle)}</p>
+                          <p class="tabular" style="margin-top:4px;font-size:12px;color:#fb7185;">${esc(h.episodeTitle)}</p>
+                        </div>
+                      </button>
+                    `).join("")}
+                  </div>
+                </section>
+              ` : ""}
+
+              <section class="section-block">
+                <div class="section-head">
+                  <div>
+                    <h2 class="section-title">Rilis Episode Terbaru</h2>
+                    <p class="section-sub">Pembaruan episode subtitle Indonesia terkini.</p>
+                  </div>
+                  <button type="button" style="font-size:12px;font-weight:600;color:#fb7185;" onclick="app.navigate('catalog')">Lihat Semua →</button>
+                </div>
+                ${state.homeLoading
+                  ? `<div class="poster-grid">${Array(12).fill('<div class="skeleton-box"></div>').join("")}</div>`
+                  : state.homeError
+                    ? `<div class="box-state"><p style="color:#f4f4f6;font-weight:600;">${esc(state.homeError)}</p><p style="margin-top:8px;font-size:12px;">Pastikan server wajik-anime-api aktif atau atur URL API melalui tombol Server API.</p><div style="margin-top:16px;display:flex;justify-content:center;gap:10px;flex-wrap:wrap;"><button type="button" class="btn-primary" onclick="app.setSource('kuramanime')">Coba Kuramanime</button><button type="button" class="btn-secondary" onclick="app.openApiModal()">Atur Server API</button></div></div>`
+                    : `<div class="poster-grid">${(state.homeData?.ongoing || []).slice(0, 12).map((a) => renderCard(a, `app.openCard(${JSON.stringify(a).replace(/'/g, "&#39;")})`)).join("")}</div>`
+                }
+              </section>
+
+              ${state.homeData?.secondaryList?.length ? `
+                <section class="section-block">
+                  <div class="section-head"><h2 class="section-title">${esc(state.homeData.secondaryTitle)}</h2></div>
+                  <div class="poster-grid">${state.homeData.secondaryList.slice(0, 12).map((a) => renderCard(a, `app.openCard(${JSON.stringify(a).replace(/'/g, "&#39;")})`)).join("")}</div>
+                </section>
+              ` : ""}
+            </div>
+          `;
+        } else if (state.view.type === "section" && state.view.section === "catalog") {
+          const c = state.catalog;
+          root.innerHTML = `
+            ${renderSourceToolbar()}
+            <div class="container section-block">
+              <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px;border-bottom:1px solid var(--border);padding-bottom:20px;">
+                <div>
+                  <h1 class="section-title" style="font-size:28px;">Katalog Anime</h1>
+                  <p class="section-sub">Telusuri berdasarkan judul, status tayang, atau urutan.</p>
+                </div>
+                <form onsubmit="app.submitCatalogSearch(event)" style="display:flex;gap:8px;">
+                  <input id="cat-search" type="search" value="${esc(c.query)}" placeholder="Cari anime..." class="input-dark" style="width:240px;" />
+                  <button type="submit" class="btn-primary">Cari</button>
+                </form>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:16px;">
+                <div class="segmented">
+                  ${[{id:"all",l:"Semua"},{id:"ongoing",l:"Ongoing"},{id:"completed",l:"Tamat"},{id:"movie",l:"Movie"}].map((t) => `<button type="button" class="seg-btn ${c.status === t.id ? "active" : ""}" onclick="app.setCatalogStatus('${t.id}')">${t.l}</button>`).join("")}
+                </div>
+                <select class="input-dark" onchange="app.setCatalogSort(this.value)">
+                  <option value="updated" ${c.sort === "updated" ? "selected" : ""}>Terbaru Diperbarui</option>
+                  <option value="popular" ${c.sort === "popular" ? "selected" : ""}>Populer</option>
+                  <option value="a-z" ${c.sort === "a-z" ? "selected" : ""}>Abjad A–Z</option>
+                </select>
+              </div>
+              <div style="margin-top:24px;">
+                ${c.loading
+                  ? `<div class="poster-grid">${Array(12).fill('<div class="skeleton-box"></div>').join("")}</div>`
+                  : c.error
+                    ? `<div class="box-state">${esc(c.error)}</div>`
+                    : c.items.length === 0
+                      ? `<div class="box-state">Tidak ada anime yang cocok.</div>`
+                      : `<div class="poster-grid">${c.items.map((a) => renderCard(a, `app.openCardDetail(${JSON.stringify(a).replace(/'/g, "&#39;")})`)).join("")}</div>`
+                }
+              </div>
+              ${c.pagination && (c.pagination.hasPrevPage || c.pagination.hasNextPage) ? `
+                <div style="margin-top:32px;display:flex;justify-content:center;align-items:center;gap:12px;">
+                  <button type="button" class="btn-secondary" ${!c.pagination.hasPrevPage ? "disabled" : ""} onclick="app.setCatalogPage(${Math.max(1, c.page - 1)})">Sebelumnya</button>
+                  <span class="tabular" style="font-size:13px;color:var(--text-muted);">Halaman ${c.pagination.currentPage}</span>
+                  <button type="button" class="btn-secondary" ${!c.pagination.hasNextPage ? "disabled" : ""} onclick="app.setCatalogPage(${c.page + 1})">Berikutnya</button>
+                </div>
+              ` : ""}
+            </div>
+          `;
+        } else if (state.view.type === "section" && state.view.section === "schedule") {
+          const s = state.schedule;
+          const activeGroup = s.days.find((d) => d.dayKey === s.selectedDay) || s.days[0];
+          root.innerHTML = `
+            ${renderSourceToolbar()}
+            <div class="container section-block">
+              <h1 class="section-title" style="font-size:28px;">Jadwal Rilis Mingguan</h1>
+              <p class="section-sub">Pantau jadwal tayang episode terbaru setiap hari.</p>
+              ${s.days.length ? `<div class="segmented" style="margin-top:18px;">${s.days.map((d) => `<button type="button" class="seg-btn tabular ${activeGroup?.dayKey === d.dayKey ? "active" : ""}" onclick="app.setScheduleDay('${esc(d.dayKey)}')">${esc(d.day)} (${d.items.length})</button>`).join("")}</div>` : ""}
+              <div style="margin-top:24px;">
+                ${s.loading
+                  ? `<div class="poster-grid">${Array(6).fill('<div class="skeleton-box"></div>').join("")}</div>`
+                  : s.error
+                    ? `<div class="box-state">${esc(s.error)}</div>`
+                    : !activeGroup || activeGroup.items.length === 0
+                      ? `<div class="box-state">Belum ada jadwal untuk hari ini.</div>`
+                      : `<div class="poster-grid">${activeGroup.items.map((a) => renderCard(a, `app.openCardDetail(${JSON.stringify(a).replace(/'/g, "&#39;")})`)).join("")}</div>`
+                }
+              </div>
+            </div>
+          `;
+        } else if (state.view.type === "section" && state.view.section === "collection") {
+          root.innerHTML = `
+            <div class="container section-block">
+              <div class="section-head">
+                <div><h1 class="section-title" style="font-size:28px;">Koleksi &amp; Riwayat</h1><p class="section-sub">Tersimpan secara lokal di browser Anda.</p></div>
+                ${state.history.length ? `<button type="button" class="btn-secondary" onclick="app.clearHistory()">Bersihkan Riwayat</button>` : ""}
+              </div>
+              ${state.history.length === 0
+                ? `<div class="box-state">Belum ada riwayat tontonan.</div>`
+                : `<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;">
+                    ${state.history.map((h) => `
+                      <div style="display:flex;align-items:center;gap:12px;padding:12px;border-radius:12px;border:1px solid var(--border);background:var(--surface);">
+                        <button type="button" onclick='app.openWatchDirect("${esc(h.source)}","${esc(h.animeId)}","${esc(h.episodeId)}","${esc(h.animeSlug || "")}")' style="display:flex;align-items:center;gap:12px;flex:1;min-width:0;text-align:left;">
+                          <div style="width:52px;height:72px;border-radius:8px;overflow:hidden;background:var(--bg);flex-shrink:0;">
+                            ${h.poster ? `<img src="${esc(h.poster)}" style="width:100%;height:100%;object-fit:cover;" referrerpolicy="no-referrer" />` : `<div class="fallback-art"></div>`}
+                          </div>
+                          <div style="min-width:0;">
+                            <p style="font-size:13px;font-weight:600;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(h.animeTitle)}</p>
+                            <p class="tabular" style="margin-top:4px;font-size:12px;color:#fb7185;">${esc(h.episodeTitle)}</p>
+                          </div>
+                        </button>
+                      </div>
+                    `).join("")}
+                  </div>`
+              }
+
+              <h2 class="section-title" style="margin-top:44px;margin-bottom:16px;">Daftar Tonton Tersimpan</h2>
+              ${state.watchlist.length === 0
+                ? `<div class="box-state">Daftar tonton Anda masih kosong.</div>`
+                : `<div class="poster-grid">${state.watchlist.map((w) => renderCard({ id: w.animeId, slug: w.animeSlug, source: w.source, title: w.title, poster: w.poster, type: w.type, score: w.score }, `app.openWatchlistItem("${esc(w.source)}","${esc(w.animeId)}","${esc(w.animeSlug || "")}")`)).join("")}</div>`
+              }
+            </div>
+          `;
+        } else if (state.view.type === "detail") {
+          const d = state.detail;
+          if (d.loading) {
+            root.innerHTML = `<div class="container section-block"><div class="box-state">Memuat detail anime...</div></div>`;
+          } else if (d.error || !d.data) {
+            root.innerHTML = `<div class="container section-block"><div class="box-state">${esc(d.error || "Detail tidak ditemukan.")}<div style="margin-top:14px;"><button type="button" class="btn-primary" onclick="app.navigate('home')">Kembali</button></div></div></div>`;
+          } else {
+            const info = d.data;
+            const watchedIds = new Set(state.history.map((h) => h.episodeId));
+            const isSaved = state.watchlist.some((w) => w.key === info.source + ":" + info.id);
+            const firstEp = info.episodes[info.episodes.length - 1] || info.episodes[0];
+            const meta = [info.type, info.status, info.score ? "Skor " + info.score : "", info.duration, info.season, info.studios].filter(Boolean).join(" · ");
+            const eps = d.sortAsc ? [...info.episodes].reverse() : info.episodes;
+            root.innerHTML = `
+              <div class="container" style="padding-top:24px;">
+                <button type="button" class="btn-secondary" style="height:36px;" onclick="app.navigate('home')">← Kembali</button>
+                <div class="detail-split">
+                  <div>
+                    <div class="card-thumb" style="border-radius:16px;">
+                      ${info.poster ? `<img src="${esc(info.poster)}" alt="${esc(info.title)}" referrerpolicy="no-referrer" />` : `<div class="fallback-art">${esc(info.title)}</div>`}
+                    </div>
+                    <div style="margin-top:16px;display:flex;flex-direction:column;gap:10px;">
+                      ${firstEp ? `<button type="button" class="btn-primary" style="width:100%;" onclick='app.openWatchDirect("${esc(info.source)}","${esc(firstEp.animeId)}","${esc(firstEp.episodeId)}","${esc(firstEp.animeSlug || "")}")'>Tonton Episode Pertama</button>` : ""}
+                      <button type="button" class="btn-secondary" style="width:100%;" onclick="app.toggleWatchlist()">${isSaved ? "Tersimpan di Koleksi ✓" : "Simpan ke Koleksi"}</button>
+                    </div>
+                  </div>
+                  <div style="min-width:0;">
+                    ${info.alternativeTitle ? `<p style="font-size:12px;color:var(--text-muted);">${esc(info.alternativeTitle)}</p>` : ""}
+                    <h1 style="margin-top:4px;font-size:clamp(1.6rem,3vw,2.4rem);font-weight:700;color:#fff;text-wrap:balance;">${esc(info.title)}</h1>
+                    ${meta ? `<p class="tabular" style="margin-top:10px;font-size:14px;color:#d4d4d8;">${esc(meta)}</p>` : ""}
+                    ${info.genres.length ? `<div style="margin-top:16px;display:flex;flex-wrap:wrap;gap:8px;">${info.genres.map((g) => `<button type="button" class="mirror-btn" onclick="app.jumpGenre('${esc(g.id)}')">${esc(g.title)}</button>`).join("")}</div>` : ""}
+                    <div style="margin-top:24px;border-top:1px solid var(--border);padding-top:20px;">
+                      <h2 style="font-size:16px;font-weight:600;color:#fff;">Sinopsis</h2>
+                      <div style="margin-top:10px;font-size:14px;line-height:1.7;color:#d4d4d8;max-width:70ch;">
+                        ${info.synopsis.length ? info.synopsis.map((p) => `<p style="margin-bottom:10px;">${esc(p)}</p>`).join("") : "<p>Sinopsis belum tersedia.</p>"}
+                      </div>
+                    </div>
+                    <div style="margin-top:28px;border-top:1px solid var(--border);padding-top:20px;">
+                      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+                        <h2 class="tabular" style="font-size:18px;font-weight:600;color:#fff;">Daftar Episode (${info.episodes.length})</h2>
+                        <button type="button" class="btn-secondary" style="height:34px;" onclick="app.toggleEpSort()">${d.sortAsc ? "Urutan: Terlama" : "Urutan: Terbaru"}</button>
+                      </div>
+                      <div class="ep-grid">
+                        ${eps.map((ep) => `<button type="button" class="ep-btn tabular ${watchedIds.has(ep.episodeId) ? "watched" : ""}" onclick='app.openWatchDirect("${esc(info.source)}","${esc(ep.animeId)}","${esc(ep.episodeId)}","${esc(ep.animeSlug || "")}")'><span>${esc(ep.numberLabel)}</span><span>▶</span></button>`).join("")}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            `;
+          }
+        } else if (state.view.type === "watch") {
+          const st = state.stream;
+          if (st.loading) {
+            root.innerHTML = `<div class="container section-block"><div class="box-state">Menyiapkan pemutar video...</div></div>`;
+          } else if (st.error || !st.data) {
+            root.innerHTML = `<div class="container section-block"><div class="box-state">${esc(st.error || "Episode tidak tersedia.")}<div style="margin-top:14px;"><button type="button" class="btn-primary" onclick="app.navigate('home')">Kembali</button></div></div></div>`;
+          } else {
+            const s = st.data;
+            root.innerHTML = `
+              <div class="container" style="padding-top:24px;">
+                <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+                  <button type="button" class="btn-secondary" style="height:36px;" onclick='app.openDetailDirect("${esc(s.source)}","${esc(s.animeId)}","${esc(s.animeSlug || "")}")'>← Detail Anime</button>
+                  <div style="display:flex;gap:8px;">
+                    <button type="button" class="btn-secondary" style="height:36px;" ${!s.prevEpisode ? "disabled" : ""} onclick='app.openWatchDirect("${esc(s.source)}","${esc(s.prevEpisode?.animeId || s.animeId)}","${esc(s.prevEpisode?.episodeId || "")}","${esc(s.prevEpisode?.animeSlug || "")}")'>← Sebelumnya</button>
+                    <button type="button" class="btn-primary" style="height:36px;" ${!s.nextEpisode ? "disabled" : ""} onclick='app.openWatchDirect("${esc(s.source)}","${esc(s.nextEpisode?.animeId || s.animeId)}","${esc(s.nextEpisode?.episodeId || "")}","${esc(s.nextEpisode?.animeSlug || "")}")'>Berikutnya →</button>
+                  </div>
+                </div>
+
+                <div class="theater-grid">
+                  <div>
+                    <div class="player-box">
+                      ${!st.resolvedUrl
+                        ? `<div class="fallback-art">Pilih server pemutar di bawah untuk memutar video.</div>`
+                        : st.playerMode === "video"
+                          ? `<video src="${esc(st.resolvedUrl)}" controls autoplay playsinline onerror="app.fallbackToIframe()"></video>`
+                          : `<iframe src="${esc(st.resolvedUrl)}" allowfullscreen allow="autoplay; fullscreen; picture-in-picture" referrerpolicy="no-referrer"></iframe>`
+                      }
+                    </div>
+
+                    <div style="margin-top:16px;display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:14px;border-bottom:1px solid var(--border);padding-bottom:16px;">
+                      <div>
+                        <h1 style="font-size:22px;font-weight:700;color:#fff;">${esc(s.animeTitle)}</h1>
+                        <p class="tabular" style="margin-top:4px;font-size:13px;color:var(--text-muted);">${esc([s.episodeTitle, s.lastUpdated].filter(Boolean).join(" · "))}</p>
+                      </div>
+                      ${st.resolvedUrl ? `
+                        <div style="display:flex;gap:8px;align-items:center;">
+                          <div class="segmented">
+                            <button type="button" class="seg-btn ${st.playerMode === "video" ? "active" : ""}" onclick="app.setPlayerMode('video')">Video</button>
+                            <button type="button" class="seg-btn ${st.playerMode === "iframe" ? "active" : ""}" onclick="app.setPlayerMode('iframe')">Embed</button>
+                          </div>
+                          <a href="${esc(st.resolvedUrl)}" target="_blank" rel="noopener noreferrer" class="btn-secondary" style="height:36px;">Buka Sumber ↗</a>
+                        </div>
+                      ` : ""}
+                    </div>
+
+                    ${s.mirrors.length ? `
+                      <div style="margin-top:18px;">
+                        <p style="font-size:12px;font-weight:600;color:var(--text-muted);">Pilih Kualitas &amp; Server</p>
+                        <div class="mirror-row">
+                          ${s.mirrors.map((m, idx) => `<button type="button" class="mirror-btn tabular ${st.selectedMirrorIdx === idx ? "active" : ""}" onclick="app.selectMirror(${idx})">${esc(m.quality)} · ${esc(m.label)}</button>`).join("")}
+                        </div>
+                      </div>
+                    ` : ""}
+
+                    ${s.downloads.length ? `
+                      <div style="margin-top:26px;border-top:1px solid var(--border);padding-top:18px;">
+                        <h2 style="font-size:16px;font-weight:600;color:#fff;">Tautan Unduhan</h2>
+                        ${s.downloads.map((dl) => `
+                          <div class="dl-card">
+                            <span class="mono tabular" style="font-size:12px;font-weight:600;">${esc(dl.quality)}${dl.size ? " · " + esc(dl.size) : ""}</span>
+                            <div style="display:flex;flex-wrap:wrap;gap:6px;">
+                              ${dl.links.map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener noreferrer" class="dl-link">${esc(l.title)}</a>`).join("")}
+                            </div>
+                          </div>
+                        `).join("")}
+                      </div>
+                    ` : ""}
+                  </div>
+
+                  <aside class="ep-sidebar">
+                    <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border);padding-bottom:10px;margin-bottom:10px;">
+                      <strong style="font-size:14px;">Daftar Episode</strong>
+                      <span class="tabular" style="font-size:12px;color:var(--text-muted);">${st.episodes.length} Ep</span>
+                    </div>
+                    ${st.episodes.length === 0
+                      ? `<p style="font-size:12px;color:var(--text-dim);text-align:center;padding:16px 0;">Gunakan tombol Sebelumnya / Berikutnya di atas.</p>`
+                      : st.episodes.map((ep) => `<button type="button" class="sidebar-ep tabular ${ep.episodeId === s.episodeId ? "active" : ""}" onclick='app.openWatchDirect("${esc(s.source)}","${esc(ep.animeId)}","${esc(ep.episodeId)}","${esc(ep.animeSlug || "")}")'><span>${esc(ep.numberLabel)}</span></button>`).join("")
+                    }
+                  </aside>
+                </div>
+              </div>
+            `;
+          }
+        }
+      }
+
+      window.app = {
+        navigate(section) {
+          state.mobileMenuOpen = false;
+          state.view = { type: "section", section };
+          window.scrollTo({ top: 0, behavior: "smooth" });
+          if (section === "catalog" && !state.catalog.items.length) loadCatalog();
+          else if (section === "schedule" && !state.schedule.days.length) loadSchedule();
+          else render();
+        },
+        toggleMobileMenu() { state.mobileMenuOpen = !state.mobileMenuOpen; render(); },
+        setSource(src) {
+          state.source = src;
+          saveStorage("xnime_source", src);
+          state.schedule.days = [];
+          if (state.view.type === "section" && state.view.section === "catalog") loadCatalog();
+          else if (state.view.type === "section" && state.view.section === "schedule") loadSchedule();
+          else loadHome();
+        },
+        quickSearch(e) {
+          e.preventDefault();
+          const val = document.getElementById("quick-search-input")?.value.trim() || "";
+          state.catalog.query = val;
+          state.catalog.page = 1;
+          state.view = { type: "section", section: "catalog" };
+          loadCatalog();
+        },
+        submitCatalogSearch(e) {
+          e.preventDefault();
+          state.catalog.query = document.getElementById("cat-search")?.value.trim() || "";
+          state.catalog.page = 1;
+          loadCatalog();
+        },
+        setCatalogStatus(st) { state.catalog.status = st; state.catalog.genreId = ""; state.catalog.page = 1; loadCatalog(); },
+        setCatalogSort(sort) { state.catalog.sort = sort; state.catalog.page = 1; loadCatalog(); },
+        setCatalogPage(p) { state.catalog.page = p; loadCatalog(); },
+        jumpGenre(g) { state.catalog.genreId = g; state.catalog.query = ""; state.catalog.page = 1; state.view = { type: "section", section: "catalog" }; loadCatalog(); },
+        setScheduleDay(dayKey) { state.schedule.selectedDay = dayKey; render(); },
+        openCard(card) {
+          if (card.isEpisodeTarget && card.episodeId) openWatch(card.source, card.id, card.episodeId, card.slug);
+          else openDetail(card.source, card.id, card.slug);
+        },
+        openCardDetail(card) {
+          if (card.source === "oploverz" && card.isEpisodeTarget && card.episodeId) openWatch(card.source, card.id, card.episodeId);
+          else openDetail(card.source, card.id, card.slug);
+        },
+        openDetailDirect: openDetail,
+        openWatchDirect: openWatch,
+        openWatchlistItem(source, animeId, animeSlug) { openDetail(source, animeId, animeSlug); },
+        toggleEpSort() { state.detail.sortAsc = !state.detail.sortAsc; render(); },
+        toggleWatchlist() {
+          const d = state.detail.data;
+          if (!d) return;
+          const key = d.source + ":" + d.id;
+          if (state.watchlist.some((w) => w.key === key)) {
+            state.watchlist = state.watchlist.filter((w) => w.key !== key);
+          } else {
+            state.watchlist = [{ key, source: d.source, animeId: d.id, animeSlug: d.slug, title: d.title, poster: d.poster, type: d.type, score: d.score }, ...state.watchlist];
+          }
+          saveStorage("xnime_watchlist", state.watchlist);
+          render();
+        },
+        clearHistory() { state.history = []; saveStorage("xnime_history", []); render(); },
+        async selectMirror(idx) {
+          const m = state.stream.data?.mirrors[idx];
+          if (!m) return;
+          state.stream.selectedMirrorIdx = idx;
+          if (m.url) {
+            state.stream.resolvedUrl = m.url;
+            state.stream.playerMode = looksLikeDirectVideo(m.url) ? "video" : "iframe";
+            render();
+          } else if (m.serverId) {
+            try {
+              const { data } = await apiGet(`/${state.stream.data.source}/server/${m.serverId}`);
+              state.stream.resolvedUrl = data?.url || "";
+              state.stream.playerMode = looksLikeDirectVideo(state.stream.resolvedUrl) ? "video" : "iframe";
+            } catch { state.stream.resolvedUrl = ""; }
+            render();
+          }
+        },
+        setPlayerMode(mode) { state.stream.playerMode = mode; render(); },
+        fallbackToIframe() { state.stream.playerMode = "iframe"; render(); },
+        openApiModal() {
+          document.getElementById("api-url-input").value = state.apiBaseUrl;
+          document.getElementById("api-modal").style.display = "flex";
+        },
+        closeApiModal() { document.getElementById("api-modal").style.display = "none"; },
+        saveApiBaseUrl(e) {
+          e.preventDefault();
+          const val = document.getElementById("api-url-input").value.trim().replace(/\/$/, "");
+          if (!val) return;
+          state.apiBaseUrl = val;
+          saveStorage("xnime_api_base_url", val);
+          this.closeApiModal();
+          loadHome();
+        },
+        resetApiBaseUrl() {
+          localStorage.removeItem("xnime_api_base_url");
+          state.apiBaseUrl = detectDefaultApiBase();
+          document.getElementById("api-url-input").value = state.apiBaseUrl;
+        },
+      };
+
+      loadHome();
+    })();
+  </script>
+</body>
+</html>
