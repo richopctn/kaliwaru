@@ -191,6 +191,7 @@ export default function Watch() {
                     referrerPolicy="no-referrer-when-downgrade"
                     onLoad={() => setFrameLoaded(true)}
                     onError={() => setFrameError(true)}
+                    sandbox="allow-scripts allow-same-origin allow-presentation allow-forms"
                   />
                 </>
               ) : (

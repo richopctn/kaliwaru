@@ -131,3 +131,23 @@ export function clearContinueWatching() {
     /* noop */
   }
 }
+
+/** Ambil slug Samehadaku dari URL, mis. .../anime/x-abc123/ -> x-abc123 */
+export function samehadakuSlugFromUrl(url = "") {
+  try {
+    const parts = new URL(url).pathname.replace(/^\/|\/$/g, "").split("/").filter(Boolean);
+    return parts[parts.length - 1] || "";
+  } catch {
+    return String(url).replace(/^https?:\/\/[^/]+\//, "").replace(/^\/|\/$/g, "");
+  }
+}
+
+/** Konversi URL episode Samehadaku (.../nonton/<slug>/) menjadi slug */
+export function samehadakuEpisodeSlug(url = "") {
+  try {
+    const parts = new URL(url).pathname.replace(/^\/|\/$/g, "").split("/").filter(Boolean);
+    return parts[parts.length - 1] || "";
+  } catch {
+    return String(url).replace(/^https?:\/\/[^/]+\//, "").replace(/^\/|\/$/g, "");
+  }
+}
