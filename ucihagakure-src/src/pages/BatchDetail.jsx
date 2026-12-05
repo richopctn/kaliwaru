@@ -292,8 +292,8 @@ export default function BatchDetail() {
                 className="font-semibold text-brand hover:text-brand-2"
               >
                 Kusonime
-              </a>{" "}
-              melalui API Ucihagakure.
+              </a>
+              .
             </p>
           </div>
         </aside>

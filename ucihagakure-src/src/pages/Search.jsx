@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+﻿import { useEffect, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { Download, Search as SearchIcon, Sparkles } from "lucide-react";
 import AnimeCard from "../components/AnimeCard";
@@ -56,8 +56,7 @@ export default function Search() {
             Cari anime favoritmu
           </h1>
           <p className="mt-2 max-w-xl text-sm text-muted md:text-base">
-            Ketik judul anime — kami akan mencarikannya di katalog Oploverz
-            melalui wajik-anime-api.
+            Ketik judul anime — kami akan mencarikannya di katalog Oploverz.
           </p>
 
           <form onSubmit={submit} className="mt-5 flex max-w-2xl gap-2">
@@ -99,7 +98,7 @@ export default function Search() {
         <div>
           <div className="mb-4 flex items-center justify-between gap-3">
             <h2 className="font-display text-lg font-bold">
-              Hasil untuk <span className="text-brand">“{q}”</span>
+              Hasil untuk <span className="text-brand">â€œ{q}â€</span>
             </h2>
             {!result.loading && !result.error ? (
               <span className="text-sm text-muted">{list.length} anime</span>

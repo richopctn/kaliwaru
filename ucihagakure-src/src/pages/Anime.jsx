@@ -343,16 +343,7 @@ export default function Anime() {
             <p className="text-xs font-bold uppercase tracking-[0.16em] text-muted">
               Sumber
             </p>            <p className="mt-2 text-sm leading-relaxed text-muted">
-              Data anime ini diambil dari Oploverz melalui{" "}
-              <a
-                href="https://github.com/wajik45/wajik-anime-api"
-                target="_blank"
-                rel="noreferrer"
-                className="font-semibold text-brand hover:text-brand-2"
-              >
-                wajik-anime-api
-              </a>
-              .
+              Data anime ini diambil dari Oploverz.
             </p>
           </div>
         </aside>

@@ -233,26 +233,18 @@ export default function Home() {
           <div className="relative flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
             <div className="max-w-xl">
               <span className="badge border-brand/40 bg-brand/10 text-brand">
-                <Sparkles className="h-3.5 w-3.5" /> Open Source
+                <Sparkles className="h-3.5 w-3.5" /> Tanpa Iklan
               </span>
               <h2 className="mt-3 font-display text-2xl font-extrabold">
-                Data anime dari <span className="brand-text">wajik-anime-api</span>
+                Katalog anime <span className="brand-text">lengkap</span>
               </h2>
               <p className="mt-2 text-sm leading-relaxed text-muted">
                 Ucihagakure mengambil katalog, episode, dan tautan streaming dari
-                REST API open-source wajik-anime-api. Tidak ada iklan popup dari
-                kami — nikmati anime favoritmu dengan tenang.
+                sumber anime subtitle Indonesia. Tidak ada iklan popup dari
+                kami; nikmati anime favoritmu dengan tenang.
               </p>
             </div>
             <div className="flex flex-wrap gap-2">
-              <a
-                href="https://github.com/wajik45/wajik-anime-api"
-                target="_blank"
-                rel="noreferrer"
-                className="btn btn-ghost"
-              >
-                <TrendingUp className="h-4 w-4" /> Lihat API
-              </a>
               <Link to="/schedule" className="btn btn-primary">
                 <CalendarDays className="h-4 w-4" /> Cek jadwal
               </Link>

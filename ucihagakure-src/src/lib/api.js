@@ -16,7 +16,7 @@ async function request(path, { ttl = DEFAULT_TTL } = {}) {
     res = await fetch(url, { headers: { Accept: "application/json" } });
   } catch {
     throw new Error(
-      "Tidak dapat terhubung ke wajik-anime-api. Periksa koneksi internet kamu.",
+      "Tidak dapat terhubung ke server. Periksa koneksi internet kamu.",
     );
   }
 

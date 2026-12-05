@@ -15,8 +15,7 @@ export default function Footer() {
           </div>
           <p className="mt-3 max-w-sm text-sm leading-relaxed text-muted">
             Nonton anime subtitle Indonesia dengan pengalaman yang bersih dan
-            cepat. Dibangun dengan React + Vite di atas REST API{" "}
-            <span className="text-white/80">wajik-anime-api</span>.
+            cepat. Dibangun dengan React + Vite.
           </p>
         </div>
 
@@ -25,16 +24,6 @@ export default function Footer() {
             Sumber Data
           </p>
           <ul className="mt-3 space-y-2 text-sm">
-            <li>
-              <a
-                className="inline-flex items-center gap-1.5 text-white/75 transition hover:text-brand"
-                href="https://github.com/wajik45/wajik-anime-api"
-                target="_blank"
-                rel="noreferrer"
-              >
-                wajik-anime-api <ExternalLink className="h-3.5 w-3.5" />
-              </a>
-            </li>
             <li>
               <a
                 className="inline-flex items-center gap-1.5 text-white/75 transition hover:text-brand"
@@ -53,6 +42,16 @@ export default function Footer() {
                 rel="noreferrer"
               >
                 Kusonime <ExternalLink className="h-3.5 w-3.5" />
+              </a>
+            </li>
+            <li>
+              <a
+                className="inline-flex items-center gap-1.5 text-white/75 transition hover:text-brand"
+                href="https://samehadaku.video"
+                target="_blank"
+                rel="noreferrer"
+              >
+                Samehadaku <ExternalLink className="h-3.5 w-3.5" />
               </a>
             </li>
           </ul>
