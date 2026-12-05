@@ -45,6 +45,66 @@ export function normalizeEpisode(value) {
     .trim();
 }
 
+/** Ambil slug post Kusonime dari URL, mis. .../solo-leveling-batch/ -> solo-leveling-batch */
+export function batchSlugFromUrl(url = "") {
+  try {
+    const path = new URL(url).pathname;
+    const segments = path.replace(/^\/|\/$/g, "").split("/");
+    return segments[segments.length - 1] || "";
+  } catch {
+    return String(url).replace(/^https?:\/\/[^/]+\//, "").replace(/^\/|\/$/g, "");
+  }
+}
+
+const MATCH_STOPWORDS = new Set([
+  "batch",
+  "subtitle",
+  "indonesia",
+  "sub",
+  "indo",
+  "bd",
+  "tv",
+  "movie",
+  "ova",
+  "ona",
+  "special",
+  "complete",
+  "end",
+  "season",
+  "part",
+  "the",
+  "no",
+  "to",
+  "wa",
+  "ga",
+  "wo",
+  "ni",
+  "de",
+  "vs",
+]);
+
+function matchTokens(input = "") {
+  return String(input)
+    .toLowerCase()
+    .normalize("NFKD")
+    .replace(/[^a-z0-9]+/g, " ")
+    .split(" ")
+    .filter((token) => token && !MATCH_STOPWORDS.has(token) && !/^\d+$/.test(token));
+}
+
+/** Skor kecocokan judul (0..1.5) untuk mencocokkan anime dengan batch Kusonime */
+export function titleMatchScore(query, title) {
+  const queryTokenList = matchTokens(query);
+  const titleTokenSet = new Set(matchTokens(title));
+
+  if (!queryTokenList.length || !titleTokenSet.size) return 0;
+
+  const hitCount = queryTokenList.filter((token) => titleTokenSet.has(token)).length;
+  const fullMatch = queryTokenList.every((token) => titleTokenSet.has(token));
+
+  return hitCount / queryTokenList.length + (fullMatch ? 0.5 : 0);
+}
+
 const CONTINUE_KEY = "ucihagakure:continue";
 
 export function getContinueWatching() {

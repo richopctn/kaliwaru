@@ -73,3 +73,22 @@ export function searchAnime(query) {
 export function getDirectory() {
   return request("/oploverz/anime", { ttl: 30 * 60_000 });
 }
+
+/** Update batch download terbaru (Kusonime) */
+export function getBatchHome(page = 1) {
+  return request(`/kusonime/home?page=${page}`, { ttl: 10 * 60_000 });
+}
+
+/** Pencarian batch download (Kusonime) */
+export function searchBatch(query) {
+  return request(`/kusonime/search?q=${encodeURIComponent(query)}`, {
+    ttl: 5 * 60_000,
+  });
+}
+
+/** Detail batch + link download (Kusonime) */
+export function getBatch(slug) {
+  return request(`/kusonime/anime/${encodeURIComponent(slug)}`, {
+    ttl: 6 * 60 * 60_000,
+  });
+}

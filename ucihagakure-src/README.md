@@ -7,7 +7,8 @@ Website streaming anime subtitle Indonesia yang dibangun dari nol dengan
 ## Sumber data
 
 - API default: `https://ucihagakure-api.vercel.app` (fork sendiri dari wajik-anime-api)
-- Sumber katalog yang dipakai: **Oploverz** (`/oploverz/*`)
+- Sumber katalog & streaming: **Oploverz** (`/oploverz/*`)
+- Sumber batch download: **Kusonime** (`/kusonime/*`, lewat WP REST API + parser)
 - Ubah endpoint lewat variabel lingkungan:
 
 ```bash
@@ -43,11 +44,23 @@ bekerja di GitHub Pages.
 | `/watch/:slug` | Pemutar video + download + navigasi episode |
 | `/schedule` | Jadwal rilis mingguan |
 | `/directory` | Katalog semua anime (A–Z) |
+| `/batch` | Daftar & pencarian batch download (Kusonime) |
+| `/batch/:slug` | Detail batch + link download per kualitas |
+
+## API batch (Kusonime)
+
+| Endpoint | Fungsi |
+| --- | --- |
+| `/kusonime/home?page=1` | Update batch terbaru |
+| `/kusonime/search?q=` | Pencarian batch |
+| `/kusonime/anime/:slug` | Info + link download per kualitas |
 
 ## Catatan
 
 - Endpoint `kuramanime` dan sebagian `otakudesu` sedang diblokir upstream
   (HTTP 403), jadi website memakai `oploverz` yang stabil.
+- **Kusonime tidak menyediakan streaming** — hanya file batch. Karena itu
+  batch dipakai sebagai pelengkap link download, bukan pemutar video.
 - Video diputar melalui iframe resmi dari sumber (Blogger). Website ini tidak
   menyimpan atau merehost file video.
 - Routing memakai `HashRouter` supaya refresh halaman tetap aman di GitHub Pages.

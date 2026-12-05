@@ -7,6 +7,7 @@ const NAV = [
   { to: "/", label: "Beranda", end: true },
   { to: "/schedule", label: "Jadwal Rilis" },
   { to: "/directory", label: "Semua Anime" },
+  { to: "/batch", label: "Batch" },
 ];
 
 export default function Header() {

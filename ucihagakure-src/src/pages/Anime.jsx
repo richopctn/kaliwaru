@@ -4,6 +4,7 @@ import {
   CalendarDays,
   ChevronRight,
   Clock3,
+  Download,
   Film,
   Layers,
   Play,
@@ -13,8 +14,9 @@ import {
 } from "lucide-react";
 import { Poster } from "../components/AnimeCard";
 import { ErrorPanel } from "../components/States";
-import { getAnime } from "../lib/api";
+import { getAnime, searchBatch } from "../lib/api";
 import {
+  batchSlugFromUrl,
   cleanTitle,
   episodeSlugFromHref,
   formatScore,
@@ -33,6 +35,77 @@ function InfoRow({ icon, label, value }) {
         </p>
         <p className="mt-0.5 break-words font-medium text-white/90">{value}</p>
       </div>
+    </div>
+  );
+}
+
+function RelatedBatches({ title }) {
+  const query = cleanTitle(title);
+  const { data, loading } = useAsync(
+    () => (query ? searchBatch(query) : Promise.resolve({ postList: [] })),
+    [query],
+  );
+  const list = (data?.postList || []).slice(0, 3);
+
+  return (
+    <div className="card p-5">
+      <div className="flex items-center justify-between gap-2">
+        <h2 className="flex items-center gap-2 font-display text-base font-bold">
+          <Download className="h-4 w-4 text-brand" /> Batch Download
+        </h2>
+        {query ? (
+          <Link
+            to={`/batch?q=${encodeURIComponent(query)}`}
+            className="text-xs font-semibold text-brand transition hover:text-brand-2"
+          >
+            Cari
+          </Link>
+        ) : null}
+      </div>
+
+      {loading ? (
+        <div className="mt-3 space-y-2">
+          <div className="skeleton h-12 w-full" />
+          <div className="skeleton h-12 w-full" />
+        </div>
+      ) : list.length ? (
+        <div className="mt-3 space-y-2">
+          {list.map((item) => {
+            const slug = batchSlugFromUrl(item.url);
+            return (
+              <Link
+                key={slug}
+                to={`/batch/${slug}`}
+                className="flex items-start gap-2 rounded-xl border border-line/60 bg-ink/40 p-2.5 transition hover:border-brand/60"
+              >
+                <Download className="mt-0.5 h-4 w-4 shrink-0 text-brand-3" />
+                <span className="min-w-0">
+                  <span className="line-clamp-2 block text-xs font-semibold leading-snug text-white/90">
+                    {cleanTitle(item.title)}
+                  </span>
+                  {item.date ? (
+                    <span className="mt-1 block text-[10px] text-muted">
+                      {new Date(item.date).toLocaleDateString("id-ID", {
+                        day: "numeric",
+                        month: "short",
+                        year: "numeric",
+                      })}
+                    </span>
+                  ) : null}
+                </span>
+              </Link>
+            );
+          })}
+        </div>
+      ) : (
+        <p className="mt-2 text-sm leading-relaxed text-muted">
+          Belum ada batch untuk judul ini.{" "}
+          <Link to="/batch" className="font-semibold text-brand hover:text-brand-2">
+            Jelajahi batch
+          </Link>
+          .
+        </p>
+      )}
     </div>
   );
 }
@@ -264,11 +337,12 @@ export default function Anime() {
             </div>
           </div>
 
+          <RelatedBatches title={details.title} />
+
           <div className="card p-5">
             <p className="text-xs font-bold uppercase tracking-[0.16em] text-muted">
               Sumber
-            </p>
-            <p className="mt-2 text-sm leading-relaxed text-muted">
+            </p>            <p className="mt-2 text-sm leading-relaxed text-muted">
               Data anime ini diambil dari Oploverz melalui{" "}
               <a
                 href="https://github.com/wajik45/wajik-anime-api"

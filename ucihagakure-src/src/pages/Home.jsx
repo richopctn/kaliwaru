@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import { useEffect, useState } from "react";
 import AnimeCard, { Poster } from "../components/AnimeCard";
+import BatchCard from "../components/BatchCard";
 import Hero from "../components/Hero";
 import SectionHeader from "../components/SectionHeader";
 import {
@@ -18,7 +19,7 @@ import {
   GridSkeleton,
   HeroSkeleton,
 } from "../components/States";
-import { getHome, getSchedule } from "../lib/api";
+import { getBatchHome, getHome, getSchedule } from "../lib/api";
 import {
   cleanTitle,
   episodeSlugFromHref,
@@ -41,6 +42,7 @@ const DAYS_ID = {
 export default function Home() {
   const home = useAsync(getHome, []);
   const schedule = useAsync(getSchedule, []);
+  const batchHome = useAsync(() => getBatchHome(1), []);
   const [continueItem, setContinueItem] = useState(null);
 
   useEffect(() => {
@@ -49,6 +51,7 @@ export default function Home() {
 
   const popular = home.data?.popularToday?.animeList || [];
   const latest = home.data?.latestRelease?.animeList || [];
+  const batchList = batchHome.data?.postList || [];
 
   const todayName = new Date().toLocaleDateString("en-US", { weekday: "long" });
   const scheduleList = schedule.data?.scheduleList || [];
@@ -169,6 +172,25 @@ export default function Home() {
                 score={item.score}
                 genres={item.genres}
               />
+            ))}
+          </div>
+        )}
+      </section>
+
+      <section className="container-page">
+        <SectionHeader
+          title="Batch Download Terbaru"
+          subtitle="Paket lengkap 360p–1080p dari Kusonime"
+          href="/batch"
+        />
+        {batchHome.loading ? (
+          <GridSkeleton count={6} className="md:grid-cols-4 lg:grid-cols-6" />
+        ) : batchHome.error ? (
+          <ErrorPanel error={batchHome.error} onRetry={batchHome.refresh} />
+        ) : (
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
+            {batchList.slice(0, 6).map((item) => (
+              <BatchCard key={item.slug} item={item} />
             ))}
           </div>
         )}

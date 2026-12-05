@@ -8,6 +8,8 @@ import Anime from "./pages/Anime";
 import Watch from "./pages/Watch";
 import Schedule from "./pages/Schedule";
 import Directory from "./pages/Directory";
+import Batch from "./pages/Batch";
+import BatchDetail from "./pages/BatchDetail";
 import NotFound from "./pages/NotFound";
 
 if (typeof history !== "undefined" && "scrollRestoration" in history) {
@@ -37,6 +39,8 @@ export default function App() {
           <Route path="/watch/:slug" element={<Watch />} />
           <Route path="/schedule" element={<Schedule />} />
           <Route path="/directory" element={<Directory />} />
+          <Route path="/batch" element={<Batch />} />
+          <Route path="/batch/:slug" element={<BatchDetail />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>

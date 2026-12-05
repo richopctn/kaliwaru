@@ -1,9 +1,10 @@
 import { useEffect, useState } from "react";
-import { useSearchParams } from "react-router-dom";
-import { Search as SearchIcon, Sparkles } from "lucide-react";
+import { Link, useSearchParams } from "react-router-dom";
+import { Download, Search as SearchIcon, Sparkles } from "lucide-react";
 import AnimeCard from "../components/AnimeCard";
+import BatchCard from "../components/BatchCard";
 import { EmptyPanel, ErrorPanel, GridSkeleton } from "../components/States";
-import { searchAnime } from "../lib/api";
+import { searchAnime, searchBatch } from "../lib/api";
 import { useAsync } from "../hooks/useAsync";
 
 const SUGGESTIONS = [
@@ -29,7 +30,13 @@ export default function Search() {
     [q],
   );
 
+  const batchResult = useAsync(
+    () => (q ? searchBatch(q) : Promise.resolve({ postList: [] })),
+    [q],
+  );
+
   const list = result.data?.animeList || [];
+  const batchList = (batchResult.data?.postList || []).slice(0, 6);
 
   function submit(event) {
     event.preventDefault();
@@ -127,6 +134,38 @@ export default function Search() {
                   genres={item.genres}
                 />
               ))}
+            </div>
+          ) : null}
+
+          {batchResult.loading ? (
+            <div className="mt-8">
+              <div className="skeleton h-6 w-40" />
+              <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
+                {Array.from({ length: 6 }).map((_, index) => (
+                  <div key={index} className="skeleton aspect-[2/3] w-full" />
+                ))}
+              </div>
+            </div>
+          ) : null}
+
+          {!batchResult.loading && batchList.length > 0 ? (
+            <div className="mt-9">
+              <div className="mb-4 flex items-center justify-between gap-3">
+                <h2 className="flex items-center gap-2 font-display text-lg font-bold">
+                  <Download className="h-4 w-4 text-brand-3" /> Batch Download
+                </h2>
+                <Link
+                  to={`/batch?q=${encodeURIComponent(q)}`}
+                  className="text-sm font-semibold text-brand transition hover:text-brand-2"
+                >
+                  Lihat semua
+                </Link>
+              </div>
+              <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
+                {batchList.map((item) => (
+                  <BatchCard key={item.slug} item={item} />
+                ))}
+              </div>
             </div>
           ) : null}
         </div>
