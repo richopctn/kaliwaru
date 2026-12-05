@@ -1,5 +1,5 @@
 import { useLayoutEffect } from "react";
-import { Route, Routes, useLocation } from "react-router-dom";
+import { Navigate, Route, Routes, useLocation } from "react-router-dom";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
 import Home from "./pages/Home";
@@ -42,6 +42,7 @@ export default function App() {
           <Route path="/batch" element={<Batch />} />
           <Route path="/batch/:slug" element={<BatchDetail />} />
 
+          <Route path="/samehadaku*" element={<Navigate to="/" replace />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>
