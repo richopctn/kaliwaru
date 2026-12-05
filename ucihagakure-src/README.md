@@ -6,13 +6,13 @@ Website streaming anime subtitle Indonesia yang dibangun dari nol dengan
 
 ## Sumber data
 
-- API default: `https://wajik-anime-api.vercel.app`
+- API default: `https://ucihagakure-api.vercel.app` (fork sendiri dari wajik-anime-api)
 - Sumber katalog yang dipakai: **Oploverz** (`/oploverz/*`)
 - Ubah endpoint lewat variabel lingkungan:
 
 ```bash
 # .env
-VITE_WAJIK_API_URL=https://wajik-anime-api.vercel.app
+VITE_WAJIK_API_URL=https://ucihagakure-api.vercel.app
 ```
 
 ## Menjalankan

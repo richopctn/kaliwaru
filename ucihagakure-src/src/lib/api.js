@@ -1,5 +1,5 @@
 const RAW_BASE =
-  import.meta.env.VITE_WAJIK_API_URL || "https://wajik-anime-api.vercel.app";
+  import.meta.env.VITE_WAJIK_API_URL || "https://ucihagakure-api.vercel.app";
 
 export const API_BASE = String(RAW_BASE).replace(/\/+$/, "");
 
