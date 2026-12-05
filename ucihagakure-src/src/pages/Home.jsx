@@ -24,6 +24,7 @@ import {
   cleanTitle,
   episodeSlugFromHref,
   animeSlugFromHref,
+  animeOrEpisodeRoute,
   getContinueWatching,
   clearContinueWatching,
   seriesTitleFromEpisode,
@@ -136,7 +137,7 @@ export default function Home() {
             {popular.map((item) => (
               <AnimeCard
                 key={item.href}
-                to={`/anime/${animeSlugFromHref(item.href)}`}
+                to={animeOrEpisodeRoute(item.href)}
                 title={seriesTitleFromEpisode(item.title) || item.title}
                 poster={item.poster}
                 episode={item.episode}
@@ -164,7 +165,7 @@ export default function Home() {
             {latest.map((item) => (
               <AnimeCard
                 key={item.href}
-                to={`/anime/${animeSlugFromHref(item.href)}`}
+                to={animeOrEpisodeRoute(item.href)}
                 title={seriesTitleFromEpisode(item.title) || item.title}
                 poster={item.poster}
                 episode={item.episode}

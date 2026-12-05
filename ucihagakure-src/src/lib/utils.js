@@ -147,3 +147,21 @@ export function animeSlugFromHref(href = "") {
     return segments[segments.length - 1] || "";
   }
 }
+
+/** Arahkan link Oploverz ke route yang benar: /anime/<slug> atau /watch/<episode-slug> */
+export function animeOrEpisodeRoute(href = "") {
+  try {
+    const segments = new URL(href).pathname.replace(/^\/|\/$/g, "").split("/").filter(Boolean);
+    const animeIndex = segments.indexOf("anime");
+    if (animeIndex >= 0 && segments[animeIndex + 1]) return `/anime/${segments[animeIndex + 1]}`;
+    const slug = segments[segments.length - 1] || "";
+    return slug ? `/watch/${slug}` : "";
+  } catch {
+    const clean = String(href).replace(/^https?:\/\/[^/]+\//, "").replace(/^\/|\/$/g, "");
+    const segments = clean.split("/").filter(Boolean);
+    const animeIndex = segments.indexOf("anime");
+    if (animeIndex >= 0 && segments[animeIndex + 1]) return `/anime/${segments[animeIndex + 1]}`;
+    const slug = segments[segments.length - 1] || "";
+    return slug ? `/watch/${slug}` : "";
+  }
+}
