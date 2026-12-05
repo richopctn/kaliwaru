@@ -44,16 +44,7 @@ export default function Footer() {
                 Kusonime <ExternalLink className="h-3.5 w-3.5" />
               </a>
             </li>
-            <li>
-              <a
-                className="inline-flex items-center gap-1.5 text-white/75 transition hover:text-brand"
-                href="https://samehadaku.video"
-                target="_blank"
-                rel="noreferrer"
-              >
-                Samehadaku <ExternalLink className="h-3.5 w-3.5" />
-              </a>
-            </li>
+
           </ul>
         </div>
 

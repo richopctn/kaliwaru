@@ -10,11 +10,6 @@ import Schedule from "./pages/Schedule";
 import Directory from "./pages/Directory";
 import Batch from "./pages/Batch";
 import BatchDetail from "./pages/BatchDetail";
-import Samehadaku from "./pages/Samehadaku";
-import SamehadakuDetail from "./pages/SamehadakuDetail";
-import SamehadakuWatch from "./pages/SamehadakuWatch";
-import SamehadakuDirectory from "./pages/SamehadakuDirectory";
-import SamehadakuSchedule from "./pages/SamehadakuSchedule";
 import NotFound from "./pages/NotFound";
 
 if (typeof history !== "undefined" && "scrollRestoration" in history) {
@@ -46,11 +41,7 @@ export default function App() {
           <Route path="/directory" element={<Directory />} />
           <Route path="/batch" element={<Batch />} />
           <Route path="/batch/:slug" element={<BatchDetail />} />
-          <Route path="/samehadaku" element={<Samehadaku />} />
-          <Route path="/samehadaku/anime/:slug" element={<SamehadakuDetail />} />
-          <Route path="/samehadaku/watch/:slug" element={<SamehadakuWatch />} />
-          <Route path="/samehadaku/directory" element={<SamehadakuDirectory />} />
-          <Route path="/samehadaku/schedule" element={<SamehadakuSchedule />} />
+
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>

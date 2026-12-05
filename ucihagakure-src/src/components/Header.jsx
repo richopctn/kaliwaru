@@ -8,7 +8,6 @@ const NAV = [
   { to: "/schedule", label: "Jadwal Rilis" },
   { to: "/directory", label: "Semua Anime" },
   { to: "/batch", label: "Batch" },
-  { to: "/samehadaku", label: "Samehadaku" },
 ];
 
 export default function Header() {
