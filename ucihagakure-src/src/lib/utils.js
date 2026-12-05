@@ -131,3 +131,19 @@ export function clearContinueWatching() {
     /* noop */
   }
 }
+
+/** Ambil slug seri anime dari URL, mis. .../anime/solo-leveling/ -> solo-leveling */
+export function animeSlugFromHref(href = "") {
+  try {
+    const segments = new URL(href).pathname.replace(/^\/|\/$/g, "").split("/").filter(Boolean);
+    const animeIndex = segments.indexOf("anime");
+    if (animeIndex >= 0 && segments[animeIndex + 1]) return segments[animeIndex + 1];
+    return segments[segments.length - 1] || "";
+  } catch {
+    const clean = String(href).replace(/^https?:\/\/[^/]+\//, "").replace(/^\/|\/$/g, "");
+    const segments = clean.split("/").filter(Boolean);
+    const animeIndex = segments.indexOf("anime");
+    if (animeIndex >= 0 && segments[animeIndex + 1]) return segments[animeIndex + 1];
+    return segments[segments.length - 1] || "";
+  }
+}

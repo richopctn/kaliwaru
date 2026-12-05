@@ -4,7 +4,7 @@ import { CalendarDays, Play, Sparkles, Star } from "lucide-react";
 import { Poster } from "./AnimeCard";
 import {
   cleanTitle,
-  episodeSlugFromHref,
+  animeSlugFromHref,
   formatScore,
   normalizeEpisode,
   seriesTitleFromEpisode,
@@ -30,7 +30,7 @@ export default function Hero({ items = [] }) {
   if (!slides.length) return null;
   const item = slides[active];
   const title = seriesTitleFromEpisode(item.title) || cleanTitle(item.title);
-  const slug = episodeSlugFromHref(item.href);
+  const slug = animeSlugFromHref(item.href);
 
   return (
     <section className="relative overflow-hidden rounded-2xl border border-line/80">
@@ -81,7 +81,7 @@ export default function Hero({ items = [] }) {
 
           <div className="mt-6 flex flex-wrap items-center gap-3">
             {slug ? (
-              <Link to={`/watch/${slug}`} className="btn btn-primary">
+              <Link to={`/anime/${slug}`} className="btn btn-primary">
                 <Play className="h-4 w-4 fill-white" /> Tonton sekarang
               </Link>
             ) : null}
