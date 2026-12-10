@@ -1,19 +1,20 @@
 # Ucihagakure
 
 Website streaming anime subtitle Indonesia yang dibangun dari nol dengan
-**React + Vite + Tailwind CSS**, memakai REST API
-[wajik-anime-api](https://github.com/wajik45/wajik-anime-api).
+**React + Vite + Tailwind CSS**, memakai REST API `kaliwarunet-apii`
+(`https://github.com/richopctn/kaliwarunet-APII`) yang **mandiri**; tidak ada
+ketergantungan ke server API lain.
 
 ## Sumber data
 
-- API default: `https://ucihagakure-api.vercel.app` (fork sendiri dari wajik-anime-api)
+- API default: `https://api.kaliwarunet.my.id` (backend `kaliwarunet-apii` mandiri)
 - Sumber katalog & streaming: **Oploverz** (`/oploverz/*`)
 - Sumber batch download: **Kusonime** (`/kusonime/*`, lewat WP REST API + parser)
 - Ubah endpoint lewat variabel lingkungan:
 
 ```bash
 # .env
-VITE_WAJIK_API_URL=https://ucihagakure-api.vercel.app
+VITE_KALIWARUNET_API_URL=https://api.kaliwarunet.my.id
 ```
 
 ## Menjalankan
