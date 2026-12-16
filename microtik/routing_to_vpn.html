@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MikroTik Routing to VPN Generator - KALIWARU.NET</title>
+  <meta name="description" content="MikroTik Routing to VPN Script Generator: arahkan game, WhatsApp, Speedtest, atau semua trafik ke VPN. Pilihan RouterOS v6 dan v7 - KALIWARU.NET">
+  <meta name="keywords" content="Routing to VPN, VPN routing, games ke VPN, WhatsApp ke VPN, speedtest ke VPN, all traffic ke VPN, MikroTik, RouterOS, Winbox, Terminal, RSC, PBR">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* Khusus Routing to VPN — diselaraskan dengan style.css */
+    .target-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; margin-top: 6px; }
+
+    .target-item {
+      display: flex; align-items: flex-start; gap: 10px; padding: 12px 13px;
+      border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface);
+      cursor: pointer; transition: .15s;
+    }
+    .target-item:hover { border-color: #a5c8ff; background: var(--primary-soft); }
+    .target-item:has(input:checked) { border-color: var(--primary); background: var(--primary-soft); box-shadow: inset 0 0 0 1px var(--primary); }
+    .target-item input { margin-top: 3px; accent-color: var(--primary); width: 16px; height: 16px; flex-shrink: 0; }
+    .target-item strong { display: block; font-size: 13px; color: var(--title); }
+    .target-item small { display: block; margin-top: 3px; font-size: 11px; color: var(--muted); line-height: 1.5; }
+    .target-item .list-tag {
+      display: inline-block; margin-top: 6px; padding: 2px 8px; border-radius: 999px;
+      background: #e0f2fe; color: #075985; font: 600 10.5px/1.6 'JetBrains Mono', monospace;
+    }
+
+    .step-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+    .step-title { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; color: var(--title); }
+    .btn-mini { background: var(--primary-soft); color: var(--primary-dark); border: 1px solid #d6e4ff; padding: 6px 11px; font-size: 12px; font-weight: 700; border-radius: 9px; }
+    .btn-mini:hover { background: var(--primary); color: #fff; }
+
+    /* Kotak terminal gelap — meniru panel output generator lain */
+    .terminal-box {
+      margin: 0; padding: 15px 16px; overflow-x: auto; min-height: 90px;
+      border: 1px solid #1e293b; border-radius: 12px; background: #0f172a; color: #dbeafe;
+      font: 12px/1.7 ui-monospace, SFMono-Regular, Consolas, monospace;
+      white-space: nowrap;
+    }
+    .terminal-box .t-hint { color: #67e8f9; font-weight: 700; }
+    .terminal-box .t-val { color: #93c5fd; font-weight: 600; }
+    .terminal-box .t-warn { color: #fbbf24; font-weight: 600; }
+    .copy-status { color: var(--ok); font-size: 11px; font-weight: 700; line-height: 1.5; }
+    .error { min-height: 16px; margin: 8px 0 0; color: var(--danger); font-size: 12px; }
+  </style>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+    <symbol id="i-router" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="9" rx="2"/><path d="M7 11V7m10 4V7"/><path d="M7 16h.01M11 16h.01"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
+    <symbol id="i-gauge" viewBox="0 0 24 24"><path d="M3 15a9 9 0 1 1 18 0"/><path d="m12 15 4-5"/><circle cx="12" cy="15" r="1.5"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-network" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="6" rx="2"/><rect x="2" y="14" width="20" height="6" rx="2"/><path d="M6 7h.01M6 17h.01M10 7h8M10 17h8"/></symbol>
+    <symbol id="i-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M14 4l-4 16"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v12"/><path d="m7 11 5 5 5-5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></symbol>
+    <symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></symbol>
+    <symbol id="i-vpn" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><circle cx="12" cy="10" r="2"/><path d="M12 12v4"/></symbol>
+  </svg>
+
+  <header>
+    <a class="header-brand" href="index.html"><span class="brand-mark"><svg class="icon"><use href="#i-router"/></svg></span><span class="brand-name">Kaliwarunet<small>MikroTik Script Generator</small></span></a>
+    <div class="header-actions"><span class="pill ok"><svg class="icon"><use href="#i-zap"/></svg> 100% di browser</span></div>
+  </header>
+
+  <div class="layout">
+    <nav aria-label="Navigasi generator">
+      <div class="nav-label">Generator</div>
+      <a href="index.html" data-page="index.html" data-tone="blue"><svg class="icon"><use href="#i-grid"/></svg><span>Dashboard</span></a>
+      <a href="pppoe.html" data-page="pppoe.html" data-tone="cyan"><svg class="icon"><use href="#i-users"/></svg><span>PPPoE Secret</span></a>
+      <a href="hotspot.html" data-page="hotspot.html" data-tone="purple"><svg class="icon"><use href="#i-lock"/></svg><span>Hotspot User</span></a>
+      <a href="queue.html" data-page="queue.html" data-tone="amber"><svg class="icon"><use href="#i-gauge"/></svg><span>Simple Queue</span></a>
+      <a href="firewall.html" data-page="firewall.html" data-tone="rose"><svg class="icon"><use href="#i-shield"/></svg><span>Firewall &amp; NAT</span></a>
+      <a href="vlan.html" data-page="vlan.html" data-tone="indigo"><svg class="icon"><use href="#i-network"/></svg><span>VLAN &amp; DHCP</span></a>
+      <a href="backup.html" data-page="backup.html" data-tone="green"><svg class="icon"><use href="#i-database"/></svg><span>Backup &amp; Monitor</span></a>
+      <div class="nav-label">Utilitas lain</div>
+      <a href="burst_limit_calculator.html" data-page="burst_limit_calculator.html" data-tone="cyan"><svg class="icon"><use href="#i-gauge"/></svg><span>Burst Limit Calculator</span></a>
+      <a href="pcc.html" data-page="pcc.html" data-tone="blue"><svg class="icon"><use href="#i-network"/></svg><span>Load Balance PCC</span></a>
+      <a href="static_routing.html" data-page="static_routing.html" data-tone="purple"><svg class="icon"><use href="#i-code"/></svg><span>Static Routing</span></a>
+      <a href="static_routing_games.html" data-page="static_routing_games.html" data-tone="amber"><svg class="icon"><use href="#i-shield"/></svg><span>Routing Games</span></a>
+      <a href="routing_to_vpn.html" data-page="routing_to_vpn.html" data-tone="green"><svg class="icon"><use href="#i-vpn"/></svg><span>Routing to VPN</span></a>
+      <div class="nav-foot">RouterOS v6 / v7 · Generator lokal</div>
+    </nav>
+
+    <main>
+      <div class="page-title row-between">
+        <div><span class="eyebrow">Policy-based routing</span><h2><svg class="icon"><use href="#i-vpn"/></svg> Routing to VPN</h2><p class="muted">Arahkan trafik game, WhatsApp, Speedtest, atau semua trafik melewati VPN (WireGuard/OpenVPN/PPTP/L2TP/SSTP) — RouterOS v6 / v7.</p></div>
+        <span class="pill blue">/ip firewall mangle</span>
+      </div>
+
+      <section class="card">
+        <div class="panel-head"><h3>Konfigurasi Routing to VPN</h3><p class="muted">Pilih target trafik yang mau diarahkan ke VPN, lalu isi gateway VPN dan routing mark.</p></div>
+
+        <label style="display:block"><span>Target Trafik ke VPN</span></label>
+        <div class="target-grid" id="target-grid">
+          <label class="target-item">
+            <input type="checkbox" id="target-games" checked onchange="generateVpnScript()">
+            <span>
+              <strong>Games</strong>
+              <small>Semua trafik game dari address list <b>List-IP-Games</b> (dibuat halaman Routing Games).</small>
+              <span class="list-tag">List-IP-Games</span>
+            </span>
+          </label>
+          <label class="target-item">
+            <input type="checkbox" id="target-whatsapp" onchange="generateVpnScript()">
+            <span>
+              <strong>WhatsApp</strong>
+              <small>Unduh address list resmi WhatsApp lewat STEP 1, lalu tandai ke VPN.</small>
+              <span class="list-tag">Mikrotik-WhatsApp</span>
+            </span>
+          </label>
+          <label class="target-item">
+            <input type="checkbox" id="target-speedtest" onchange="generateVpnScript()">
+            <span>
+              <strong>Speedtest</strong>
+              <small>Unduh address list Speedtest lewat STEP 1, lalu tandai ke VPN.</small>
+              <span class="list-tag">Mikrotik-Speedtest</span>
+            </span>
+          </label>
+          <label class="target-item">
+            <input type="checkbox" id="target-all" onchange="generateVpnScript()">
+            <span>
+              <strong>Semua Trafik</strong>
+              <small>Seluruh trafik LAN (kecuali jaringan lokal) diarahkan lewat VPN.</small>
+              <span class="list-tag">tanpa dst-address-list</span>
+            </span>
+          </label>
+        </div>
+        <div id="target-error" class="error" role="alert"></div>
+
+        <div class="form-grid" style="margin-top:12px">
+          <label>
+            <span>ROS Version</span>
+            <select id="ros-list" onchange="generateVpnScript()">
+              <option value="ros6" selected>RouterOS v6.xx</option>
+              <option value="ros7">RouterOS v7.xx</option>
+            </select>
+          </label>
+
+          <label>
+            <span>VPN Gateway / Interface</span>
+            <input type="text" id="vpn-gateway" value="" placeholder="ex: 10.10.10.1 / wg0 / pppoe-out1" oninput="generateVpnScript()">
+          </label>
+
+          <label>
+            <span>Routing Mark</span>
+            <input type="text" id="routing-mark" value="To-VPN" placeholder="ex: To-VPN" oninput="generateVpnScript()">
+          </label>
+        </div>
+
+        <div class="form-actions">
+          <button type="button" onclick="generateVpnScript()"><svg class="icon"><use href="#i-zap"/></svg> Generate Script</button>
+          <div id="copy-status" role="status" aria-live="polite" class="copy-status"></div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="step-head">
+          <div class="step-title"><svg class="icon"><use href="#i-download"/></svg> STEP 1 — Download Address List (bila perlu)</div>
+          <button type="button" class="btn-mini" onclick="copyStep('step1-output', 'STEP 1')"><svg class="icon"><use href="#i-copy"/></svg> Copy STEP 1</button>
+        </div>
+        <div id="step1-output" class="terminal-box"></div>
+      </section>
+
+      <section class="card">
+        <div class="step-head">
+          <div class="step-title"><svg class="icon"><use href="#i-check"/></svg> STEP 2 — Mangle &amp; Route ke VPN</div>
+          <button type="button" class="btn-mini" onclick="copyStep('step2-output', 'STEP 2')"><svg class="icon"><use href="#i-copy"/></svg> Copy STEP 2</button>
+        </div>
+        <div id="step2-output" class="terminal-box"></div>
+        <p class="note">Catatan: jalankan STEP 1 lebih dulu bila memilih WhatsApp/Speedtest. Address list game memakai <b>List-IP-Games</b> dari halaman Routing Games. Uji di router lab sebelum dipakai produksi.</p>
+      </section>
+    </main>
+  </div>
+
+  <footer>© <span id="year">2026</span> kaliwaru.net · <a href="index.html">MikroTik Script Generator</a></footer>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+  <script>
+    // Mengatur tahun berjalan secara otomatis pada footer
+    try {
+      document.getElementById("year").textContent = String(new Date().getFullYear());
+    } catch (err) {
+      // Fallback tahun statis tetap tersedia di HTML
+    }
+
+    // Definisi target trafik: address list sumber dan apakah perlu unduh RSC
+    const VPN_TARGETS = {
+      "target-games": { list: "List-IP-Games", label: "Games to VPN", fetch: false },
+      "target-whatsapp": { list: "Mikrotik-WhatsApp", label: "WhatsApp to VPN", fetch: true },
+      "target-speedtest": { list: "Mikrotik-Speedtest", label: "Speedtest to VPN", fetch: true },
+      "target-all": { list: "", label: "All Traffic to VPN", fetch: false }
+    };
+
+    const RSC_BASE = "https://raw.githubusercontent.com/buananetpbun/buananetpbun.github.io/main/mikrotik/mikrotik-routeros-rsc/";
+
+    // Escape karakter HTML agar input pengguna aman ditampilkan di panel output
+    function esc(text) {
+      return String(text)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    // Membentuk seluruh script STEP 1 dan STEP 2 dari pilihan pengguna
+    function generateVpnScript() {
+      try {
+        const ros = document.getElementById("ros-list").value;
+        const gwRaw = document.getElementById("vpn-gateway").value.trim();
+        const markRaw = document.getElementById("routing-mark").value.trim();
+        const gateway = gwRaw !== "" ? gwRaw : "x.x.x.x";
+        const mark = markRaw !== "" ? markRaw : "To-VPN";
+
+        const selected = Object.keys(VPN_TARGETS).filter(function (id) {
+          return document.getElementById(id).checked;
+        });
+
+        const errorEl = document.getElementById("target-error");
+        if (selected.length === 0) {
+          errorEl.textContent = "Pilih minimal satu target trafik (Games, WhatsApp, Speedtest, atau Semua Trafik).";
+          document.getElementById("step1-output").innerHTML = '<span class="t-warn">## Belum ada target dipilih.</span>';
+          document.getElementById("step2-output").innerHTML = '<span class="t-warn">## Belum ada target dipilih.</span>';
+          return;
+        }
+        errorEl.textContent = "";
+
+        /* ---------- STEP 1: unduh address list yang dibutuhkan ---------- */
+        const needFetch = selected.filter(function (id) { return VPN_TARGETS[id].fetch; });
+        const step1 = [];
+
+        if (needFetch.length === 0) {
+          step1.push('<span class="t-hint">## STEP 1 - Tidak perlu unduh address list tambahan</span>');
+          step1.push('<span class="t-warn">## Games memakai List-IP-Games (halaman Routing Games), Semua Trafik tanpa address list.</span>');
+        } else {
+          step1.push('<span class="t-hint">## STEP 1 - Copy Paste to Terminal (unduh address list)</span>');
+          needFetch.forEach(function (id) {
+            const file = VPN_TARGETS[id].list + ".rsc";
+            step1.push('/file remove "' + esc(file) + '"<br>/tool fetch url="' + esc(RSC_BASE + file) + '" dst-path="' + esc(file) + '"<br>/import file-name="' + esc(file) + '"<br>/file remove "' + esc(file) + '"');
+          });
+        }
+        document.getElementById("step1-output").innerHTML = step1.join("<br>");
+
+        /* ---------- STEP 2: LOCAL-IP + mangle + route ---------- */
+        const step2 = [];
+        step2.push('<span class="t-hint">## STEP 2 - Copy Paste to Terminal (mangle &amp; route ke VPN)</span>');
+
+        // Address list lokal agar trafik antar-LAN tidak ikut ke VPN
+        step2.push("/ip firewall address-list add address=192.168.0.0/16 list=<span class=\"t-val\">LOCAL-IP</span> comment=\"LOCAL IP - kaliwarunet.my.id\"");
+        step2.push("/ip firewall address-list add address=172.16.0.0/12 list=<span class=\"t-val\">LOCAL-IP</span> comment=\"LOCAL IP - kaliwarunet.my.id\"");
+        step2.push("/ip firewall address-list add address=10.0.0.0/8 list=<span class=\"t-val\">LOCAL-IP</span> comment=\"LOCAL IP - kaliwarunet.my.id\"");
+
+        // Hapus rule lama dengan comment sama agar aman dijalankan berulang
+        step2.push("/ip firewall mangle rem [find comment~\"kaliwarunet.my.id\" and comment~\"to VPN\"]");
+
+        // Mangle per target: tandai prerouting dari LAN ke address list target
+        selected.forEach(function (id) {
+          const target = VPN_TARGETS[id];
+          const dstPart = target.list !== ""
+            ? ' dst-address-list="' + esc(target.list) + '"'
+            : "";
+          step2.push(
+            "/ip firewall mangle add action=mark-routing chain=prerouting src-address-list=<span class=\"t-val\">LOCAL-IP</span>" +
+            dstPart +
+            ' new-routing-mark="<span class="t-val">' + esc(mark) + '</span>" passthrough=no comment="' +
+            esc(target.label) + ' - kaliwarunet.my.id" place-before=*0'
+          );
+        });
+
+        // Route sesuai versi RouterOS
+        step2.push("");
+        if (ros === "ros7") {
+          step2.push('/routing table add name="<span class="t-val">' + esc(mark) + '</span>" fib comment="Route to VPN - kaliwarunet.my.id"');
+          step2.push('/ip route add check-gateway=ping distance=1 gateway="<span class="t-val">' + esc(gateway) + '</span>" routing-table="<span class="t-val">' + esc(mark) + '</span>" comment="Route to VPN - kaliwarunet.my.id"');
+        } else {
+          step2.push('/ip route add check-gateway=ping distance=1 gateway="<span class="t-val">' + esc(gateway) + '</span>" routing-mark="<span class="t-val">' + esc(mark) + '</span>" comment="Route to VPN - kaliwarunet.my.id"');
+        }
+
+        document.getElementById("step2-output").innerHTML = step2.join("<br>");
+      } catch (err) {
+        showCopyStatus("Terjadi kesalahan saat memperbarui script.");
+      }
+    }
+
+    // Menampilkan pesan status penyalinan tanpa menggunakan alert()
+    function showCopyStatus(message) {
+      const statusEl = document.getElementById("copy-status");
+      if (statusEl) {
+        statusEl.textContent = message;
+      }
+    }
+
+    // Menyalin isi blok STEP 1 atau STEP 2 ke clipboard dengan fallback execCommand
+    function copyStep(elementId, stepName) {
+      try {
+        const el = document.getElementById(elementId);
+        if (!el) return;
+
+        const text = el.innerText.trim();
+        if (!text) {
+          showCopyStatus("Belum ada script untuk disalin, klik Generate Script dulu.");
+          return;
+        }
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+          navigator.clipboard.writeText(text).then(function () {
+            showCopyStatus(stepName + " berhasil disalin ke clipboard.");
+          }).catch(function () {
+            fallbackCopy(text, stepName);
+          });
+        } else {
+          fallbackCopy(text, stepName);
+        }
+      } catch (err) {
+        fallbackCopy("", stepName);
+      }
+    }
+
+    // Metode cadangan penyalinan teks menggunakan textarea + document.execCommand('copy')
+    function fallbackCopy(text, stepName) {
+      let ta = null;
+      try {
+        const sourceEl = document.getElementById(stepName === "STEP 1" ? "step1-output" : "step2-output");
+        const contentToCopy = text || (sourceEl ? sourceEl.innerText.trim() : "");
+
+        ta = document.createElement("textarea");
+        ta.value = contentToCopy;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+
+        const ok = document.execCommand("copy");
+        if (ok) {
+          showCopyStatus(stepName + " berhasil disalin ke clipboard.");
+        } else {
+          showCopyStatus("Gagal menyalin otomatis, silakan salin manual dari kotak terminal.");
+        }
+      } catch (err) {
+        showCopyStatus("Gagal menyalin otomatis, silakan salin manual dari kotak terminal.");
+      } finally {
+        if (ta && ta.parentNode) {
+          ta.parentNode.removeChild(ta);
+        }
+      }
+    }
+
+    // Inisialisasi tampilan awal saat halaman dimuat
+    window.addEventListener("DOMContentLoaded", function () {
+      generateVpnScript();
+    });
+  </script>
+</body>
+</html>

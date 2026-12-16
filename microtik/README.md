@@ -17,6 +17,7 @@ Generator script RouterOS berbasis HTML statis. Seluruh proses berjalan di brows
 | `pcc.html` | Load Balance PCC dengan mangle, routing, failover, dan penyesuaian fasttrack |
 | `static_routing.html` | Generator route statis |
 | `static_routing_games.html` | Route statis khusus layanan game |
+| `routing_to_vpn.html` | Routing game, WhatsApp, Speedtest, atau semua trafik ke VPN (v6/v7) |
 | `style.css` | Tema bersama (terang, biru/cyan) |
 | `app.js` | Pembantu bersama: salin, unduh, toast, menu aktif |
 
