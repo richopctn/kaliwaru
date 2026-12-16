@@ -241,6 +241,7 @@
           <span class="copy-hint">Copy-Paste to Terminal.</span>
           <span id="copy-status" class="copy-status">Script berhasil disalin!</span>
         </div>
+        <p class="note">Catatan: PCC tidak kompatibel dengan HotSpot. Script ini juga menyesuaikan aturan fasttrack bawaan agar koneksi bertanda PCC tidak melewati tabel utama. Uji di router lab sebelum dipakai produksi.</p>
         </section>
       </div>
 
@@ -409,6 +410,11 @@
         });
       });
 
+      // 2b. Fasttrack bawaan harus mengecualikan koneksi yang sudah ditandai PCC
+      lines.push({ type: 'sec', text: '/ip firewall filter' });
+      lines.push({ type: 'note', text: '# Agar marked connection tidak lolos lewat fasttrack' });
+      lines.push({ type: 'cmd', text: 'set [find comment="defconf: fasttrack"] connection-mark=no-mark' });
+
       // 3. Routing Table (Khusus RouterOS v7)
       if (rosVersion === 'ros7') {
         lines.push({ type: 'sec', text: '/routing table' });
@@ -455,7 +461,7 @@
       wans.forEach((w) => {
         lines.push({
           type: 'cmd',
-          text: 'add action=mark-connection chain=input in-interface="' + w.iface + '" new-connection-mark=' + w.connMark + ' passthrough=yes comment="' + COMMENT_TAG + '"'
+          text: 'add action=mark-connection chain=input connection-state=new in-interface="' + w.iface + '" new-connection-mark=' + w.connMark + ' passthrough=yes comment="' + COMMENT_TAG + '"'
         });
       });
 
@@ -471,7 +477,7 @@
       wans.forEach((w) => {
         lines.push({
           type: 'cmd',
-          text: 'add action=mark-connection chain=prerouting ' + localMatcher + ' connection-mark=no-mark per-connection-classifier=' + classifier + ':' + wanCount + '/' + w.pccRemainder + ' new-connection-mark=' + w.connMark + ' passthrough=yes comment="' + COMMENT_TAG + '"'
+          text: 'add action=mark-connection chain=prerouting ' + localMatcher + ' connection-mark=no-mark connection-state=new per-connection-classifier=' + classifier + ':' + wanCount + '/' + w.pccRemainder + ' new-connection-mark=' + w.connMark + ' passthrough=yes comment="' + COMMENT_TAG + '"'
         });
       });
 

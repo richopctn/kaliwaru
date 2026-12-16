@@ -13,6 +13,10 @@ Generator script RouterOS berbasis HTML statis. Seluruh proses berjalan di brows
 | `firewall.html` | NAT masquerade, filter dasar, blokir domain via DNS static |
 | `vlan.html` | Interface VLAN, alamat IP, pool, network, dan DHCP server |
 | `backup.html` | Backup terjadwal, notifikasi Telegram, dan netwatch |
+| `burst_limit_calculator.html` | Kalkulator limit dan burst bandwidth |
+| `pcc.html` | Load Balance PCC dengan mangle, routing, failover, dan penyesuaian fasttrack |
+| `static_routing.html` | Generator route statis |
+| `static_routing_games.html` | Route statis khusus layanan game |
 | `style.css` | Tema bersama (terang, biru/cyan) |
 | `app.js` | Pembantu bersama: salin, unduh, toast, menu aktif |
 
@@ -28,5 +32,6 @@ Generator script RouterOS berbasis HTML statis. Seluruh proses berjalan di brows
 - Script dapat mengubah konfigurasi router. Simpan backup dan uji di router lab sebelum dipakai di produksi.
 - Jangan membagikan file hasil generator yang berisi token Telegram atau password backup.
 - Kompatibel dengan RouterOS v6 dan v7. Perintah tertentu (misalnya `in-interface-list`) memerlukan v6.42+.
+- PCC tidak kompatibel dengan HotSpot karena HotSpot memakai main routing table.
 
 © 2026 kaliwaru.net · Sumber kanonik: https://github.com/richopctn/kaliwaru
