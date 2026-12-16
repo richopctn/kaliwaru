@@ -29,6 +29,19 @@
       background: #e0f2fe; color: #075985; font: 600 10.5px/1.6 'JetBrains Mono', monospace;
     }
 
+    /* Pemilih layanan tambahan — daftar sama dengan menu Static Routing */
+    .service-row { display: flex; align-items: flex-end; gap: 10px; margin-top: 14px; }
+    .service-row label { flex: 1; min-width: 0; }
+    .svc-chips { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; }
+    .svc-chip {
+      display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px;
+      border-radius: 999px; background: var(--primary-soft); color: var(--primary-dark);
+      border: 1px solid #bfdbfe; font-size: 12px; font-weight: 700; cursor: pointer; transition: .15s;
+    }
+    .svc-chip:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .svc-chip b { font-size: 14px; line-height: 1; }
+    .chip-empty { font-size: 11.5px; color: var(--muted); }
+
     .step-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
     .step-title { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; color: var(--title); }
     .btn-mini { background: var(--primary-soft); color: var(--primary-dark); border: 1px solid #d6e4ff; padding: 6px 11px; font-size: 12px; font-weight: 700; border-radius: 9px; }
@@ -136,6 +149,50 @@
         </div>
         <div id="target-error" class="error" role="alert"></div>
 
+        <div class="service-row">
+          <label>
+            <span>Layanan Lain — daftar sama dengan menu Static Routing</span>
+            <select id="service-picker">
+              <optgroup label="Streaming">
+                <option value="Youtube">Youtube</option>
+                <option value="Tiktok">Tiktok</option>
+                <option value="Vidio">Vidio</option>
+                <option value="Iflix">Iflix</option>
+                <option value="Netflix">Netflix</option>
+              </optgroup>
+              <optgroup label="Social Media">
+                <option value="Facebook">Facebook</option>
+                <option value="Instagram">Instagram</option>
+                <option value="WhatsApp">WhatsApp</option>
+                <option value="Twitter">Twitter</option>
+                <option value="Telegram">Telegram</option>
+                <option value="Threads">Threads</option>
+              </optgroup>
+              <optgroup label="E-Commerce">
+                <option value="Shopee">Shopee</option>
+                <option value="Tokopedia">Tokopedia</option>
+                <option value="Bukalapak">Bukalapak</option>
+                <option value="Lazada">Lazada</option>
+              </optgroup>
+              <optgroup label="Video Conference">
+                <option value="Zoom">Zoom Meeting</option>
+                <option value="Teams">Microsoft Teams</option>
+                <option value="Meet">Google Meet</option>
+              </optgroup>
+              <optgroup label="Other List IP">
+                <option value="Meta">Meta</option>
+                <option value="Google">Google</option>
+                <option value="Speedtest">Speedtest</option>
+                <option value="GGC">GGC (Google Global Cache)</option>
+                <option value="NICE-OIXP">Nice IIX or OIXP (Indonesia)</option>
+                <option value="Bank-Indonesia">All Indonesian Bank</option>
+              </optgroup>
+            </select>
+          </label>
+          <button type="button" class="btn-mini" onclick="addService()"><svg class="icon"><use href="#i-zap"/></svg> Tambah Layanan</button>
+        </div>
+        <div class="svc-chips" id="service-chips"></div>
+
         <div class="form-grid" style="margin-top:12px">
           <label>
             <span>ROS Version</span>
@@ -176,7 +233,7 @@
           <button type="button" class="btn-mini" onclick="copyStep('step2-output', 'STEP 2')"><svg class="icon"><use href="#i-copy"/></svg> Copy STEP 2</button>
         </div>
         <div id="step2-output" class="terminal-box"></div>
-        <p class="note">Catatan: jalankan STEP 1 lebih dulu bila memilih WhatsApp/Speedtest. Address list game memakai <b>List-IP-Games</b> dari halaman Routing Games. Uji di router lab sebelum dipakai produksi.</p>
+        <p class="note">Catatan: jalankan STEP 1 lebih dulu untuk mengunduh address list layanan (WhatsApp, Speedtest, YouTube, dst.). Address list game memakai <b>List-IP-Games</b> dari halaman Routing Games. Uji di router lab sebelum dipakai produksi.</p>
       </section>
     </main>
   </div>
@@ -202,6 +259,50 @@
 
     const RSC_BASE = "https://raw.githubusercontent.com/buananetpbun/buananetpbun.github.io/main/mikrotik/mikrotik-routeros-rsc/";
 
+    // Layanan tambahan dari daftar menu Static Routing (address list: Mikrotik-<nama>)
+    const selectedServices = [];
+
+    // Menampilkan daftar layanan terpilih sebagai chip yang bisa dihapus
+    function renderServiceChips() {
+      const box = document.getElementById("service-chips");
+      if (!box) return;
+      if (selectedServices.length === 0) {
+        box.innerHTML = '<span class="chip-empty">Belum ada layanan tambahan dipilih — pilih di atas lalu klik Tambah Layanan.</span>';
+        return;
+      }
+      box.innerHTML = selectedServices.map(function (svc) {
+        return '<button type="button" class="svc-chip" onclick="removeService(\'' + esc(svc.value) + '\')" title="Hapus ' + esc(svc.label) + '">' + esc(svc.label) + ' <b>&times;</b></button>';
+      }).join("");
+    }
+
+    // Menambahkan layanan dari pemilih ke daftar (tanpa duplikat)
+    function addService() {
+      const picker = document.getElementById("service-picker");
+      const value = picker.value;
+      if (!value) {
+        showCopyStatus("Pilih layanan dulu di daftar, lalu klik Tambah Layanan.");
+        return;
+      }
+      const exists = selectedServices.some(function (s) { return s.value === value; });
+      if (exists) {
+        showCopyStatus("Layanan tersebut sudah ditambahkan.");
+        return;
+      }
+      selectedServices.push({ value: value, label: picker.options[picker.selectedIndex].text });
+      renderServiceChips();
+      generateVpnScript();
+    }
+
+    // Menghapus layanan dari daftar chip
+    function removeService(value) {
+      const idx = selectedServices.findIndex(function (s) { return s.value === value; });
+      if (idx >= 0) {
+        selectedServices.splice(idx, 1);
+      }
+      renderServiceChips();
+      generateVpnScript();
+    }
+
     // Escape karakter HTML agar input pengguna aman ditampilkan di panel output
     function esc(text) {
       return String(text)
@@ -220,13 +321,27 @@
         const gateway = gwRaw !== "" ? gwRaw : "x.x.x.x";
         const mark = markRaw !== "" ? markRaw : "To-VPN";
 
-        const selected = Object.keys(VPN_TARGETS).filter(function (id) {
-          return document.getElementById(id).checked;
+        // Gabungkan kartu target + layanan tambahan, buang duplikat address list
+        const targets = [];
+        const seenLists = {};
+        Object.keys(VPN_TARGETS).forEach(function (id) {
+          if (document.getElementById(id).checked) {
+            targets.push(VPN_TARGETS[id]);
+          }
+        });
+        selectedServices.forEach(function (svc) {
+          targets.push({ list: "Mikrotik-" + svc.value, label: svc.label + " to VPN", fetch: true });
+        });
+        const uniqTargets = targets.filter(function (t) {
+          const key = t.list || "__all";
+          if (seenLists[key]) return false;
+          seenLists[key] = true;
+          return true;
         });
 
         const errorEl = document.getElementById("target-error");
-        if (selected.length === 0) {
-          errorEl.textContent = "Pilih minimal satu target trafik (Games, WhatsApp, Speedtest, atau Semua Trafik).";
+        if (uniqTargets.length === 0) {
+          errorEl.textContent = "Pilih minimal satu target trafik: kartu di atas atau layanan dari daftar Static Routing.";
           document.getElementById("step1-output").innerHTML = '<span class="t-warn">## Belum ada target dipilih.</span>';
           document.getElementById("step2-output").innerHTML = '<span class="t-warn">## Belum ada target dipilih.</span>';
           return;
@@ -234,7 +349,7 @@
         errorEl.textContent = "";
 
         /* ---------- STEP 1: unduh address list yang dibutuhkan ---------- */
-        const needFetch = selected.filter(function (id) { return VPN_TARGETS[id].fetch; });
+        const needFetch = uniqTargets.filter(function (t) { return t.fetch; });
         const step1 = [];
 
         if (needFetch.length === 0) {
@@ -242,8 +357,8 @@
           step1.push('<span class="t-warn">## Games memakai List-IP-Games (halaman Routing Games), Semua Trafik tanpa address list.</span>');
         } else {
           step1.push('<span class="t-hint">## STEP 1 - Copy Paste to Terminal (unduh address list)</span>');
-          needFetch.forEach(function (id) {
-            const file = VPN_TARGETS[id].list + ".rsc";
+          needFetch.forEach(function (t) {
+            const file = t.list + ".rsc";
             step1.push('/file remove "' + esc(file) + '"<br>/tool fetch url="' + esc(RSC_BASE + file) + '" dst-path="' + esc(file) + '"<br>/import file-name="' + esc(file) + '"<br>/file remove "' + esc(file) + '"');
           });
         }
@@ -262,8 +377,7 @@
         step2.push("/ip firewall mangle rem [find comment~\"kaliwarunet.my.id\" and comment~\"to VPN\"]");
 
         // Mangle per target: tandai prerouting dari LAN ke address list target
-        selected.forEach(function (id) {
-          const target = VPN_TARGETS[id];
+        uniqTargets.forEach(function (target) {
           const dstPart = target.list !== ""
             ? ' dst-address-list="' + esc(target.list) + '"'
             : "";
@@ -355,6 +469,7 @@
 
     // Inisialisasi tampilan awal saat halaman dimuat
     window.addEventListener("DOMContentLoaded", function () {
+      renderServiceChips();
       generateVpnScript();
     });
   </script>
