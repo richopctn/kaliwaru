@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Backup &amp; Monitor — Kaliwarunet MikroTik Script Generator</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+    <symbol id="i-router" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="9" rx="2"/><path d="M7 11V7m10 4V7"/><path d="M7 16h.01M11 16h.01"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
+    <symbol id="i-gauge" viewBox="0 0 24 24"><path d="M3 15a9 9 0 1 1 18 0"/><path d="m12 15 4-5"/><circle cx="12" cy="15" r="1.5"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-network" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="6" rx="2"/><rect x="2" y="14" width="20" height="6" rx="2"/><path d="M6 7h.01M6 17h.01M10 7h8M10 17h8"/></symbol>
+    <symbol id="i-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M14 4l-4 16"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v12"/><path d="m7 11 5 5 5-5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></symbol>
+    <symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></symbol>
+  </svg>
+
+  <header>
+    <a class="header-brand" href="index.html"><span class="brand-mark"><svg class="icon"><use href="#i-router"/></svg></span><span class="brand-name">Kaliwarunet<small>MikroTik Script Generator</small></span></a>
+    <div class="header-actions"><span class="pill ok"><svg class="icon"><use href="#i-zap"/></svg> 100% di browser</span></div>
+  </header>
+
+  <div class="layout">
+    <nav aria-label="Navigasi generator">
+      <div class="nav-label">Generator</div>
+      <a href="index.html" data-page="index.html" data-tone="blue"><svg class="icon"><use href="#i-grid"/></svg><span>Dashboard</span></a>
+      <a href="pppoe.html" data-page="pppoe.html" data-tone="cyan"><svg class="icon"><use href="#i-users"/></svg><span>PPPoE Secret</span></a>
+      <a href="hotspot.html" data-page="hotspot.html" data-tone="purple"><svg class="icon"><use href="#i-lock"/></svg><span>Hotspot User</span></a>
+      <a href="queue.html" data-page="queue.html" data-tone="amber"><svg class="icon"><use href="#i-gauge"/></svg><span>Simple Queue</span></a>
+      <a href="firewall.html" data-page="firewall.html" data-tone="rose"><svg class="icon"><use href="#i-shield"/></svg><span>Firewall &amp; NAT</span></a>
+      <a href="vlan.html" data-page="vlan.html" data-tone="indigo"><svg class="icon"><use href="#i-network"/></svg><span>VLAN &amp; DHCP</span></a>
+      <a href="backup.html" data-page="backup.html" data-tone="green"><svg class="icon"><use href="#i-database"/></svg><span>Backup &amp; Monitor</span></a>
+      <div class="nav-label">Utilitas lain</div>
+      <a href="burst_limit_calculator.html" data-tone="cyan"><svg class="icon"><use href="#i-gauge"/></svg><span>Burst Limit Calculator</span></a>
+      <a href="pcc.html" data-tone="blue"><svg class="icon"><use href="#i-network"/></svg><span>Load Balance PCC</span></a>
+      <a href="static_routing.html" data-tone="purple"><svg class="icon"><use href="#i-code"/></svg><span>Static Routing</span></a>
+      <a href="static_routing_games.html" data-tone="amber"><svg class="icon"><use href="#i-shield"/></svg><span>Routing Games</span></a>
+      <div class="nav-foot">RouterOS v6 / v7 · Generator lokal</div>
+    </nav>
+
+    <main>
+      <div class="page-title row-between">
+        <div><span class="eyebrow">Otomasi perawatan</span><h2><svg class="icon"><use href="#i-database"/></svg> Backup &amp; Monitor</h2><p class="muted">Backup berkala, notifikasi Telegram, dan netwatch untuk pantau upstream.</p></div>
+        <span class="pill blue">/system script</span>
+      </div>
+
+      <div class="workspace">
+        <section class="card">
+          <div class="panel-head"><h3>Backup otomatis</h3><p class="muted">Script dibuat dengan policy lengkap agar backup bisa berjalan.</p></div>
+          <div class="form-grid">
+            <label><span>Nama script</span><input id="scriptName" value="auto-backup" /></label>
+            <label><span>Prefix file backup</span><input id="backupName" value="backup" /><small>File menjadi prefix + tanggal.</small></label>
+            <label><span>Interval scheduler</span><input id="interval" value="1d" placeholder="1d, 12h, 1w" /></label>
+            <label><span>Start time</span><input id="startTime" value="00:00:00" /></label>
+            <label class="full"><span>Password backup (opsional)</span><input id="backupPass" type="password" placeholder="Kosongkan jika tidak perlu" /></label>
+            <label><span>Token bot Telegram</span><input id="token" placeholder="123456:ABC-DEF..." /></label>
+            <label><span>Chat ID Telegram</span><input id="chat" placeholder="123456789" /></label>
+          </div>
+
+          <div class="divider"></div>
+          <div class="panel-head"><h3>Netwatch (opsional)</h3><p class="muted">Pantau host dan kirim notifikasi saat down/up.</p></div>
+          <div class="form-grid">
+            <label class="full check"><input id="useNetwatch" type="checkbox" /><span>Sertakan konfigurasi netwatch</span></label>
+            <label><span>Host yang dipantau</span><input id="host" value="1.1.1.1" /></label>
+            <label><span>Interval pengecekan</span><input id="nwInterval" value="1m" /></label>
+          </div>
+
+          <div class="form-actions">
+            <button id="generate"><svg class="icon"><use href="#i-code"/></svg> Generate script</button>
+            <button id="reset" class="ghost">Reset</button>
+          </div>
+          <p id="error" class="error"></p>
+        </section>
+
+        <section class="card output-card">
+          <div class="codebar"><h3>Pratinjau script</h3><span class="badge" id="line-count">0 baris</span></div>
+          <pre class="code" id="script-out"># Isi parameter lalu klik "Generate script".</pre>
+          <div class="output-meta">
+            <button class="ghost small" onclick="copyCode()"><svg class="icon"><use href="#i-copy"/></svg> Salin</button>
+            <button class="ghost small" onclick="downloadCode('backup-monitor.rsc')"><svg class="icon"><use href="#i-download"/></svg> Unduh .rsc</button>
+            <button class="ghost small" onclick="clearCode()">Kosongkan</button>
+            <span class="badge">Siap untuk /import</span>
+          </div>
+          <p class="note">Simpan sebagai file <code>.rsc</code>, unggah ke router, lalu jalankan <code>/import file=nama.rsc</code>. Token bot Telegram disimpan di dalam script — batasi akses file backup Anda.</p>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <footer>© 2026 kaliwaru.net · <a href="index.html">MikroTik Script Generator</a></footer>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+  <script>
+    (function () {
+      var $ = function (id) { return document.getElementById(id); };
+      var err = $("error");
+      var ids = ["scriptName","backupName","interval","startTime","backupPass","token","chat","useNetwatch","host","nwInterval"];
+      var defaults = {};
+      ids.forEach(function (id) {
+        var el = $(id);
+        defaults[id] = el.type === "checkbox" ? el.checked : el.value;
+      });
+      function q(value) { return '"' + String(value).replace(/"/g, '\\"') + '"'; }
+
+      function telegramCommand(token, chat, text) {
+        if (!token || !chat) return "";
+        var url = "https://api.telegram.org/bot" + encodeURIComponent(token) +
+          "/sendMessage?chat_id=" + encodeURIComponent(chat) +
+          "&text=" + encodeURIComponent(text);
+        return "/tool fetch url=" + q(url) + " keep-result=no";
+      }
+
+      $("generate").addEventListener("click", function () {
+        err.textContent = "";
+        var scriptName = $("scriptName").value.trim() || "auto-backup";
+        var backupName = $("backupName").value.trim() || "backup";
+        var token = $("token").value.trim();
+        var chat = $("chat").value.trim();
+        if (!!token !== !!chat) return err.textContent = "Token dan Chat ID Telegram harus diisi keduanya, atau keduanya kosong.";
+
+        var source = ":local d [/system clock get date]; /system backup save name=(\"" +
+          backupName + "-\" . $d)" +
+          ($("backupPass").value ? " password=" + q($("backupPass").value) : "") +
+          "; :log info \"Backup " + backupName + " selesai\"";
+
+        var notify = telegramCommand(token, chat, "Backup router " + backupName + " selesai");
+        if (notify) source += "; " + notify;
+
+        var lines = [
+          "# Backup & monitoring — Kaliwarunet MikroTik Script Generator",
+          "# Dibuat: " + new Date().toLocaleString("id-ID"),
+          "",
+          "/system script",
+          "add name=" + q(scriptName) +
+            " policy=ftp,reboot,read,write,policy,test,password,sniff,sensitive" +
+            " source=" + q(source),
+          "",
+          "/system scheduler",
+          "add name=" + q(scriptName + "-schedule") +
+            " interval=" + q($("interval").value.trim() || "1d") +
+            " start-time=" + q($("startTime").value.trim() || "00:00:00") +
+            " on-event=" + q(scriptName)
+        ];
+
+        if ($("useNetwatch").checked) {
+          var host = $("host").value.trim();
+          if (!host) return err.textContent = "Host netwatch wajib diisi.";
+          var down = ":log warning \"Host " + host + " DOWN\"";
+          var up = ":log info \"Host " + host + " UP\"";
+          var downNotify = telegramCommand(token, chat, "Host " + host + " DOWN");
+          var upNotify = telegramCommand(token, chat, "Host " + host + " UP");
+          if (downNotify) down += "; " + downNotify;
+          if (upNotify) up += "; " + upNotify;
+          lines.push("", "/tool netwatch",
+            "add host=" + host +
+              " interval=" + q($("nwInterval").value.trim() || "1m") +
+              " down-script=" + q(down) +
+              " up-script=" + q(up) +
+              " disabled=no");
+        }
+
+        setCode(lines.join("\n"));
+        toast("Script backup siap disalin.");
+      });
+
+      $("reset").addEventListener("click", function () {
+        ids.forEach(function (id) {
+          var el = $(id);
+          if (el.type === "checkbox") el.checked = defaults[id]; else el.value = defaults[id];
+        });
+        clearCode();
+        err.textContent = "";
+      });
+    })();
+  </script>
+</body>
+</html>

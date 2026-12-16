@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kaliwarunet — MikroTik Script Generator</title>
+  <meta name="description" content="Generator script RouterOS MikroTik: PPPoE, Hotspot, Simple Queue, Firewall/NAT, VLAN/DHCP, dan backup monitoring. Berjalan di browser, tanpa server." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+    <symbol id="i-router" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="9" rx="2"/><path d="M7 11V7m10 4V7"/><path d="M7 16h.01M11 16h.01"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+    <symbol id="i-gauge" viewBox="0 0 24 24"><path d="M3 15a9 9 0 1 1 18 0"/><path d="m12 15 4-5"/><circle cx="12" cy="15" r="1.5"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-network" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="6" rx="2"/><rect x="2" y="14" width="20" height="6" rx="2"/><path d="M6 7h.01M6 17h.01M10 7h8M10 17h8"/></symbol>
+    <symbol id="i-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M14 4l-4 16"/></symbol>
+    <symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v12"/><path d="m7 11 5 5 5-5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4M12 17h.01"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+  </svg>
+
+  <header>
+    <a class="header-brand" href="index.html">
+      <span class="brand-mark"><svg class="icon"><use href="#i-router"/></svg></span>
+      <span class="brand-name">Kaliwarunet<small>MikroTik Script Generator</small></span>
+    </a>
+    <div class="header-actions">
+      <span class="pill ok"><svg class="icon"><use href="#i-zap"/></svg> 100% di browser</span>
+      <a class="pill blue" href="https://github.com/richopctn/kaliwaru/tree/main/microtik" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </header>
+
+  <div class="layout">
+    <nav aria-label="Navigasi generator">
+      <div class="nav-label">Generator</div>
+      <a href="index.html" data-page="index.html" data-tone="blue"><svg class="icon"><use href="#i-grid"/></svg><span>Dashboard</span></a>
+      <a href="pppoe.html" data-page="pppoe.html" data-tone="cyan"><svg class="icon"><use href="#i-users"/></svg><span>PPPoE Secret</span></a>
+      <a href="hotspot.html" data-page="hotspot.html" data-tone="purple"><svg class="icon"><use href="#i-lock"/></svg><span>Hotspot User</span></a>
+      <a href="queue.html" data-page="queue.html" data-tone="amber"><svg class="icon"><use href="#i-gauge"/></svg><span>Simple Queue</span></a>
+      <a href="firewall.html" data-page="firewall.html" data-tone="rose"><svg class="icon"><use href="#i-shield"/></svg><span>Firewall &amp; NAT</span></a>
+      <a href="vlan.html" data-page="vlan.html" data-tone="indigo"><svg class="icon"><use href="#i-network"/></svg><span>VLAN &amp; DHCP</span></a>
+      <a href="backup.html" data-page="backup.html" data-tone="green"><svg class="icon"><use href="#i-database"/></svg><span>Backup &amp; Monitor</span></a>
+      <div class="nav-label">Utilitas lain</div>
+      <a href="burst_limit_calculator.html" data-tone="cyan"><svg class="icon"><use href="#i-gauge"/></svg><span>Burst Limit Calculator</span></a>
+      <a href="pcc.html" data-tone="blue"><svg class="icon"><use href="#i-network"/></svg><span>Load Balance PCC</span></a>
+      <a href="static_routing.html" data-tone="purple"><svg class="icon"><use href="#i-code"/></svg><span>Static Routing</span></a>
+      <a href="static_routing_games.html" data-tone="amber"><svg class="icon"><use href="#i-shield"/></svg><span>Routing Games</span></a>
+      <div class="nav-foot">RouterOS v6 / v7 · Generator lokal</div>
+    </nav>
+
+    <main>
+      <section class="panel hero">
+        <span class="eyebrow">Alat kerja jaringan</span>
+        <h1>Script MikroTik, tinggal isi lalu salin.</h1>
+        <p>Buat perintah RouterOS untuk provisioning pelanggan, pembatasan bandwidth, firewall, VLAN, sampai backup otomatis. Semua diproses di browser Anda — tidak ada data yang dikirim ke server.</p>
+        <div class="chips">
+          <span><svg class="icon"><use href="#i-code"/></svg> Output .rsc siap pakai</span>
+          <span><svg class="icon"><use href="#i-eye"/></svg> Pratinjau sebelum apply</span>
+          <span><svg class="icon"><use href="#i-check"/></svg> Kompatibel v6 &amp; v7</span>
+          <span><svg class="icon"><use href="#i-lock"/></svg> Privasi terjaga</span>
+        </div>
+      </section>
+
+      <div class="grid" style="margin-top:16px">
+        <div class="stat"><div class="stat-icon"><svg class="icon"><use href="#i-code"/></svg></div><span>Generator tersedia</span><strong>10</strong></div>
+        <div class="stat"><div class="stat-icon cyan"><svg class="icon"><use href="#i-zap"/></svg></div><span>Proses di perangkat</span><strong>Instan</strong></div>
+        <div class="stat"><div class="stat-icon green"><svg class="icon"><use href="#i-lock"/></svg></div><span>Data dikirim</span><strong>0</strong></div>
+        <div class="stat"><div class="stat-icon amber"><svg class="icon"><use href="#i-router"/></svg></div><span>Kompatibilitas</span><strong>v6 / v7</strong></div>
+      </div>
+
+      <h3 style="margin:26px 0 10px;color:var(--title)">Pilih generator</h3>
+      <div class="grid tools">
+        <a class="card tool" href="pppoe.html">
+          <div class="tool-head"><span class="tool-icon cyan"><svg class="icon"><use href="#i-users"/></svg></span><h3>PPPoE Secret</h3></div>
+          <p>Buat banyak akun PPPoE sekaligus dengan prefix, password, profil, dan alamat IP berurutan.</p>
+          <div class="tool-foot"><span>Buka generator</span><span class="badge blue">Batch</span></div>
+        </a>
+        <a class="card tool" href="hotspot.html">
+          <div class="tool-head"><span class="tool-icon purple"><svg class="icon"><use href="#i-lock"/></svg></span><h3>Hotspot User</h3></div>
+          <p>Generate user hotspot untuk login voucher/WiFi dengan profil, server, dan batas uptime.</p>
+          <div class="tool-foot"><span>Buka generator</span><span class="badge blue">Batch</span></div>
+        </a>
+        <a class="card tool" href="queue.html">
+          <div class="tool-head"><span class="tool-icon amber"><svg class="icon"><use href="#i-gauge"/></svg></span><h3>Simple Queue</h3></div>
+          <p>Buat queue bandwidth per IP atau rentang IP, lengkap dengan burst dan limit upload/download.</p>
+          <div class="tool-foot"><span>Buka generator</span><span class="badge blue">Bandwidth</span></div>
+        </a>
+        <a class="card tool" href="firewall.html">
+          <div class="tool-head"><span class="tool-icon" style="background:var(--rose-soft);color:#e11d48"><svg class="icon"><use href="#i-shield"/></svg></span><h3>Firewall &amp; NAT</h3></div>
+          <p>Rakit aturan masquerade, established/related, drop invalid, dan blokir domain dengan DNS static.</p>
+          <div class="tool-foot"><span>Buka generator</span><span class="badge blue">Keamanan</span></div>
+        </a>
+        <a class="card tool" href="vlan.html">
+          <div class="tool-head"><span class="tool-icon indigo"><svg class="icon"><use href="#i-network"/></svg></span><h3>VLAN &amp; DHCP</h3></div>
+          <p>Siapkan interface VLAN, alamat IP, pool DHCP, network, dan server DHCP dalam satu skrip.</p>
+          <div class="tool-foot"><span>Buka generator</span><span class="badge blue">Jaringan</span></div>
+        </a>
+        <a class="card tool" href="backup.html">
+          <div class="tool-head"><span class="tool-icon green"><svg class="icon"><use href="#i-database"/></svg></span><h3>Backup &amp; Monitor</h3></div>
+          <p>Script backup berkala, notifikasi Telegram, dan netwatch untuk pantau gateway/upstream.</p>
+          <div class="tool-foot"><span>Buka generator</span><span class="badge blue">Otomasi</span></div>
+        </a>
+        <a class="card tool" href="burst_limit_calculator.html">
+          <div class="tool-head"><span class="tool-icon cyan"><svg class="icon"><use href="#i-gauge"/></svg></span><h3>Burst Limit Calculator</h3></div>
+          <p>Hitung limit dan burst bandwidth untuk simple queue atau PCQ dari kecepatan paket pelanggan.</p>
+          <div class="tool-foot"><span>Buka kalkulator</span><span class="badge blue">Kalkulator</span></div>
+        </a>
+        <a class="card tool" href="pcc.html">
+          <div class="tool-head"><span class="tool-icon indigo"><svg class="icon"><use href="#i-network"/></svg></span><h3>Load Balance PCC</h3></div>
+          <p>Generator script load balancing PCC untuk 2 sampai 4 WAN lengkap dengan mangle dan routing.</p>
+          <div class="tool-foot"><span>Buka generator</span><span class="badge blue">Multi-WAN</span></div>
+        </a>
+        <a class="card tool" href="static_routing.html">
+          <div class="tool-head"><span class="tool-icon purple"><svg class="icon"><use href="#i-code"/></svg></span><h3>Static Routing</h3></div>
+          <p>Buat route statis untuk beberapa network tujuan dengan gateway dan distance tertentu.</p>
+          <div class="tool-foot"><span>Buka generator</span><span class="badge blue">Routing</span></div>
+        </a>
+        <a class="card tool" href="static_routing_games.html">
+          <div class="tool-head"><span class="tool-icon amber"><svg class="icon"><use href="#i-shield"/></svg></span><h3>Routing Games</h3></div>
+          <p>Rute statis khusus layanan game agar trafik melewati jalur yang diinginkan.</p>
+          <div class="tool-foot"><span>Buka generator</span><span class="badge blue">Routing</span></div>
+        </a>
+      </div>
+
+      <section class="panel" style="margin-top:18px">
+        <div class="panel-head"><h2><svg class="icon"><use href="#i-check"/></svg> Cara pakai</h2><p>Empat langkah dari form sampai router.</p></div>
+        <ol class="steps">
+          <li><strong>Pilih generator</strong> sesuai kebutuhan di menu samping.</li>
+          <li><strong>Isi parameter</strong> seperti prefix, jumlah akun, IP, dan interface.</li>
+          <li><strong>Klik Generate</strong>, lalu periksa pratinjau script di panel kanan.</li>
+          <li><strong>Salin atau unduh</strong> file <code>.rsc</code>, lalu import di RouterOS via <code>/import file=nama.rsc</code>.</li>
+        </ol>
+      </section>
+
+      <div class="alert" style="margin-top:16px">
+        <svg class="icon"><use href="#i-alert"/></svg>
+        <div><strong>Selalu uji sebelum produksi</strong><p>Script yang dihasilkan dapat mengubah konfigurasi router. Simpan backup konfigurasi dan uji di router lab atau jendela aman sebelum menerapkannya ke jaringan produksi.</p></div>
+      </div>
+    </main>
+  </div>
+
+  <footer>© 2026 kaliwaru.net · <a href="https://kaliwarunet.my.id">kaliwarunet.my.id</a> · Generator ini berjalan sepenuhnya di browser.</footer>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>

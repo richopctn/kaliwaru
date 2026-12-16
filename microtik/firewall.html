@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Firewall &amp; NAT — Kaliwarunet MikroTik Script Generator</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+    <symbol id="i-router" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="9" rx="2"/><path d="M7 11V7m10 4V7"/><path d="M7 16h.01M11 16h.01"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
+    <symbol id="i-gauge" viewBox="0 0 24 24"><path d="M3 15a9 9 0 1 1 18 0"/><path d="m12 15 4-5"/><circle cx="12" cy="15" r="1.5"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-network" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="6" rx="2"/><rect x="2" y="14" width="20" height="6" rx="2"/><path d="M6 7h.01M6 17h.01M10 7h8M10 17h8"/></symbol>
+    <symbol id="i-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M14 4l-4 16"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v12"/><path d="m7 11 5 5 5-5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></symbol>
+    <symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></symbol>
+  </svg>
+
+  <header>
+    <a class="header-brand" href="index.html"><span class="brand-mark"><svg class="icon"><use href="#i-router"/></svg></span><span class="brand-name">Kaliwarunet<small>MikroTik Script Generator</small></span></a>
+    <div class="header-actions"><span class="pill ok"><svg class="icon"><use href="#i-zap"/></svg> 100% di browser</span></div>
+  </header>
+
+  <div class="layout">
+    <nav aria-label="Navigasi generator">
+      <div class="nav-label">Generator</div>
+      <a href="index.html" data-page="index.html" data-tone="blue"><svg class="icon"><use href="#i-grid"/></svg><span>Dashboard</span></a>
+      <a href="pppoe.html" data-page="pppoe.html" data-tone="cyan"><svg class="icon"><use href="#i-users"/></svg><span>PPPoE Secret</span></a>
+      <a href="hotspot.html" data-page="hotspot.html" data-tone="purple"><svg class="icon"><use href="#i-lock"/></svg><span>Hotspot User</span></a>
+      <a href="queue.html" data-page="queue.html" data-tone="amber"><svg class="icon"><use href="#i-gauge"/></svg><span>Simple Queue</span></a>
+      <a href="firewall.html" data-page="firewall.html" data-tone="rose"><svg class="icon"><use href="#i-shield"/></svg><span>Firewall &amp; NAT</span></a>
+      <a href="vlan.html" data-page="vlan.html" data-tone="indigo"><svg class="icon"><use href="#i-network"/></svg><span>VLAN &amp; DHCP</span></a>
+      <a href="backup.html" data-page="backup.html" data-tone="green"><svg class="icon"><use href="#i-database"/></svg><span>Backup &amp; Monitor</span></a>
+      <div class="nav-label">Utilitas lain</div>
+      <a href="burst_limit_calculator.html" data-tone="cyan"><svg class="icon"><use href="#i-gauge"/></svg><span>Burst Limit Calculator</span></a>
+      <a href="pcc.html" data-tone="blue"><svg class="icon"><use href="#i-network"/></svg><span>Load Balance PCC</span></a>
+      <a href="static_routing.html" data-tone="purple"><svg class="icon"><use href="#i-code"/></svg><span>Static Routing</span></a>
+      <a href="static_routing_games.html" data-tone="amber"><svg class="icon"><use href="#i-shield"/></svg><span>Routing Games</span></a>
+      <div class="nav-foot">RouterOS v6 / v7 · Generator lokal</div>
+    </nav>
+
+    <main>
+      <div class="page-title row-between">
+        <div><span class="eyebrow">Keamanan jaringan</span><h2><svg class="icon"><use href="#i-shield"/></svg> Firewall &amp; NAT</h2><p class="muted">Aturan dasar NAT, filter, dan blokir domain untuk router ISP.</p></div>
+        <span class="pill blue">/ip firewall</span>
+      </div>
+
+      <div class="workspace">
+        <section class="card">
+          <div class="panel-head"><h3>Parameter aturan</h3><p class="muted">Centang aturan yang ingin dibuat.</p></div>
+          <div class="form-grid">
+            <label><span>Interface WAN</span><input id="wan" value="ether1" placeholder="ether1" /></label>
+            <label><span>Interface list LAN</span><input id="lan" value="LAN" placeholder="LAN" /></label>
+            <label class="full check"><input id="masquerade" type="checkbox" checked /><span>Masquerade keluar WAN (srcnat)</span></label>
+            <label class="full check"><input id="established" type="checkbox" checked /><span>Terima koneksi established &amp; related</span></label>
+            <label class="full check"><input id="invalid" type="checkbox" checked /><span>Drop koneksi invalid</span></label>
+            <label class="full check"><input id="dropWan" type="checkbox" checked /><span>Drop akses masuk dari WAN ke router</span></label>
+            <label class="full check"><input id="ping" type="checkbox" /><span>Izinkan ping (ICMP) dari WAN</span></label>
+            <label class="full"><span>Port WAN yang diizinkan (opsional)</span><input id="ports" placeholder="80,443,1723" /><small>Dipisah koma. Akan dibuat aturan accept TCP before drop.</small></label>
+            <label class="full"><span>Blokir domain (opsional)</span><textarea id="domains" placeholder="youtube.com&#10;tiktok.com"></textarea><small>Satu domain per baris. Dibuat sebagai DNS static ke 0.0.0.0.</small></label>
+          </div>
+          <div class="form-actions">
+            <button id="generate"><svg class="icon"><use href="#i-code"/></svg> Generate script</button>
+            <button id="reset" class="ghost">Reset</button>
+          </div>
+          <p id="error" class="error"></p>
+        </section>
+
+        <section class="card output-card">
+          <div class="codebar"><h3>Pratinjau script</h3><span class="badge" id="line-count">0 baris</span></div>
+          <pre class="code" id="script-out"># Isi parameter lalu klik "Generate script".</pre>
+          <div class="output-meta">
+            <button class="ghost small" onclick="copyCode()"><svg class="icon"><use href="#i-copy"/></svg> Salin</button>
+            <button class="ghost small" onclick="downloadCode('firewall-nat.rsc')"><svg class="icon"><use href="#i-download"/></svg> Unduh .rsc</button>
+            <button class="ghost small" onclick="clearCode()">Kosongkan</button>
+            <span class="badge">Siap untuk /import</span>
+          </div>
+          <p class="note">Perhatikan urutan rule. Aturan drop WAN ditempatkan paling bawah agar aturan accept di atasnya tetap berfungsi. Pastikan Anda tidak mengunci akses ke router sendiri.</p>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <footer>© 2026 kaliwaru.net · <a href="index.html">MikroTik Script Generator</a></footer>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+  <script>
+    (function () {
+      var $ = function (id) { return document.getElementById(id); };
+      var err = $("error");
+      var ids = ["wan","lan","masquerade","established","invalid","dropWan","ping","ports","domains"];
+      var defaults = {};
+      ids.forEach(function (id) {
+        var el = $(id);
+        defaults[id] = el.type === "checkbox" ? el.checked : el.value;
+      });
+      function q(value) { return '"' + String(value).replace(/"/g, '\\"') + '"'; }
+
+      $("generate").addEventListener("click", function () {
+        err.textContent = "";
+        var wan = $("wan").value.trim() || "ether1";
+        var lan = $("lan").value.trim() || "LAN";
+        var lines = [
+          "# Firewall & NAT — Kaliwarunet MikroTik Script Generator",
+          "# Dibuat: " + new Date().toLocaleString("id-ID"),
+          "# WAN: " + wan + " | LAN: " + lan,
+          ""
+        ];
+
+        if ($("masquerade").checked) {
+          lines.push("/ip firewall nat");
+          lines.push("add chain=srcnat out-interface=" + q(wan) + " action=masquerade comment=" + q("Masquerade WAN"));
+          lines.push("");
+        }
+
+        lines.push("/ip firewall filter");
+        if ($("established").checked) {
+          lines.push("add chain=input connection-state=established,related action=accept comment=" + q("Accept established,related"));
+          lines.push("add chain=forward connection-state=established,related action=accept comment=" + q("Accept forward established,related"));
+        }
+        if ($("invalid").checked) {
+          lines.push("add chain=input connection-state=invalid action=drop comment=" + q("Drop invalid input"));
+          lines.push("add chain=forward connection-state=invalid action=drop comment=" + q("Drop invalid forward"));
+        }
+        lines.push("add chain=input in-interface-list=" + q(lan) + " action=accept comment=" + q("Allow LAN to router"));
+        if ($("ping").checked) {
+          lines.push("add chain=input in-interface=" + q(wan) + " protocol=icmp action=accept comment=" + q("Allow ICMP from WAN"));
+        }
+        var ports = $("ports").value.split(/[,\s]+/).filter(Boolean);
+        ports.forEach(function (port) {
+          if (!/^\d{1,5}$/.test(port) || +port < 1 || +port > 65535) {
+            err.textContent = "Port tidak valid: " + port;
+          } else {
+            lines.push("add chain=input in-interface=" + q(wan) + " protocol=tcp dst-port=" + port + " action=accept comment=" + q("Allow TCP " + port + " from WAN"));
+          }
+        });
+        if (err.textContent) return;
+        if ($("dropWan").checked) {
+          lines.push("add chain=input in-interface=" + q(wan) + " action=drop comment=" + q("Drop all from WAN"));
+        }
+        if (lines[lines.length - 1] === "/ip firewall filter") lines.pop();
+
+        var domains = $("domains").value.split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean);
+        if (domains.length) {
+          lines.push("", "/ip dns static");
+          domains.forEach(function (domain) {
+            lines.push("add name=" + q(domain) + " address=0.0.0.0 comment=" + q("Blokir " + domain));
+          });
+        }
+
+        setCode(lines.join("\n"));
+        toast("Aturan firewall siap disalin.");
+      });
+
+      $("reset").addEventListener("click", function () {
+        ids.forEach(function (id) {
+          var el = $(id);
+          if (el.type === "checkbox") el.checked = defaults[id]; else el.value = defaults[id];
+        });
+        clearCode();
+        err.textContent = "";
+      });
+    })();
+  </script>
+</body>
+</html>

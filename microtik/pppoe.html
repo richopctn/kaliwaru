@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PPPoE Secret — Kaliwarunet MikroTik Script Generator</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+    <symbol id="i-router" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="9" rx="2"/><path d="M7 11V7m10 4V7"/><path d="M7 16h.01M11 16h.01"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
+    <symbol id="i-gauge" viewBox="0 0 24 24"><path d="M3 15a9 9 0 1 1 18 0"/><path d="m12 15 4-5"/><circle cx="12" cy="15" r="1.5"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-network" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="6" rx="2"/><rect x="2" y="14" width="20" height="6" rx="2"/><path d="M6 7h.01M6 17h.01M10 7h8M10 17h8"/></symbol>
+    <symbol id="i-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M14 4l-4 16"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v12"/><path d="m7 11 5 5 5-5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></symbol>
+    <symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></symbol>
+  </svg>
+
+  <header>
+    <a class="header-brand" href="index.html"><span class="brand-mark"><svg class="icon"><use href="#i-router"/></svg></span><span class="brand-name">Kaliwarunet<small>MikroTik Script Generator</small></span></a>
+    <div class="header-actions"><span class="pill ok"><svg class="icon"><use href="#i-zap"/></svg> 100% di browser</span></div>
+  </header>
+
+  <div class="layout">
+    <nav aria-label="Navigasi generator">
+      <div class="nav-label">Generator</div>
+      <a href="index.html" data-page="index.html" data-tone="blue"><svg class="icon"><use href="#i-grid"/></svg><span>Dashboard</span></a>
+      <a href="pppoe.html" data-page="pppoe.html" data-tone="cyan"><svg class="icon"><use href="#i-users"/></svg><span>PPPoE Secret</span></a>
+      <a href="hotspot.html" data-page="hotspot.html" data-tone="purple"><svg class="icon"><use href="#i-lock"/></svg><span>Hotspot User</span></a>
+      <a href="queue.html" data-page="queue.html" data-tone="amber"><svg class="icon"><use href="#i-gauge"/></svg><span>Simple Queue</span></a>
+      <a href="firewall.html" data-page="firewall.html" data-tone="rose"><svg class="icon"><use href="#i-shield"/></svg><span>Firewall &amp; NAT</span></a>
+      <a href="vlan.html" data-page="vlan.html" data-tone="indigo"><svg class="icon"><use href="#i-network"/></svg><span>VLAN &amp; DHCP</span></a>
+      <a href="backup.html" data-page="backup.html" data-tone="green"><svg class="icon"><use href="#i-database"/></svg><span>Backup &amp; Monitor</span></a>
+      <div class="nav-label">Utilitas lain</div>
+      <a href="burst_limit_calculator.html" data-tone="cyan"><svg class="icon"><use href="#i-gauge"/></svg><span>Burst Limit Calculator</span></a>
+      <a href="pcc.html" data-tone="blue"><svg class="icon"><use href="#i-network"/></svg><span>Load Balance PCC</span></a>
+      <a href="static_routing.html" data-tone="purple"><svg class="icon"><use href="#i-code"/></svg><span>Static Routing</span></a>
+      <a href="static_routing_games.html" data-tone="amber"><svg class="icon"><use href="#i-shield"/></svg><span>Routing Games</span></a>
+      <div class="nav-foot">RouterOS v6 / v7 · Generator lokal</div>
+    </nav>
+
+    <main>
+      <div class="page-title row-between">
+        <div><span class="eyebrow">Provisioning pelanggan</span><h2><svg class="icon"><use href="#i-users"/></svg> PPPoE Secret</h2><p class="muted">Buat banyak akun PPPoE sekaligus dengan nomor urut dan alamat IP berurutan.</p></div>
+        <span class="pill blue">/ppp secret</span>
+      </div>
+
+      <div class="workspace">
+        <section class="card">
+          <div class="panel-head"><h3>Parameter akun</h3><p class="muted">Isi lalu klik Generate script.</p></div>
+          <div class="form-grid">
+            <label><span>Prefix username</span><input id="prefix" value="kali" placeholder="kali" /><small>Username menjadi prefix + nomor urut.</small></label>
+            <label><span>Nomor awal</span><input id="start" type="number" min="0" max="99999" value="1" /></label>
+            <label><span>Jumlah akun</span><input id="total" type="number" min="1" max="500" value="10" /><small>Maksimal 500 akun per script.</small></label>
+            <label><span>Password</span><input id="password" value="kaliwaru" placeholder="kaliwaru" /></label>
+            <label class="full"><span>Mode password</span>
+              <select id="passMode">
+                <option value="same">Sama untuk semua (kolom Password)</option>
+                <option value="username">Sama dengan username</option>
+                <option value="prefix">Prefix + nomor urut</option>
+              </select>
+            </label>
+            <label><span>Profil PPPoE</span><input id="profile" value="pppoe-profile" /></label>
+            <label><span>Service</span><input id="service" value="pppoe" /></label>
+            <label><span>Local address</span><input id="local" value="10.10.0.1" /></label>
+            <label><span>Remote address awal</span><input id="remote" value="10.10.0.2" /></label>
+            <label class="full"><span>Komentar (opsional)</span><input id="comment" value="Pelanggan {n}" placeholder="Pelanggan {n}" /><small>Gunakan <code>{n}</code> sebagai nomor urut dan <code>{user}</code> sebagai username.</small></label>
+          </div>
+          <div class="form-actions">
+            <button id="generate"><svg class="icon"><use href="#i-code"/></svg> Generate script</button>
+            <button id="reset" class="ghost">Reset</button>
+          </div>
+          <p id="error" class="error"></p>
+        </section>
+
+        <section class="card output-card">
+          <div class="codebar"><h3>Pratinjau script</h3><span class="badge" id="line-count">0 baris</span></div>
+          <pre class="code" id="script-out"># Isi parameter lalu klik "Generate script".</pre>
+          <div class="output-meta">
+            <button class="ghost small" onclick="copyCode()"><svg class="icon"><use href="#i-copy"/></svg> Salin</button>
+            <button class="ghost small" onclick="downloadCode('pppoe-secret.rsc')"><svg class="icon"><use href="#i-download"/></svg> Unduh .rsc</button>
+            <button class="ghost small" onclick="clearCode()">Kosongkan</button>
+            <span class="badge">Siap untuk /import</span>
+          </div>
+          <p class="note">Script hanya membuat akun. Pastikan profil PPPoE, IP pool, dan secret sudah sesuai sebelum di-import.</p>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <footer>© 2026 kaliwaru.net · <a href="index.html">MikroTik Script Generator</a></footer>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+  <script>
+    (function () {
+      var $ = function (id) { return document.getElementById(id); };
+      var err = $("error");
+      var defaults = {};
+
+      ["prefix","start","total","password","passMode","profile","service","local","remote","comment"].forEach(function (id) {
+        defaults[id] = $(id).value;
+      });
+
+      function q(value) { return '"' + String(value).replace(/"/g, '\\"') + '"'; }
+
+      function nextIp(ip, step) {
+        var parts = String(ip).split(".").map(Number);
+        if (parts.length !== 4 || parts.some(function (n) { return !isFinite(n) || n < 0 || n > 255; })) return null;
+        var value = ((parts[0] * 256 + parts[1]) * 256 + parts[2]) * 256 + parts[3] + step;
+        if (value > 4294967295) return null;
+        return [value >>> 24, (value >>> 16) & 255, (value >>> 8) & 255, value & 255].join(".");
+      }
+
+      $("generate").addEventListener("click", function () {
+        err.textContent = "";
+        var prefix = $("prefix").value.trim() || "user";
+        var start = parseInt($("start").value, 10);
+        var total = parseInt($("total").value, 10);
+        if (!isFinite(start) || start < 0) return err.textContent = "Nomor awal tidak valid.";
+        if (!isFinite(total) || total < 1 || total > 500) return err.textContent = "Jumlah akun harus 1 - 500.";
+
+        var lines = [
+          "# PPPoE secret — Kaliwarunet MikroTik Script Generator",
+          "# Dibuat: " + new Date().toLocaleString("id-ID"),
+          "# Jumlah akun: " + total,
+          "",
+          "/ppp secret"
+        ];
+
+        for (var i = 0; i < total; i++) {
+          var n = start + i;
+          var user = prefix + n;
+          var mode = $("passMode").value;
+          var pass = mode === "username" ? user : mode === "prefix" ? prefix + n : $("password").value;
+          var remote = nextIp($("remote").value.trim(), i);
+          if (!remote) return err.textContent = "Remote address tidak valid atau melebihi rentang IP.";
+          var comment = $("comment").value.trim().replace(/\{n\}/g, n).replace(/\{user\}/g, user);
+          var row = "add name=" + q(user) + " password=" + q(pass) +
+            " service=" + q($("service").value.trim() || "pppoe") +
+            " profile=" + q($("profile").value.trim() || "pppoe-profile") +
+            " local-address=" + $("local").value.trim() +
+            " remote-address=" + remote;
+          if (comment) row += " comment=" + q(comment);
+          lines.push(row);
+        }
+
+        setCode(lines.join("\n"));
+        toast(total + " akun PPPoE siap disalin.");
+      });
+
+      $("reset").addEventListener("click", function () {
+        Object.keys(defaults).forEach(function (id) { $(id).value = defaults[id]; });
+        clearCode();
+        err.textContent = "";
+      });
+    })();
+  </script>
+</body>
+</html>
