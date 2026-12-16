@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>MikroTik Routing to VPN Generator - KALIWARU.NET</title>
-  <meta name="description" content="MikroTik Routing to VPN Script Generator: arahkan game, WhatsApp, Speedtest, atau semua trafik ke VPN. Pilihan RouterOS v6 dan v7 - KALIWARU.NET">
-  <meta name="keywords" content="Routing to VPN, VPN routing, games ke VPN, WhatsApp ke VPN, speedtest ke VPN, all traffic ke VPN, MikroTik, RouterOS, Winbox, Terminal, RSC, PBR">
+  <meta name="description" content="MikroTik Routing to VPN Script Generator: arahkan trafik layanan seperti YouTube, TikTok, WhatsApp, dan Speedtest ke VPN. Pilihan RouterOS v6 dan v7 - KALIWARU.NET">
+  <meta name="keywords" content="Routing to VPN, VPN routing, YouTube ke VPN, WhatsApp ke VPN, speedtest ke VPN, MikroTik, RouterOS, Winbox, Terminal, RSC, PBR">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -90,7 +90,7 @@
 
     <main>
       <div class="page-title row-between">
-        <div><span class="eyebrow">Policy-based routing</span><h2><svg class="icon"><use href="#i-vpn"/></svg> Routing to VPN</h2><p class="muted">Arahkan trafik game, WhatsApp, Speedtest, atau semua trafik melewati VPN (WireGuard/OpenVPN/PPTP/L2TP/SSTP) — RouterOS v6 / v7.</p></div>
+        <div><span class="eyebrow">Policy-based routing</span><h2><svg class="icon"><use href="#i-vpn"/></svg> Routing to VPN</h2><p class="muted">Arahkan trafik layanan seperti YouTube, TikTok, WhatsApp, dan Speedtest melewati VPN (WireGuard/OpenVPN/PPTP/L2TP/SSTP) — RouterOS v6 / v7.</p></div>
         <span class="pill blue">/ip firewall mangle</span>
       </div>
 
@@ -101,12 +101,8 @@
 
         <div class="service-row">
           <label>
-            <span>Target Trafik ke VPN — pilih lalu klik Tambah, bisa pilih lebih dari satu</span>
+            <span>Layanan — pilih lalu klik Tambah, bisa pilih lebih dari satu</span>
             <select id="service-picker">
-              <optgroup label="Target Khusus">
-                <option value="__games">Games (address list List-IP-Games)</option>
-                <option value="__all">Semua Trafik (seluruh LAN ke VPN)</option>
-              </optgroup>
               <optgroup label="Streaming">
                 <option value="Youtube">Youtube</option>
                 <option value="Tiktok">Tiktok</option>
@@ -183,7 +179,7 @@
 
       <section class="card">
         <div class="step-head">
-          <div class="step-title"><svg class="icon"><use href="#i-download"/></svg> STEP 1 — Download Address List (bila perlu)</div>
+          <div class="step-title"><svg class="icon"><use href="#i-download"/></svg> STEP 1 — Download Address List Layanan</div>
           <button type="button" class="btn-mini" onclick="copyStep('step1-output', 'STEP 1')"><svg class="icon"><use href="#i-copy"/></svg> Copy STEP 1</button>
         </div>
         <div id="step1-output" class="terminal-box"></div>
@@ -195,7 +191,7 @@
           <button type="button" class="btn-mini" onclick="copyStep('step2-output', 'STEP 2')"><svg class="icon"><use href="#i-copy"/></svg> Copy STEP 2</button>
         </div>
         <div id="step2-output" class="terminal-box"></div>
-        <p class="note">Catatan: jalankan STEP 1 lebih dulu untuk mengunduh address list layanan (WhatsApp, Speedtest, YouTube, dst.). Address list game memakai <b>List-IP-Games</b> dari halaman Routing Games. Uji di router lab sebelum dipakai produksi.</p>
+        <p class="note">Catatan: jalankan STEP 1 lebih dulu untuk mengunduh address list layanan (WhatsApp, Speedtest, YouTube, dst.). Uji di router lab sebelum dipakai produksi.</p>
       </section>
     </main>
   </div>
@@ -210,12 +206,6 @@
     } catch (err) {
       // Fallback tahun statis tetap tersedia di HTML
     }
-
-    // Target khusus di luar daftar layanan (value pada select)
-    const SPECIAL_TARGETS = {
-      "__games": { list: "List-IP-Games", label: "Games", fetch: false },
-      "__all": { list: "", label: "Semua Trafik", fetch: false }
-    };
 
     const RSC_BASE = "https://raw.githubusercontent.com/buananetpbun/buananetpbun.github.io/main/mikrotik/mikrotik-routeros-rsc/";
 
@@ -251,8 +241,7 @@
         showCopyStatus("Layanan tersebut sudah ditambahkan.");
         return;
       }
-      const special = SPECIAL_TARGETS[value];
-      const label = special ? special.label : picker.options[picker.selectedIndex].text;
+      const label = picker.options[picker.selectedIndex].text;
       selectedServices.push({ value: value, label: label });
       renderServiceChips();
       generateVpnScript();
@@ -287,29 +276,18 @@
         const gateway = gwRaw !== "" ? gwRaw : "x.x.x.x";
         const mark = markRaw !== "" ? markRaw : "To-VPN";
 
-        // Susun target dari daftar terpilih, buang duplikat address list
+        // Susun target dari daftar layanan terpilih (address list: Mikrotik-<nama>)
         const targets = selectedServices.map(function (svc) {
-          const special = SPECIAL_TARGETS[svc.value];
-          if (special) {
-            return { list: special.list, label: special.label, fetch: special.fetch };
-          }
-          return { list: "Mikrotik-" + svc.value, label: svc.label, fetch: true };
-        });
-        const seenLists = {};
-        const uniqTargets = targets.filter(function (t) {
-          const key = t.list || "__all";
-          if (seenLists[key]) return false;
-          seenLists[key] = true;
-          return true;
+          return { list: "Mikrotik-" + svc.value, label: svc.label };
         });
 
         const errorEl = document.getElementById("target-error");
-        if (uniqTargets.length === 0) {
+        if (targets.length === 0) {
           errorEl.textContent = userInteracted
-            ? "Pilih minimal satu target trafik dari daftar, lalu klik Tambah Layanan."
+            ? "Pilih minimal satu layanan dari daftar, lalu klik Tambah Layanan."
             : "";
           const neutral = '<span style="color:#94a3b8">## ' +
-            (userInteracted ? "Belum ada target dipilih." : "Pilih target trafik di daftar lalu klik Tambah Layanan.") +
+            (userInteracted ? "Belum ada layanan dipilih." : "Pilih layanan di daftar lalu klik Tambah Layanan.") +
             '</span>';
           document.getElementById("step1-output").innerHTML = neutral;
           document.getElementById("step2-output").innerHTML = neutral;
@@ -317,20 +295,13 @@
         }
         errorEl.textContent = "";
 
-        /* ---------- STEP 1: unduh address list yang dibutuhkan ---------- */
-        const needFetch = uniqTargets.filter(function (t) { return t.fetch; });
+        /* ---------- STEP 1: unduh address list layanan terpilih ---------- */
         const step1 = [];
-
-        if (needFetch.length === 0) {
-          step1.push('<span class="t-hint">## STEP 1 - Tidak perlu unduh address list tambahan</span>');
-          step1.push('<span class="t-warn">## Games memakai List-IP-Games (halaman Routing Games), Semua Trafik tanpa address list.</span>');
-        } else {
-          step1.push('<span class="t-hint">## STEP 1 - Copy Paste to Terminal (unduh address list)</span>');
-          needFetch.forEach(function (t) {
-            const file = t.list + ".rsc";
-            step1.push('/file remove "' + esc(file) + '"<br>/tool fetch url="' + esc(RSC_BASE + file) + '" dst-path="' + esc(file) + '"<br>/import file-name="' + esc(file) + '"<br>/file remove "' + esc(file) + '"');
-          });
-        }
+        step1.push('<span class="t-hint">## STEP 1 - Copy Paste to Terminal (unduh address list)</span>');
+        targets.forEach(function (t) {
+          const file = t.list + ".rsc";
+          step1.push('/file remove "' + esc(file) + '"<br>/tool fetch url="' + esc(RSC_BASE + file) + '" dst-path="' + esc(file) + '"<br>/import file-name="' + esc(file) + '"<br>/file remove "' + esc(file) + '"');
+        });
         document.getElementById("step1-output").innerHTML = step1.join("<br>");
 
         /* ---------- STEP 2: LOCAL-IP + mangle + route ---------- */
@@ -342,11 +313,17 @@
         step2.push("/ip firewall address-list add address=172.16.0.0/12 list=<span class=\"t-val\">LOCAL-IP</span> comment=\"LOCAL IP - kaliwarunet.my.id\"");
         step2.push("/ip firewall address-list add address=10.0.0.0/8 list=<span class=\"t-val\">LOCAL-IP</span> comment=\"LOCAL IP - kaliwarunet.my.id\"");
 
+        // RouterOS v7: buat routing table lebih dulu sebelum rule mangle
+        if (ros === "ros7") {
+          step2.push("");
+          step2.push(':if ([:len [/routing table find name="' + esc(mark) + '"]] = 0) do={ /routing table add name="<span class="t-val">' + esc(mark) + '</span>" fib comment="Route to VPN - kaliwarunet.my.id" }');
+        }
+
         // Hapus rule lama dengan comment sama agar aman dijalankan berulang
         step2.push("/ip firewall mangle rem [find comment~\"kaliwarunet.my.id\" and comment~\"to VPN\"]");
 
         // Mangle per target: tandai prerouting dari LAN ke address list target
-        uniqTargets.forEach(function (target) {
+        targets.forEach(function (target) {
           const dstPart = target.list !== ""
             ? ' dst-address-list="' + esc(target.list) + '"'
             : "";
@@ -364,9 +341,9 @@
           (gateway.includes(":") && /^[0-9a-fA-F:]+$/.test(gateway));
         const checkPart = isIpGateway ? "check-gateway=ping " : "";
 
+        step2.push('/ip route remove [find comment="Route to VPN - kaliwarunet.my.id"]');
         step2.push("");
         if (ros === "ros7") {
-          step2.push('/routing table add name="<span class="t-val">' + esc(mark) + '</span>" fib comment="Route to VPN - kaliwarunet.my.id"');
           step2.push('/ip route add ' + checkPart + 'distance=1 gateway="<span class="t-val">' + esc(gateway) + '</span>" routing-table="<span class="t-val">' + esc(mark) + '</span>" comment="Route to VPN - kaliwarunet.my.id"');
         } else {
           step2.push('/ip route add ' + checkPart + 'distance=1 gateway="<span class="t-val">' + esc(gateway) + '</span>" routing-mark="<span class="t-val">' + esc(mark) + '</span>" comment="Route to VPN - kaliwarunet.my.id"');
