@@ -33,5 +33,6 @@ Generator script RouterOS berbasis HTML statis. Seluruh proses berjalan di brows
 - Jangan membagikan file hasil generator yang berisi token Telegram atau password backup.
 - Kompatibel dengan RouterOS v6 dan v7. Perintah tertentu (misalnya `in-interface-list`) memerlukan v6.42+.
 - PCC tidak kompatibel dengan HotSpot karena HotSpot memakai main routing table.
+- Script PCC membuat address list `LOCAL-IP` (10/8, 172.16/12, 192.168/16) untuk mengecualikan trafik lokal; tambahkan subnet LAN lain bila memakai IP publik.
 
 © 2026 kaliwaru.net · Sumber kanonik: https://github.com/richopctn/kaliwaru

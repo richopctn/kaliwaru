@@ -241,7 +241,7 @@
           <span class="copy-hint">Copy-Paste to Terminal.</span>
           <span id="copy-status" class="copy-status">Script berhasil disalin!</span>
         </div>
-        <p class="note">Catatan: PCC tidak kompatibel dengan HotSpot. Script ini juga menyesuaikan aturan fasttrack bawaan agar koneksi bertanda PCC tidak melewati tabel utama. Uji di router lab sebelum dipakai produksi.</p>
+        <p class="note">Catatan: PCC tidak kompatibel dengan HotSpot. Script ini menyesuaikan aturan fasttrack bawaan dan memakai daftar <code>LOCAL-IP</code> (10/8, 172.16/12, 192.168/16) agar trafik lokal tidak ikut di-load balance. Tambahkan subnet LAN Anda ke daftar itu bila memakai IP publik. Uji di router lab sebelum dipakai produksi.</p>
         </section>
       </div>
 
@@ -373,13 +373,14 @@
       }
 
       // Parameter filter target lokal pada mangle prerouting
+      // LOCAL-IP selalu dipakai agar trafik antar jaringan lokal tidak ikut ter-load balance.
       let localMatcher = '';
       if (localTarget === 'address-list') {
-        localMatcher = 'dst-address-list=!LOCAL-IP src-address-list=LOCAL-IP';
+        localMatcher = 'src-address-list=LOCAL-IP dst-address-type=!local dst-address-list=!LOCAL-IP';
       } else if (localTarget === 'in-interface') {
-        localMatcher = 'in-interface="' + ifaceTargetVal + '" dst-address-type=!local';
+        localMatcher = 'in-interface="' + ifaceTargetVal + '" dst-address-type=!local dst-address-list=!LOCAL-IP';
       } else {
-        localMatcher = 'in-interface-list="' + ifaceTargetVal + '" dst-address-type=!local';
+        localMatcher = 'in-interface-list="' + ifaceTargetVal + '" dst-address-type=!local dst-address-list=!LOCAL-IP';
       }
 
       const checkGwParam = checkGw !== 'none' ? ' check-gateway=' + checkGw : '';
@@ -393,13 +394,11 @@
       lines.push({ type: 'banner', text: '# Config: ' + wanCount + ' WAN | ' + (rosVersion === 'ros7' ? 'RouterOS v7' : 'RouterOS v6') + ' | ' + classifier });
       lines.push({ type: 'banner', text: '##############################################################' });
 
-      // 1. Address List (jika menggunakan IP Address List)
-      if (localTarget === 'address-list') {
-        lines.push({ type: 'sec', text: '/ip firewall address-list' });
-        lines.push({ type: 'cmd', text: 'add list=LOCAL-IP address=10.0.0.0/8 comment="' + COMMENT_TAG + '"' });
-        lines.push({ type: 'cmd', text: 'add list=LOCAL-IP address=172.16.0.0/12 comment="' + COMMENT_TAG + '"' });
-        lines.push({ type: 'cmd', text: 'add list=LOCAL-IP address=192.168.0.0/16 comment="' + COMMENT_TAG + '"' });
-      }
+      // 1. Address List LOCAL-IP dipakai untuk bypass trafik lokal pada semua mode
+      lines.push({ type: 'sec', text: '/ip firewall address-list' });
+      lines.push({ type: 'cmd', text: 'add list=LOCAL-IP address=10.0.0.0/8 comment="' + COMMENT_TAG + '"' });
+      lines.push({ type: 'cmd', text: 'add list=LOCAL-IP address=172.16.0.0/12 comment="' + COMMENT_TAG + '"' });
+      lines.push({ type: 'cmd', text: 'add list=LOCAL-IP address=192.168.0.0/16 comment="' + COMMENT_TAG + '"' });
 
       // 2. NAT Masquerade untuk tiap WAN
       lines.push({ type: 'sec', text: '/ip firewall nat' });
@@ -449,13 +448,11 @@
       // 5. IP Firewall Mangle (Input, Output, PCC Prerouting, Mark Routing)
       lines.push({ type: 'sec', text: '/ip firewall mangle' });
 
-      if (localTarget === 'address-list') {
-        lines.push({ type: 'note', text: '# Bypass trafik antar jaringan lokal' });
-        lines.push({
-          type: 'cmd',
-          text: 'add action=accept chain=prerouting dst-address-list=LOCAL-IP src-address-list=LOCAL-IP comment="' + COMMENT_TAG + '"'
-        });
-      }
+      lines.push({ type: 'note', text: '# Bypass trafik antar jaringan lokal' });
+      lines.push({
+        type: 'cmd',
+        text: 'add action=accept chain=prerouting dst-address-list=LOCAL-IP comment="' + COMMENT_TAG + '"'
+      });
 
       lines.push({ type: 'note', text: '# Tandai koneksi masuk dari masing-masing WAN (Input)' });
       wans.forEach((w) => {
