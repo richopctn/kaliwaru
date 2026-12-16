@@ -1,0 +1,1183 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MikroTik Static Routing Games Script Generator - KALIWARU.NET</title>
+  <meta name="description" content="MikroTik Static Routing Games Script Generator untuk RouterOS v6 dan v7 by KALIWARU.NET (kaliwarunet.my.id)">
+  <meta name="keywords" content="mikrotik, static routing games, pisah trafik game, routeros v6, routeros v7, kaliwarunet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    /* ==========================================================================
+       KALIWARU.NET - Static Routing Games Script Generator
+       Theme: Crisp Blue & White (#0284c7 / #0369a1 / #f8fafc / #ffffff)
+       ========================================================================== */
+    :root {
+      --primary: #0284c7;
+      --primary-dark: #0369a1;
+      --primary-light: #e0f2fe;
+      --primary-soft: #f0f9ff;
+      --bg-page: #f1f5f9;
+      --bg-card: #ffffff;
+      --border-color: #cbd5e1;
+      --border-subtle: #e2e8f0;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --text-light: #64748b;
+      --success: #059669;
+      --radius-md: 8px;
+      --radius-lg: 12px;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.08);
+      --shadow-md: 0 4px 12px rgba(2, 132, 199, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 14px;
+      color: var(--text-main);
+      background-color: var(--bg-page);
+      background-image: radial-gradient(#cbd5e1 0.75px, transparent 0.75px);
+      background-size: 20px 20px;
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    a {
+      color: var(--primary);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    a:hover {
+      color: var(--primary-dark);
+      text-decoration: underline;
+    }
+
+    #wrap {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 16px 12px 32px;
+    }
+
+    /* Top Navigation Bar */
+    .mymenu {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 10px 16px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none !important;
+    }
+
+    .brand-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 16px;
+      box-shadow: 0 2px 6px rgba(2, 132, 199, 0.3);
+      flex-shrink: 0;
+    }
+
+    .brand-text {
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text-main);
+    }
+
+    .brand-text span {
+      color: var(--primary);
+    }
+
+    .brand-sub {
+      display: block;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-light);
+      margin-top: -2px;
+    }
+
+    .mymenu ul {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .mymenu ul li a {
+      display: inline-block;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-light);
+      border-radius: 6px;
+      transition: all 0.2s ease;
+    }
+
+    .mymenu ul li a:hover {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+      text-decoration: none;
+    }
+
+    /* Header Banner */
+    .header {
+      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+      color: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 16px 20px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .header h1 {
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      color: #ffffff;
+    }
+
+    .header h1 span {
+      color: #bae6fd;
+    }
+
+    .header-tag {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    /* Main Two-Column Layout */
+    .main-wrap {
+      display: flex;
+      align-items: stretch;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+    }
+
+    .sidebar {
+      width: 35%;
+      background-color: var(--primary-soft);
+      border-right: 1px solid var(--border-subtle);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .content {
+      width: 65%;
+      background: var(--bg-card);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    label.field-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--primary-dark);
+      margin-bottom: 5px;
+    }
+
+    input[type=text],
+    select {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      background-color: #ffffff;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 13.5px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    input[type=text]:focus,
+    select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15);
+    }
+
+    .game-filter-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 5px;
+    }
+
+    .quick-actions {
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+
+    .quick-actions button {
+      background: none;
+      border: none;
+      color: var(--primary);
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 0;
+      width: auto;
+      cursor: pointer;
+    }
+
+    .quick-actions button:hover {
+      color: var(--primary-dark);
+      background: none;
+      text-decoration: underline;
+    }
+
+    .list-game {
+      height: 365px;
+      background: #ffffff;
+      overflow-y: auto;
+      overflow-x: hidden;
+      width: 100%;
+      margin-top: 6px;
+      padding: 6px;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+    }
+
+    .list-game table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .list-game tr.cat-row td {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-weight: 700;
+      font-size: 11.5px;
+      letter-spacing: 0.04em;
+      padding: 5px 8px;
+      border-radius: 5px;
+    }
+
+    .list-game tr.game-row td {
+      padding: 3px 6px;
+      border-radius: 4px;
+    }
+
+    .list-game tr.game-row:hover td {
+      background-color: var(--primary-soft);
+    }
+
+    .list-game label {
+      display: inline-flex;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-main);
+      cursor: pointer;
+      width: 100%;
+      user-select: none;
+    }
+
+    .list-game input[type=checkbox] {
+      margin-right: 8px;
+      accent-color: var(--primary);
+      width: 15px;
+      height: 15px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 14px;
+      font-size: 13.5px;
+      font-weight: 700;
+      border-radius: var(--radius-md);
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: #ffffff;
+      flex: 1;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--primary-dark);
+    }
+
+    .btn-secondary {
+      background-color: #ffffff;
+      color: var(--text-muted);
+      border-color: var(--border-color);
+      flex: 1;
+    }
+
+    .btn-secondary:hover {
+      background-color: #e2e8f0;
+      color: var(--text-main);
+    }
+
+    /* Output Area */
+    .output-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .output-title {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--primary-dark);
+    }
+
+    .selected-badge {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      border: 1px solid #bae6fd;
+    }
+
+    .list-output-content {
+      border-radius: var(--radius-md);
+      height: 520px;
+      background: #f8fafc;
+      overflow: auto;
+      width: 100%;
+      padding: 14px;
+      border: 1px solid var(--border-color);
+      white-space: nowrap;
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: #1e293b;
+    }
+
+    .script-banner {
+      color: var(--primary-dark);
+      font-weight: 600;
+    }
+
+    .script-note {
+      color: var(--success);
+      font-weight: 600;
+    }
+
+    .script-section {
+      color: #0f172a;
+      font-weight: 700;
+    }
+
+    .game-comment {
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .copy-bar {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .copy-hint {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .copy-status {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--success);
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      padding: 5px 10px;
+      border-radius: 6px;
+      display: none;
+    }
+
+    /* Footer & Remover Script */
+    .footer {
+      margin-top: 16px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      font-size: 13px;
+      color: var(--text-muted);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .remover-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .remover-title {
+      color: var(--primary-dark);
+      font-weight: 700;
+      font-size: 13px;
+    }
+
+    .btn-mini {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      border: 1px solid #bae6fd;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .btn-mini:hover {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .remover-box {
+      background: #f8fafc;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: #334155;
+      overflow-x: auto;
+      white-space: nowrap;
+      line-height: 1.6;
+    }
+
+    .copyright-bar {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      color: var(--text-light);
+    }
+
+    /* Responsive Breakpoints */
+    @media screen and (max-width: 768px) {
+      .main-wrap {
+        flex-direction: column;
+      }
+
+      .sidebar,
+      .content {
+        width: 100%;
+      }
+
+      .sidebar {
+        border-right: none;
+        border-bottom: 1px solid var(--border-subtle);
+      }
+
+      .list-game {
+        height: 250px;
+      }
+
+      .list-output-content {
+        height: 380px;
+      }
+
+      .header h1 {
+        font-size: 16.5px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="wrap">
+    <!-- Top Menu -->
+    <div id="mymenu" class="mymenu">
+      <a href="https://kaliwarunet.my.id" target="_blank" rel="noopener" class="brand-link">
+        <div class="brand-badge">K</div>
+        <div>
+          <div class="brand-text"><span>KALIWARU</span>.NET</div>
+          <span class="brand-sub">kaliwarunet.my.id &bull; MikroTik Network Tools</span>
+        </div>
+      </a>
+      <ul>
+        <li><a href="https://kaliwarunet.my.id" target="_blank" rel="noopener">HOME</a></li>
+        <li><a href="#mymenu" onclick="selectPopularGames(); return false;">POPULAR GAMES</a></li>
+        <li><a href="#remover-section">REMOVE SCRIPT</a></li>
+        <li><a href="#mymenu" onclick="resetAll(); return false;">RESET</a></li>
+      </ul>
+    </div>
+
+    <!-- Header -->
+    <div class="header">
+      <h1>MIKROTIK <span>STATIC ROUTING GAMES</span> SCRIPT GENERATOR</h1>
+      <span class="header-tag">RouterOS v6 &amp; v7 Ready</span>
+    </div>
+
+    <!-- Main Container -->
+    <div class="main-wrap">
+      <!-- Left Sidebar -->
+      <div id="sidebar_" class="sidebar">
+        <div class="form-group">
+          <label class="field-label" for="ros-list">RouterOS Version</label>
+          <select onchange="myFunction()" id="ros-list">
+            <option value="ros6">RouterOS v6.xx</option>
+            <option value="ros7">RouterOS v7.xx</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="field-label" for="ip-gateway-input">Gateway to WAN or ISP Game</label>
+          <input type="text" id="ip-gateway-input" oninput="myFunction()" placeholder="ex: 192.168.2.1 or pppoe-out">
+        </div>
+
+        <div class="form-group" style="margin-bottom:0;">
+          <div class="game-filter-header">
+            <label class="field-label" for="myInput" style="margin-bottom:0;">Select Mangle Games</label>
+            <div class="quick-actions">
+              <button type="button" onclick="toggleAllGames(true)">Pilih Semua</button> &bull;
+              <button type="button" onclick="toggleAllGames(false)">Hapus Pilih</button>
+            </div>
+          </div>
+          <input type="text" id="myInput" onkeyup="myFunctionGames()" placeholder="find Game..">
+
+          <div class="list-game">
+            <table id="myTable">
+              <!-- MOBILE GAMES -->
+              <tr class="cat-row">
+                <td>MOBILE GAMES</td>
+              </tr>
+              <tr class="game-row">
+                <td><label for="ArenaOfValor-Mobile"><input type="checkbox" id="ArenaOfValor-Mobile" onchange="myFunction()">Arena Of Valor (AOV) - Mobile</label></td>
+              </tr>
+              <tr class="game-row">
+                <td><label for="AmongUs-Mobile"><input type="checkbox" id="AmongUs-Mobile" onchange="myFunction()">Among Us - Mobile</label></td>
+              </tr>
+              <tr class="game-row">
+                <td><label for="BooyaCapsaSusun-Mobile"><input type="checkbox" id="BooyaCapsaSusun-Mobile" onchange="myFunction()">Booya Capsa Susun - Mobile</label></td>
+              </tr>
+              <tr class="game-row">
+                <td><label for="BooyaDominoQiuqiu-Mobile"><input type="checkbox" id="BooyaDominoQiuqiu-Mobile" onchange="myFunction()">Booya Domino Qiuqiu - Mobile</label></td>
+              </tr>
+              <tr class="game-row">
+                <td><label for="ClashOfClans-Mobile"><input type="checkbox" id="ClashOfClans-Mobile" onchange="myFunction()">Clash Of Clans (COC) - Mobile</label></td>
+              </tr>
+              <tr class="game-row">
+                <td><label for="ClashRoyale-Mobile"><input type="checkbox" id="ClashRoyale-Mobile" onchange="myFunction()">Clash Royale - Mobile</label></td>
+              </tr>
+              <tr class="game-row">
+                <td><label for="CODCallOfDuty-Mobile"><input type="checkbox" id="CODCallOfDuty-Mobile" onchange="myFunction()">Call of Duty (COD) - Mobile</label></td>
+              </tr>
+              <tr class="game-row">
+                <td><label for="DOTA2-Mobile"><input type="checkbox" id="DOTA2-Mobile" onchange="myFunction()">DOTA2 - Mobile</label></td>
+              </tr>
+              <tr class="game-row">
+                <td><label for="DominoQq-Mobile"><input type="checkbox" id="DominoQq-Mobile" onchange="myFunction()">Domino Qq - Mobile</label></td>
+              </tr>
+              <tr class="game-row">
+                <td><label for="DragonNest-Mobile"><input type="checkbox" id="DragonNest-Mobile" onchange="myFunction()">DragonNest (DN) - Mobile</label></td>
+              </tr>
+              <tr class="game-row">
+                <td><label for="DreamLeagueSoccer-Mobile"><input type="checkbox" id="DreamLeagueSoccer-Mobile" onchange="myFunction()">Dream League Soccer - Mobile</label></td>
+              </tr>
+              <tr class="game-row">
+                <td><label for="FIFAONLINE-Mobile"><input type="checkbox" id="FIFAONLINE-Mobile" onchange="myFunction()">Fifa Online - Mobile</label></td>
+              </tr>
+              <tr class="game-row">
+                <td><label for="FreeFire-Mobile"><input type="checkbox" id="FreeFire-Mobile" onchange="myFunction()">FreeFire (FF) - Mobile</label></td>
+              </tr>
+              <tr class="game-row">
+                <td><label for="GenshinImpact-Mobile"><input type="checkbox" id="GenshinImpact-Mobile" onchange="myFunction()">Genshin Impact - Mobile</label></td>
+              </tr>
+              <tr class="game-row">
+                <td><label for="HiggsDomino-Mobile"><input type="checkbox" id="HiggsDomino-Mobile" onchange="myFunction()">Higgs Domino Island - Mobile</label></td>
+              </tr>
+              <tr class="game-row">
+                <td><label for="LeagueofLegends-Mobile"><input type="checkbox" id="LeagueofLegends-Mobile" onchange="myFunction()">League of Legends (LOL) - Mobile</label></td>
+              </tr>
+              <tr class="game-row">
+                <td><label for="LastEmpireWarZ-Mobile"><input type="checkbox" id="LastEmpireWarZ-Mobile" onchange="myFunction()">Last Empire War Z - Mobile</label></td>
+              </tr>
+              <tr class="game-row">
+                <td><label for="LineLetsGetRich-Mobile"><input type="checkbox" id="LineLetsGetRich-Mobile" onchange="myFunction()">Line Lets Get Rich - Mobile</label></td>
+              </tr>
+              <tr class="game-row">
+                <td><label for="Minecraft-Mobile"><input type="checkbox" id="Minecraft-Mobile" onchange="myFunction()">Minecraft - Mobile</label></td>
+              </tr>
+              <tr class="game-row">
+                <td><label for="MobileLegends-Mobile"><input type="checkbox" id="MobileLegends-Mobile" onchange="myFunction()">Mobile Legends (ML) - Mobile</label></td>
+              </tr>
+              <tr class="game-row">
+                <td><label for="Mostly-Mobile"><input type="checkbox" id="Mostly-Mobile" onchange="myFunction()">Mostly - Mobile</label></td>
+              </tr>
+              <tr class="game-row">
+                <td><label for="NarutoLittleNinja-Mobile"><input type="checkbox" id="NarutoLittleNinja-Mobile" onchange="myFunction()">Naruto Little Ninja - Mobile</label></td>
+              </tr>
+              <tr class="game-row">
+                <td><label for="Netmarble-Mobile"><input type="checkbox" id="Netmarble-Mobile" onchange="myFunction()">Netmarble - Mobile</label></td>
+              </tr>
+              <tr class="game-row">
+                <td><label for="PointBlank-Mobile"><input type="checkbox" id="PointBlank-Mobile" onchange="myFunction()">PointBlank (PB) - Mobile</label></td>
+              </tr>
+              <tr class="game-row">
+                <td><label for="PUBG-Mobile"><input type="checkbox" id="PUBG-Mobile" onchange="myFunction()">PUBG - Mobile</label></td>
+              </tr>
+              <tr class="game-row">
+                <td><label for="Roblox-Mobile"><input type="checkbox" id="Roblox-Mobile" onchange="myFunction()">Roblox - Mobile</label></td>
+              </tr>
+              <tr class="game-row">
+                <td><label for="RpgToramOnline-Mobile"><input type="checkbox" id="RpgToramOnline-Mobile" onchange="myFunction()">Rpg Toram Online - Mobile</label></td>
+              </tr>
+              <tr class="game-row">
+                <td><label for="RulesOfSurvival-Mobile"><input type="checkbox" id="RulesOfSurvival-Mobile" onchange="myFunction()">RulesOfSurvival (ROS) - Mobile</label></td>
+              </tr>
+              <tr class="game-row">
+                <td><label for="ShinobiHeroes-Mobile"><input type="checkbox" id="ShinobiHeroes-Mobile" onchange="myFunction()">Shinobi Heroes - Mobile</label></td>
+              </tr>
+
+              <!-- WEB GAMES -->
+              <tr class="cat-row">
+                <td>WEB GAMES</td>
+              </tr>
+              <tr class="game-row">
+                <td><label for="BallPool-WebGames"><input type="checkbox" id="BallPool-WebGames" onchange="myFunction()">8 Ball Pool - WebGames</label></td>
+              </tr>
+              <tr class="game-row">
+                <td><label for="CastleVille-WebGames"><input type="checkbox" id="CastleVille-WebGames" onchange="myFunction()">Castle Ville - WebGames</label></td>
+              </tr>
+              <tr class="game-row">
+                <td><label for="Headshot-WebGames"><input type="checkbox" id="Headshot-WebGames" onchange="myFunction()">Headshot - WebGames</label></td>
+              </tr>
+              <tr class="game-row">
+                <td><label for="EmpireAllies-WebGames"><input type="checkbox" id="EmpireAllies-WebGames" onchange="myFunction()">Empire Allies - WebGames</label></td>
+              </tr>
+              <tr class="game-row">
+                <td><label for="LeagueofAngels-WebGames"><input type="checkbox" id="LeagueofAngels-WebGames" onchange="myFunction()">League of Angels 2 - WebGames</label></td>
+              </tr>
+              <tr class="game-row">
+                <td><label for="MegarealmRiseOfChaos-WebGames"><input type="checkbox" id="MegarealmRiseOfChaos-WebGames" onchange="myFunction()">Megarealm RiseOfChaos-WebGames</label></td>
+              </tr>
+              <tr class="game-row">
+                <td><label for="PerjuanganSemut-WebGames"><input type="checkbox" id="PerjuanganSemut-WebGames" onchange="myFunction()">Perjuangan Semut - WebGames</label></td>
+              </tr>
+              <tr class="game-row">
+                <td><label for="Roblox-WebGames"><input type="checkbox" id="Roblox-WebGames" onchange="myFunction()">Roblox - WebGames</label></td>
+              </tr>
+              <tr class="game-row">
+                <td><label for="SwordofAngels-WebGames"><input type="checkbox" id="SwordofAngels-WebGames" onchange="myFunction()">Sword of Angels - WebGames</label></td>
+              </tr>
+              <tr class="game-row">
+                <td><label for="TexasHoldEmPoker-WebGames"><input type="checkbox" id="TexasHoldEmPoker-WebGames" onchange="myFunction()">Texas Hold EmPoker - WebGames</label></td>
+              </tr>
+              <tr class="game-row">
+                <td><label for="Warflare-WebGames"><input type="checkbox" id="Warflare-WebGames" onchange="myFunction()">Warflare - WebGames</label></td>
+              </tr>
+              <tr class="game-row">
+                <td><label for="WildOnes-WebGames"><input type="checkbox" id="WildOnes-WebGames" onchange="myFunction()">WildOnes - WebGames</label></td>
+              </tr>
+
+              <!-- DESKTOP / PC GAMES -->
+              <tr class="cat-row">
+                <td>DESKTOP / PC GAMES</td>
+              </tr>
+              <tr class="game-row">
+                <td><label for="Atlantica-PC"><input type="checkbox" id="Atlantica-PC" onchange="myFunction()">Atlantica - PC</label></td>
+              </tr>
+              <tr class="game-row">
+                <td><label for="AuraKingdom-PC"><input type="checkbox" id="AuraKingdom-PC" onchange="myFunction()">Aura Kingdom - PC</label></td>
+              </tr>
+              <tr class="game-row">
+                <td><label for="Ayodance-PC"><input type="checkbox" id="Ayodance-PC" onchange="myFunction()">AyoDance - PC</label></td>
+              </tr>
+              <tr class="game-row">
+                <td><label for="OriginAPEXLegends-PC"><input type="checkbox" id="OriginAPEXLegends-PC" onchange="myFunction()">APEX Legends - PC</label></td>
+              </tr>
+              <tr class="game-row">
+                <td><label for="BlackDesertOnline-PC"><input type="checkbox" id="BlackDesertOnline-PC" onchange="myFunction()">BlackDesert (BDO) - PC</label></td>
+              </tr>
+              <tr class="game-row">
+                <td><label for="BlackDesertOnlinePS-PC"><input type="checkbox" id="BlackDesertOnlinePS-PC" onchange="myFunction()">BlackDesert (BDO) - Playstation</label></td>
+              </tr>
+              <tr class="game-row">
+                <td><label for="BlackDesertOnlineSteam-PC"><input type="checkbox" id="BlackDesertOnlineSteam-PC" onchange="myFunction()">BlackDesert Steam (BDO) - PC</label></td>
+              </tr>
+              <tr class="game-row">
+                <td><label for="BlackDesertOnlineXbox-PC"><input type="checkbox" id="BlackDesertOnlineXbox-PC" onchange="myFunction()">Black Desert (BDO) - Xbox</label></td>
+              </tr>
+              <tr class="game-row">
+                <td><label for="Blackretribution-PC"><input type="checkbox" id="Blackretribution-PC" onchange="myFunction()">Blackretribution - PC</label></td>
+              </tr>
+              <tr class="game-row">
+                <td><label for="BlizzardBattleNet-PC"><input type="checkbox" id="BlizzardBattleNet-PC" onchange="myFunction()">Blizzard BattleNet - PC</label></td>
+              </tr>
+              <tr class="game-row">
+                <td><label for="BountyHound-PC"><input type="checkbox" id="BountyHound-PC" onchange="myFunction()">Bounty Hound - PC</label></td>
+              </tr>
+              <tr class="game-row">
+                <td><label for="CabalExtremePrivate-PC"><input type="checkbox" id="CabalExtremePrivate-PC" onchange="myFunction()">Cabal Extreme - PC</label></td>
+              </tr>
+              <tr class="game-row">
+                <td><label for="CabalIndonesia-PC"><input type="checkbox" id="CabalIndonesia-PC" onchange="myFunction()">Cabal Indonesia - PC</label></td>
+              </tr>
+              <tr class="game-row">
+                <td><label for="CallofDutyBO-PC"><input type="checkbox" id="CallofDutyBO-PC" onchange="myFunction()">CallofDuty(COD)BO - PC</label></td>
+              </tr>
+              <tr class="game-row">
+                <td><label for="CallofDutyBOPS-PC"><input type="checkbox" id="CallofDutyBOPS-PC" onchange="myFunction()">CallofDuty(COD)BO - PlayStation</label></td>
+              </tr>
+              <tr class="game-row">
+                <td><label for="CallofDutyBOXBox-PC"><input type="checkbox" id="CallofDutyBOXBox-PC" onchange="myFunction()">CallofDuty(COD)BO - XBox</label></td>
+              </tr>
+              <tr class="game-row">
+                <td><label for="CallofDutyMWPC-PC"><input type="checkbox" id="CallofDutyMWPC-PC" onchange="myFunction()">CallofDuty(COD)MW - PC</label></td>
+              </tr>
+              <tr class="game-row">
+                <td><label for="CallofDutyMWPS-PC"><input type="checkbox" id="CallofDutyMWPS-PC" onchange="myFunction()">CallofDuty(COD)MW - PlayStation</label></td>
+              </tr>
+              <tr class="game-row">
+                <td><label for="CallofDutyMWXBox-PC"><input type="checkbox" id="CallofDutyMWXBox-PC" onchange="myFunction()">CallofDuty(COD)MW - XBox</label></td>
+              </tr>
+              <tr class="game-row">
+                <td><label for="ClashofGod-PC"><input type="checkbox" id="ClashofGod-PC" onchange="myFunction()">Clash of God - PC</label></td>
+              </tr>
+              <tr class="game-row">
+                <td><label for="CSGOPlaystation-PC"><input type="checkbox" id="CSGOPlaystation-PC" onchange="myFunction()">CSGO Playstation</label></td>
+              </tr>
+              <tr class="game-row">
+                <td><label for="CSGOSteam-PC"><input type="checkbox" id="CSGOSteam-PC" onchange="myFunction()">CSGO Steam - PC</label></td>
+              </tr>
+              <tr class="game-row">
+                <td><label for="CSGOXbox-PC"><input type="checkbox" id="CSGOXbox-PC" onchange="myFunction()">CSGO Xbox - PC</label></td>
+              </tr>
+              <tr class="game-row">
+                <td><label for="CrossFireindonesia-PC"><input type="checkbox" id="CrossFireindonesia-PC" onchange="myFunction()">Cross Fire Indonesia - PC</label></td>
+              </tr>
+              <tr class="game-row">
+                <td><label for="DiabloIII-PC"><input type="checkbox" id="DiabloIII-PC" onchange="myFunction()">Diablo III - PC</label></td>
+              </tr>
+              <tr class="game-row">
+                <td><label for="DiabloII-PC"><input type="checkbox" id="DiabloII-PC" onchange="myFunction()">Diablo II - PC</label></td>
+              </tr>
+              <tr class="game-row">
+                <td><label for="Diablo-PC"><input type="checkbox" id="Diablo-PC" onchange="myFunction()">Diablo I - PC</label></td>
+              </tr>
+              <tr class="game-row">
+                <td><label for="Dota2Steam-PC"><input type="checkbox" id="Dota2Steam-PC" onchange="myFunction()">DOTA 2 Steam - PC</label></td>
+              </tr>
+              <tr class="game-row">
+                <td><label for="DragonNest-PC"><input type="checkbox" id="DragonNest-PC" onchange="myFunction()">DragonNest (DN) - PC</label></td>
+              </tr>
+              <tr class="game-row">
+                <td><label for="Dragona-PC"><input type="checkbox" id="Dragona-PC" onchange="myFunction()">Dragona - PC</label></td>
+              </tr>
+              <tr class="game-row">
+                <td><label for="FifaOnline3-PC"><input type="checkbox" id="FifaOnline3-PC" onchange="myFunction()">Fifa Online 3 (FO3) - PC</label></td>
+              </tr>
+              <tr class="game-row">
+                <td><label for="FORTNITEEPICGAMES-PC"><input type="checkbox" id="FORTNITEEPICGAMES-PC" onchange="myFunction()">Fortnite Epic - PC</label></td>
+              </tr>
+              <tr class="game-row">
+                <td><label for="LeagueofLegend-PC"><input type="checkbox" id="LeagueofLegend-PC" onchange="myFunction()">League of Legend (LOL) - PC</label></td>
+              </tr>
+              <tr class="game-row">
+                <td><label for="GrandChase-PC"><input type="checkbox" id="GrandChase-PC" onchange="myFunction()">Grand Chase - PC</label></td>
+              </tr>
+              <tr class="game-row">
+                <td><label for="Hearthstone-PC"><input type="checkbox" id="Hearthstone-PC" onchange="myFunction()">Hearthstone - PC</label></td>
+              </tr>
+              <tr class="game-row">
+                <td><label for="HeroesoftheStorm-PC"><input type="checkbox" id="HeroesoftheStorm-PC" onchange="myFunction()">Heroes of the Storm - PC</label></td>
+              </tr>
+              <tr class="game-row">
+                <td><label for="HONHeroesofNewerth-PC"><input type="checkbox" id="HONHeroesofNewerth-PC" onchange="myFunction()">Heroes of Newerth (HON) - PC</label></td>
+              </tr>
+              <tr class="game-row">
+                <td><label for="HeroesofAtarsia-PC"><input type="checkbox" id="HeroesofAtarsia-PC" onchange="myFunction()">Heroes of Atarsia (HOA) - PC</label></td>
+              </tr>
+              <tr class="game-row">
+                <td><label for="IdolStreet-PC"><input type="checkbox" id="IdolStreet-PC" onchange="myFunction()">Idol Street - PC</label></td>
+              </tr>
+              <tr class="game-row">
+                <td><label for="Left4Dead2Steam-PC"><input type="checkbox" id="Left4Dead2Steam-PC" onchange="myFunction()">Left4Dead 2 Steam - PC</label></td>
+              </tr>
+              <tr class="game-row">
+                <td><label for="Lineage2-PC"><input type="checkbox" id="Lineage2-PC" onchange="myFunction()">Lineage 2 - PC</label></td>
+              </tr>
+              <tr class="game-row">
+                <td><label for="LostSaga-PC"><input type="checkbox" id="LostSaga-PC" onchange="myFunction()">LostSaga (LS) - PC</label></td>
+              </tr>
+              <tr class="game-row">
+                <td><label for="Luneofeden-PC"><input type="checkbox" id="Luneofeden-PC" onchange="myFunction()">Lune of eden - PC</label></td>
+              </tr>
+              <tr class="game-row">
+                <td><label for="Mercenaryops-PC"><input type="checkbox" id="Mercenaryops-PC" onchange="myFunction()">Mercenary ops - PC</label></td>
+              </tr>
+              <tr class="game-row">
+                <td><label for="Mircovolt-PC"><input type="checkbox" id="Mircovolt-PC" onchange="myFunction()">Mircovolt - PC</label></td>
+              </tr>
+              <tr class="game-row">
+                <td><label for="ModoMarble-PC"><input type="checkbox" id="ModoMarble-PC" onchange="myFunction()">Modo Marble - PC</label></td>
+              </tr>
+              <tr class="game-row">
+                <td><label for="Overwatch-PC"><input type="checkbox" id="Overwatch-PC" onchange="myFunction()">Overwatch - PC</label></td>
+              </tr>
+              <tr class="game-row">
+                <td><label for="PaladinsHiRez-PC"><input type="checkbox" id="PaladinsHiRez-PC" onchange="myFunction()">Paladins Hi-Rez - PC</label></td>
+              </tr>
+              <tr class="game-row">
+                <td><label for="PointBlank-PC"><input type="checkbox" id="PointBlank-PC" onchange="myFunction()">PointBlank (PB) - PC</label></td>
+              </tr>
+              <tr class="game-row">
+                <td><label for="PUBG-PC"><input type="checkbox" id="PUBG-PC" onchange="myFunction()">PUBG - PC</label></td>
+              </tr>
+              <tr class="game-row">
+                <td><label for="Ragnarok2-PC"><input type="checkbox" id="Ragnarok2-PC" onchange="myFunction()">Ragnarok 2 - PC</label></td>
+              </tr>
+              <tr class="game-row">
+                <td><label for="RFRisingForce-PC"><input type="checkbox" id="RFRisingForce-PC" onchange="myFunction()">RF Rising Force - PC</label></td>
+              </tr>
+              <tr class="game-row">
+                <td><label for="ROERingofElysium-PC"><input type="checkbox" id="ROERingofElysium-PC" onchange="myFunction()">Ring of Elysium (ROE) - PC</label></td>
+              </tr>
+              <tr class="game-row">
+                <td><label for="ROSRulesOfSurvival-PC"><input type="checkbox" id="ROSRulesOfSurvival-PC" onchange="myFunction()">Rules Of Survival (ROS) - PC</label></td>
+              </tr>
+              <tr class="game-row">
+                <td><label for="SealOnline-PC"><input type="checkbox" id="SealOnline-PC" onchange="myFunction()">Seal Online - PC</label></td>
+              </tr>
+              <tr class="game-row">
+                <td><label for="SpecialForce-PC"><input type="checkbox" id="SpecialForce-PC" onchange="myFunction()">Special Force - PC</label></td>
+              </tr>
+              <tr class="game-row">
+                <td><label for="StarCraftII-PC"><input type="checkbox" id="StarCraftII-PC" onchange="myFunction()">StarCraft II - PC</label></td>
+              </tr>
+              <tr class="game-row">
+                <td><label for="StarCraft-PC"><input type="checkbox" id="StarCraft-PC" onchange="myFunction()">StarCraft - PC</label></td>
+              </tr>
+              <tr class="game-row">
+                <td><label for="Valorant-PC"><input type="checkbox" id="Valorant-PC" onchange="myFunction()">Valorant (RIOT) - PC</label></td>
+              </tr>
+              <tr class="game-row">
+                <td><label for="WarcraftIIBattleNet-PC"><input type="checkbox" id="WarcraftIIBattleNet-PC" onchange="myFunction()">Warcraft II - PC</label></td>
+              </tr>
+              <tr class="game-row">
+                <td><label for="WarcraftIII-PC"><input type="checkbox" id="WarcraftIII-PC" onchange="myFunction()">Warcraft III - PC</label></td>
+              </tr>
+              <tr class="game-row">
+                <td><label for="Warframe-PC"><input type="checkbox" id="Warframe-PC" onchange="myFunction()">Warframe - PC</label></td>
+              </tr>
+              <tr class="game-row">
+                <td><label for="WorldofTanks-PC"><input type="checkbox" id="WorldofTanks-PC" onchange="myFunction()">World of Tanks (WOT) - PC</label></td>
+              </tr>
+              <tr class="game-row">
+                <td><label for="WorldofWarcraft-PC"><input type="checkbox" id="WorldofWarcraft-PC" onchange="myFunction()">World of Warcraft - PC</label></td>
+              </tr>
+              <tr class="game-row">
+                <td><label for="XshotIndonesia-PC"><input type="checkbox" id="XshotIndonesia-PC" onchange="myFunction()">X-shot Indonesia - PC</label></td>
+              </tr>
+            </table>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary" onclick="myFunction()">Generate</button>
+          <button type="button" class="btn btn-secondary" onclick="resetAll()">Clear All</button>
+        </div>
+      </div>
+
+      <!-- Right Content Area -->
+      <div class="content">
+        <div class="output-header">
+          <span class="output-title">Script Generator Result</span>
+          <span class="selected-badge" id="selected-counter">0 Game dipilih</span>
+        </div>
+
+        <div class="list-output-content">
+          <div id="showScript"><span class="script-banner">##############################################################<br># Static Routing Games Script Generator By KALIWARU.NET<br># Date/Time: <span id="tanggalwaktu"></span><br># Created By: KALIWARU.NET - kaliwarunet.my.id<br>##############################################################</span><br><span class="script-section">/ip firewall address-list</span><br>add list=LOCAL-IP address=10.0.0.0/8 comment="Routing Games by kaliwarunet.my.id"<br>add list=LOCAL-IP address=172.16.0.0/12 comment="Routing Games by kaliwarunet.my.id"<br>add list=LOCAL-IP address=192.168.0.0/16 comment="Routing Games by kaliwarunet.my.id"<br><span id="show-hide-routing-table" style="display:none"><span class="script-section">/routing table</span><br>add name=routing-game fib comment="Routing Games by kaliwarunet.my.id"<br></span><span class="script-section">/ip route</span><br>add gateway=<span id="gateway-input">x.x.x.x</span> <span id="routing-option">routing-mark</span>=routing-game comment="Routing Games by kaliwarunet.my.id"<br><span class="script-section">/ip firewall mangle</span><br>add action=mark-routing chain=prerouting connection-mark=conn-game new-routing-mark=routing-game passthrough=no src-address-list=LOCAL-IP comment="Routing Games by kaliwarunet.my.id" place-before=*0<br>add action=mark-connection chain=prerouting dst-address-list=List-IP-Games new-connection-mark=conn-game passthrough=yes comment="Routing Games by kaliwarunet.my.id" place-before=*0<br><span class="script-note">##############################################################<br># If you want to add a game script only, you can ignore the script above<br>##############################################################</span><br><span class="script-section">/ip firewall raw</span><span id="empty-game-hint"><br><span style="color:#64748b"># Silakan centang daftar game di sebelah kiri untuk menampilkan port raw...</span></span><!-- MOBILE GAMES --><span id="ArenaOfValorMobile" style="display:none"><br><span class="game-comment"># Arena Of Valor - Mobile</span><br>add action=add-dst-to-address-list address-list="List-IP-Games" address-list-timeout=1d chain=prerouting comment="Arena Of Valor - Mobile" dst-address-list=!LOCAL-IP dst-port=10001-10094 protocol=tcp<br>add action=add-dst-to-address-list address-list="List-IP-Games" address-list-timeout=1d chain=prerouting dst-address-list=!LOCAL-IP dst-port=10101-10201,10080-10110,17000-18000 protocol=udp</span><span id="AmongUsMobile" style="display:none"><br><span class="game-comment"># Among Us - Mobile</span><br>add action=add-dst-to-address-list address-list="List-IP-Games" address-list-timeout=1d chain=prerouting comment="Among Us - Mobile" dst-address-list=!LOCAL-IP dst-port=27015-27030,27036-27037 protocol=tcp<br>add action=add-dst-to-address-list address-list="List-IP-Games" address-list-timeout=1d chain=prerouting dst-address-list=!LOCAL-IP dst-port=4380,27000-27031,27036 protocol=udp</span><span id="BooyaCapsaSusunMobile" style="display:none"><br><span class="game-comment"># Booya Capsa Susun - Mobile</span><br>add action=add-dst-to-address-list address-list="List-IP-Games" address-list-timeout=1d chain=prerouting comment="Booya Capsa Susun - Mobile" dst-address-list=!LOCAL-IP dst-port=7090-7100 protocol=tcp</span><span id="BooyaDominoQiuqiuMobile" style="display:none"><br><span class="game-comment"># Booya Domino Qiuqiu - Mobile</span><br>add action=add-dst-to-address-list address-list="List-IP-Games" address-list-timeout=1d chain=prerouting comment="Booya Domino Qiuqiu - Mobile" dst-address-list=!LOCAL-IP dst-port=7020-7030 protocol=tcp</span><span id="ClashOfClansMobile" style="display:none"><br><span class="game-comment"># Clash Of Clans - Mobile</span><br>add action=add-dst-to-address-list address-list="List-IP-Games" address-list-timeout=1d chain=prerouting comment="Clash Of Clans - Mobile" dst-address-list=!LOCAL-IP dst-port=9330-9340 protocol=tcp<br>add action=add-dst-to-address-list address-list="List-IP-Games" address-list-timeout=1d chain=prerouting dst-address-list=!LOCAL-IP dst-port=9330-9340 protocol=udp</span><span id="ClashRoyaleMobile" style="display:none"><br><span class="game-comment"># Clash Royale (Cry) - Mobile</span><br>add action=add-dst-to-address-list address-list="List-IP-Games" address-list-timeout=1d chain=prerouting comment="Clash Royale (Cry) - Mobile" dst-address-list=!LOCAL-IP dst-port=9330-9340 protocol=tcp<br>add action=add-dst-to-address-list address-list="List-IP-Games" address-list-timeout=1d chain=prerouting dst-address-list=!LOCAL-IP dst-port=9330-9340 protocol=udp</span><span id="CODCallOfDutyMobile" style="display:none"><br><span class="game-comment"># Call Of Duty - Mobile</span><br>add action=add-dst-to-address-list address-list="List-IP-Games" address-list-timeout=1d chain=prerouting comment="Call Of Duty - Mobile" dst-address-list=!LOCAL-IP dst-port=3013,10000-10019,18082,50000,65010,65050 protocol=tcp<br>add action=add-dst-to-address-list address-list="List-IP-Games" address-list-timeout=1d chain=prerouting dst-address-list=!LOCAL-IP dst-port=7085-7995,8700,9030,10010-10019,17000-20100 protocol=udp</span><span id="DOTA2Mobile" style="display:none"><br><span class="game-comment"># DOTA2 - Mobile</span><br>add action=add-dst-to-address-list address-list="List-IP-Games" address-list-timeout=1d chain=prerouting comment="DOTA2 - Mobile" dst-address-list=!LOCAL-IP dst-port=9100-9200,8230-8250,8110-8120,27000-28998 protocol=tcp<br>add action=add-dst-to-address-list address-list="List-IP-Games" address-list-timeout=1d chain=prerouting dst-address-list=!LOCAL-IP dst-port=27000-28998,39000 protocol=udp</span><span id="DominoQqMobile" style="display:none"><br><span class="game-comment"># Domino Qq - Mobile</span><br>add action=add-dst-to-address-list address-list="List-IP-Games" address-list-timeout=1d chain=prerouting comment="Domino Qq - Mobile" dst-address-list=!LOCAL-IP dst-port=9122,11000-11150 protocol=tcp</span><span id="DragonNestMobile" style="display:none"><br><span class="game-comment"># Dragon Nest - Mobile</span><br>add action=add-dst-to-address-list address-list="List-IP-Games" address-list-timeout=1d chain=prerouting comment="Dragon Nest - Mobile" dst-address-list=!LOCAL-IP dst-port=10514 protocol=tcp</span><span id="DreamLeagueSoccerMobile" style="display:none"><br><span class="game-comment"># Dream League Soccer - Mobile</span><br>add action=add-dst-to-address-list address-list="List-IP-Games" address-list-timeout=1d chain=prerouting comment="Dream League Soccer - Mobile" dst-address-list=!LOCAL-IP dst-port=60970-60980 protocol=udp</span><span id="FIFAONLINEMobile" style="display:none"><br><span class="game-comment"># FIFA ONLINE - Mobile</span><br>add action=add-dst-to-address-list address-list="List-IP-Games" address-list-timeout=1d chain=prerouting comment="FIFA ONLINE - Mobile" dst-address-list=!LOCAL-IP dst-port=7770-7790 protocol=tcp<br>add action=add-dst-to-address-list address-list="List-IP-Games" address-list-timeout=1d chain=prerouting dst-address-list=!LOCAL-IP dst-port=16300-16350 protocol=udp</span><span id="FreeFireMobile" style="display:none"><br><span class="game-comment"># Free Fire - Mobile</span><br>add action=add-dst-to-address-list address-list="List-IP-Games" address-list-timeout=1d chain=prerouting comment="Free Fire - Mobile" dst-address-list=!LOCAL-IP dst-port=6006,6674,7006,7889,8001-8012,9006,9137,10000-10012,11000-11019 protocol=tcp<br>add action=add-dst-to-address-list address-list="List-IP-Games" address-list-timeout=1d chain=prerouting dst-address-list=!LOCAL-IP dst-port=12006,12008,13006,15006,20561,39003,39006,39698,39779,39800 protocol=tcp<br>add action=add-dst-to-address-list address-list="List-IP-Games" address-list-timeout=1d chain=prerouting dst-address-list=!LOCAL-IP dst-port=6006,6008,7008,8008,8130,8443,9008,9120,10000-10015,10100,11000-11019,12008,13008 protocol=udp</span><span id="GenshinImpactMobile" style="display:none"><br><span class="game-comment"># Genshin Impact - Mobile</span><br>add action=add-dst-to-address-list address-list="List-IP-Games" address-list-timeout=1d chain=prerouting comment="Genshin Impact - Mobile" dst-address-list=!LOCAL-IP dst-port=42472 protocol=tcp<br>add action=add-dst-to-address-list address-list="List-IP-Games" address-list-timeout=1d chain=prerouting dst-address-list=!LOCAL-IP dst-port=42472,22101-22102 protocol=udp</span><span id="HiggsDominoMobile" style="display:none"><br><span class="game-comment"># Higgs Domino Island - Mobile</span><br>add action=add-dst-to-address-list address-list="List-IP-Games" address-list-timeout=1d chain=prerouting comment="Higgs Domino Island - Mobile" dst-address-list=!LOCAL-IP dst-port=50000-50500 protocol=tcp<br>add action=add-dst-to-address-list address-list="List-IP-Games" address-list-timeout=1d chain=prerouting dst-address-list=!LOCAL-IP dst-port=40000-40010 protocol=udp</span><span id="LeagueofLegendsMobile" style="display:none"><br><span class="game-comment"># League of Legends (LOL) - Mobile</span><br>add action=add-dst-to-address-list address-list="List-IP-Games" address-list-timeout=1d chain=prerouting comment="League of Legends - Mobile" dst-address-list=!LOCAL-IP dst-port=2080-2099 protocol=tcp<br>add action=add-dst-to-address-list address-list="List-IP-Games" address-list-timeout=1d chain=prerouting dst-address-list=!LOCAL-IP dst-port=5100 protocol=udp</span><span id="LastEmpireWarZMobile" style="display:none"><br><span class="game-comment"># Last Empire War Z - Mobile</span><br>add action=add-dst-to-address-list address-list="List-IP-Games" address-list-timeout=1d chain=prerouting comment="Last Empire War Z - Mobile" dst-address-list=!LOCAL-IP dst-port=9930-9940 protocol=tcp</span><span id="LineLetsGetRichMobile" style="display:none"><br><span class="game-comment"># Line Lets Get Rich - Mobile</span><br>add action=add-dst-to-address-list address-list="List-IP-Games" address-list-timeout=1d chain=prerouting comment="Line Lets Get Rich - Mobile" dst-address-list=!LOCAL-IP dst-port=10500-10515 protocol=tcp</span><span id="MinecraftMobile" style="display:none"><br><span class="game-comment"># Minecraft - Mobile</span><br>add action=add-dst-to-address-list address-list="List-IP-Games" address-list-timeout=1d chain=prerouting comment="Minecraft - Mobile" dst-address-list=!LOCAL-IP dst-port=25565,19132-19133 protocol=tcp<br>add action=add-dst-to-address-list address-list="List-IP-Games" address-list-timeout=1d chain=prerouting dst-address-list=!LOCAL-IP dst-port=25565,19132-19133 protocol=udp</span><span id="MobileLegendsMobile" style="display:none"><br><span class="game-comment"># Mobile Legends - Mobile</span><br>add action=add-dst-to-address-list address-list="List-IP-Games" address-list-timeout=1d chain=prerouting comment="Mobile Legends - Mobile" dst-address-list=!LOCAL-IP dst-port=5000-5221,5224-5227,5229-5241,5243-5508,5551-5559,5601-5700,9000-9010,9443 protocol=tcp<br>add action=add-dst-to-address-list address-list="List-IP-Games" address-list-timeout=1d chain=prerouting dst-address-list=!LOCAL-IP dst-port=5520-5529,10003,30000-30300,8443 protocol=tcp<br>add action=add-dst-to-address-list address-list="List-IP-Games" address-list-timeout=1d chain=prerouting dst-address-list=!LOCAL-IP dst-port=4001-4009,5000-5221,5224-5241,5243-5509,5551-5559,5601-5700,8130,8443,9120 protocol=udp<br>add action=add-dst-to-address-list address-list="List-IP-Games" address-list-timeout=1d chain=prerouting dst-address-list=!LOCAL-IP dst-port=2702,3702,5517,5520-5529,8001,9000-9010,9992,10003,30000-30300 protocol=udp</span><span id="MostlyMobile" style="display:none"><br><span class="game-comment"># Mostly - Mobile</span><br>add action=add-dst-to-address-list address-list="List-IP-Games" address-list-timeout=1d chain=prerouting comment="Mostly - Mobile" dst-address-list=!LOCAL-IP dst-port=9933 protocol=tcp</span><span id="NarutoLittleNinjaMobile" style="display:none"><br><span class="game-comment"># Naruto Little Ninja (China) - Mobile</span><br>add action=add-dst-to-address-list address-list="List-IP-Games" address-list-timeout=1d chain=prerouting comment="Naruto Little Ninja (China) - Mobile" dst-address-list=!LOCAL-IP dst-port=6170-6180 protocol=tcp</span><span id="NetmarbleMobile" style="display:none"><br><span class="game-comment"># Netmarble - Mobile</span><br>add action=add-dst-to-address-list address-list="List-IP-Games" address-list-timeout=1d chain=prerouting comment="Netmarble - Mobile" dst-address-list=!LOCAL-IP dst-port=12000-12010 protocol=tcp</span><span id="PointBlankMobile" style="display:none"><br><span class="game-comment"># Point Blank - Mobile</span><br>add action=add-dst-to-address-list address-list="List-IP-Games" address-list-timeout=1d chain=prerouting dst-address-list=!LOCAL-IP dst-port=44590-44610 protocol=tcp<br>add action=add-dst-to-address-list address-list="List-IP-Games" address-list-timeout=1d chain=prerouting comment="Point Blank - Mobile" dst-address-list=!LOCAL-IP dst-port=40000-40010 protocol=udp</span><span id="PUBGMobile" style="display:none"><br><span class="game-comment"># PUBG - Mobile</span><br>add action=add-dst-to-address-list address-list="List-IP-Games" address-list-timeout=1d chain=prerouting comment="PUBG - Mobile" dst-address-list=!LOCAL-IP dst-port=7889,10012,13004,14000,17000,17500,18081,20000-20002,20371 protocol=tcp<br>add action=add-dst-to-address-list address-list="List-IP-Games" address-list-timeout=1d chain=prerouting dst-address-list=!LOCAL-IP dst-port=8011,9030,10491,10612,12235,13004,13748,17000,17500,20000-20002 protocol=udp<br>add action=add-dst-to-address-list address-list="List-IP-Games" address-list-timeout=1d chain=prerouting dst-address-list=!LOCAL-IP dst-port=7086-7995,10039,10096,11455,12070-12460,13894,13972,41182-41192 protocol=udp</span><span id="RobloxMobile" style="display:none"><br><span class="game-comment"># Roblox - Mobile</span><br>add action=add-dst-to-address-list address-list="List-IP-Games" address-list-timeout=1d chain=prerouting comment="Roblox - Mobile" dst-address-list=!LOCAL-IP dst-port=3074 protocol=tcp<br>add action=add-dst-to-address-list address-list="List-IP-Games" address-list-timeout=1d chain=prerouting dst-address-list=!LOCAL-IP dst-port=88,500,3074,3544,4500,49152-65535 protocol=udp</span><span id="RpgToramOnlineMobile" style="display:none"><br><span class="game-comment"># Rpg Toram Online - Mobile</span><br>add action=add-dst-to-address-list address-list="List-IP-Games" address-list-timeout=1d chain=prerouting comment="Rpg Toram Online - Mobile" dst-address-list=!LOCAL-IP dst-port=30100-30110 protocol=tcp</span><span id="RulesOfSurvivalMobile" style="display:none"><br><span class="game-comment"># Rules Of Survival - Mobile</span><br>add action=add-dst-to-address-list address-list="List-IP-Games" address-list-timeout=1d chain=prerouting comment="Rules Of Survival - Mobile" dst-address-list=!LOCAL-IP dst-port=24000-24050 protocol=udp</span><span id="ShinobiHeroesMobile" style="display:none"><br><span class="game-comment"># Shinobi Heroes - Mobile</span><br>add action=add-dst-to-address-list address-list="List-IP-Games" address-list-timeout=1d chain=prerouting comment="Shinobi Heroes - Mobile" dst-address-list=!LOCAL-IP dst-port=10005-10020 protocol=tcp</span><!-- WEB GAMES --><span id="BallPoolWebGames" style="display:none"><br><span class="game-comment"># 8 Ball Pool - Web Games</span><br>add action=add-dst-to-address-list address-list="List-IP-Games" address-list-timeout=1d chain=prerouting comment="8 Ball Pool (Miniclips) - Web Games" dst-address-list=!LOCAL-IP dst-port=4000 protocol=tcp</span><span id="CastleVilleWebGames" style="display:none"><br><span class="game-comment"># CastleVille - Web Games</span><br>add action=add-dst-to-address-list address-list="List-IP-Games" address-list-timeout=1d chain=prerouting comment="CastleVille - Web Games" dst-address-list=!LOCAL-IP dst-port=8890 protocol=tcp</span><span id="HeadshotWebGames" style="display:none"><br><span class="game-comment"># Headshot - Web Games</span><br>add action=add-dst-to-address-list address-list="List-IP-Games" address-list-timeout=1d chain=prerouting comment="Headshot - Web Games" dst-address-list=!LOCAL-IP dst-port=1800-1810 protocol=tcp<br>add action=add-dst-to-address-list address-list="List-IP-Games" address-list-timeout=1d chain=prerouting dst-address-list=!LOCAL-IP dst-port=1845-1860 protocol=udp</span><span id="EmpireAlliesWebGames" style="display:none"><br><span class="game-comment"># Empire &amp; Allies - Web Games</span><br>add action=add-dst-to-address-list address-list="List-IP-Games" address-list-timeout=1d chain=prerouting comment="Empire &amp; Allies - Web Games" dst-address-list=!LOCAL-IP dst-port=8890 protocol=tcp</span><span id="LeagueofAngelsWebGames" style="display:none"><br><span class="game-comment"># League of Angels 2 - Web Games</span><br>add action=add-dst-to-address-list address-list="List-IP-Games" address-list-timeout=1d chain=prerouting comment="League of Angels 2 - Web Games" dst-address-list=!LOCAL-IP dst-port=51700-51715 protocol=tcp</span><span id="MegarealmRiseOfChaosWebGames" style="display:none"><br><span class="game-comment"># Megarealm: Rise Of Chaos - Web Games</span><br>add action=add-dst-to-address-list address-list="List-IP-Games" address-list-timeout=1d chain=prerouting comment="Megarealm: Rise Of Chaos" dst-address-list=!LOCAL-IP dst-port=26590-26600 protocol=tcp</span><span id="PerjuanganSemutWebGames" style="display:none"><br><span class="game-comment"># Perjuangan Semut - Web Games</span><br>add action=add-dst-to-address-list address-list="List-IP-Games" address-list-timeout=1d chain=prerouting comment="Perjuangan Semut - Web Games" dst-address-list=!LOCAL-IP dst-port=7200-7210,7450-7460 protocol=tcp</span><span id="RobloxWebGames" style="display:none"><br><span class="game-comment"># Roblox - Web Games</span><br>add action=add-dst-to-address-list address-list="List-IP-Games" address-list-timeout=1d chain=prerouting comment="Roblox - Web Games" dst-address-list=!LOCAL-IP dst-port=49152-65535 protocol=udp</span><span id="SwordofAngelsWebGames" style="display:none"><br><span class="game-comment"># Sword of Angels - Web Games</span><br>add action=add-dst-to-address-list address-list="List-IP-Games" address-list-timeout=1d chain=prerouting comment="Sword of Angels - Web Games" dst-address-list=!LOCAL-IP dst-port=15490-15510 protocol=tcp</span><span id="TexasHoldEmPokerWebGames" style="display:none"><br><span class="game-comment"># Texas HoldEm Poker - Games Web</span><br>add action=add-dst-to-address-list address-list="List-IP-Games" address-list-timeout=1d chain=prerouting comment="Texas HoldEm Poker - Games Web" dst-address-list=!LOCAL-IP dst-port=9339 protocol=tcp</span><span id="WarflareWebGames" style="display:none"><br><span class="game-comment"># Warflare - Web Games</span><br>add action=add-dst-to-address-list address-list="List-IP-Games" address-list-timeout=1d chain=prerouting comment="Warflare - Web Games" dst-address-list=!LOCAL-IP dst-port=64990-65010 protocol=tcp</span><span id="WildOnesWebGames" style="display:none"><br><span class="game-comment"># WildOnes - Web Games</span><br>add action=add-dst-to-address-list address-list="List-IP-Games" address-list-timeout=1d chain=prerouting comment="WildOnes - Web Games" dst-address-list=!LOCAL-IP dst-port=8000 protocol=tcp</span><!-- DESKTOP / PC GAMES --><span id="AtlanticaPC" style="display:none"><br><span class="game-comment"># Atlantica - PC</span><br>add action=add-dst-to-address-list address-list="List-IP-Games" address-list-timeout=1d chain=prerouting comment="Atlantica - PC" dst-address-list=!LOCAL-IP dst-port=4300 protocol=tcp</span><span id="AuraKingdomPC" style="display:none"><br><span class="game-comment"># Aura Kingdom - PC</span><br>add action=add-dst-to-address-list address-list="List-IP-Games" address-list-timeout=1d chain=prerouting comment="Aura Kingdom - PC" dst-address-list=!LOCAL-IP dst-port=5540-5580 protocol=tcp</span><span id="AyodancePC" style="display:none"><br><span class="game-comment"># Ayo Dance - PC</span><br>add action=add-dst-to-address-list address-list="List-IP-Games" address-list-timeout=1d chain=prerouting comment="Ayodance - PC" dst-address-list=!LOCAL-IP dst-port=18900-18910 protocol=tcp</span><span id="OriginAPEXLegendsPC" style="display:none"><br><span class="game-comment"># Origin APEX Legends - PC</span><br>add action=add-dst-to-address-list address-list="List-IP-Games" address-list-timeout=1d chain=prerouting comment="Origin APEX Legends - PC" dst-address-list=!LOCAL-IP dst-port=9960-9969,1024-1124,3216,18000,18120,18060,27900,28910,29900 protocol=tcp<br>add action=add-dst-to-address-list address-list="List-IP-Games" address-list-timeout=1d chain=prerouting dst-address-list=!LOCAL-IP dst-port=1024-1124,18000,29900,37000-40000 protocol=udp</span><span id="BlackDesertOnlinePC" style="display:none"><br><span class="game-comment"># Black Desert Online - PC</span><br>add action=add-dst-to-address-list address-list="List-IP-Games" address-list-timeout=1d chain=prerouting comment="Black Desert Online - PC" dst-address-list=!LOCAL-IP dst-port=8888,9991-9993 protocol=tcp<br>add action=add-dst-to-address-list address-list="List-IP-Games" address-list-timeout=1d chain=prerouting dst-address-list=!LOCAL-IP dst-port=8888,9991-9993 protocol=udp</span><span id="BlackDesertOnlinePSPC" style="display:none"><br><span class="game-comment"># Black Desert Online - Playstation</span><br>add action=add-dst-to-address-list address-list="List-IP-Games" address-list-timeout=1d chain=prerouting comment="Black Desert Online Playstation" dst-address-list=!LOCAL-IP dst-port=1935,3478-3480 protocol=tcp<br>add action=add-dst-to-address-list address-list="List-IP-Games" address-list-timeout=1d chain=prerouting dst-address-list=!LOCAL-IP dst-port=3074,3478-3479 protocol=udp</span><span id="BlackDesertOnlineSteamPC" style="display:none"><br><span class="game-comment"># Black Desert Online Steam - PC</span><br>add action=add-dst-to-address-list address-list="List-IP-Games" address-list-timeout=1d chain=prerouting comment="Black Desert Online Steam - PC" dst-address-list=!LOCAL-IP dst-port=8888,9991-9993,27015-27030,27036-27037 protocol=tcp<br>add action=add-dst-to-address-list address-list="List-IP-Games" address-list-timeout=1d chain=prerouting dst-address-list=!LOCAL-IP dst-port=4380,8888,9991-9993,27000-27031,27036 protocol=udp</span><span id="BlackDesertOnlineXboxPC" style="display:none"><br><span class="game-comment"># Black Desert Online - Xbox</span><br>add action=add-dst-to-address-list address-list="List-IP-Games" address-list-timeout=1d chain=prerouting comment="Black Desert Online Xbox - PC" dst-address-list=!LOCAL-IP dst-port=3074 protocol=tcp<br>add action=add-dst-to-address-list address-list="List-IP-Games" address-list-timeout=1d chain=prerouting dst-address-list=!LOCAL-IP dst-port=88,500,3074,3544,4500 protocol=udp</span><span id="BlackretributionPC" style="display:none"><br><span class="game-comment"># Black retribution - PC</span><br>add action=add-dst-to-address-list address-list="List-IP-Games" address-list-timeout=1d chain=prerouting comment="Blackretribution - PC" dst-address-list=!LOCAL-IP dst-port=7020-7050,8200-8220,9000-9020 protocol=udp</span><span id="BlizzardBattleNetPC" style="display:none"><br><span class="game-comment"># Blizzard BattleNet - PC</span><br>add action=add-dst-to-address-list address-list="List-IP-Games" address-list-timeout=1d chain=prerouting comment="Blizzard BattleNet - PC" dst-address-list=!LOCAL-IP dst-port=1119 protocol=tcp<br>add action=add-dst-to-address-list address-list="List-IP-Games" address-list-timeout=1d chain=prerouting dst-address-list=!LOCAL-IP dst-port=1119 protocol=udp</span><span id="BountyHoundPC" style="display:none"><br><span class="game-comment"># Bounty Hound - PC</span><br>add action=add-dst-to-address-list address-list="List-IP-Games" address-list-timeout=1d chain=prerouting comment="Bounty Hound - PC" dst-address-list=!LOCAL-IP dst-port=9810-9860 protocol=tcp</span><span id="CabalExtremePrivatePC" style="display:none"><br><span class="game-comment"># Cabal Extreme Private - PC</span><br>add action=add-dst-to-address-list address-list="List-IP-Games" address-list-timeout=1d chain=prerouting comment="Cabal Extreme Private - PC" dst-address-list=!LOCAL-IP dst-port=60170-60180,63000-64000,38101,38110-38600 protocol=tcp</span><span id="CabalIndonesiaPC" style="display:none"><br><span class="game-comment"># Cabal Indonesia - PC</span><br>add action=add-dst-to-address-list address-list="List-IP-Games" address-list-timeout=1d chain=prerouting comment="Cabal Indonesia - PC" dst-address-list=!LOCAL-IP dst-port=63000-64000,38101,38110-38130 protocol=tcp</span><span id="CallofDutyBOPC" style="display:none"><br><span class="game-comment"># Call of Duty BO - PC</span><br>add action=add-dst-to-address-list address-list="List-IP-Games" address-list-timeout=1d chain=prerouting comment="Call of Duty BO - PC" dst-address-list=!LOCAL-IP dst-port=3074,27014-27050 protocol=tcp<br>add action=add-dst-to-address-list address-list="List-IP-Games" address-list-timeout=1d chain=prerouting dst-address-list=!LOCAL-IP dst-port=3478,4379-4380,27000-27031,27036 protocol=udp</span><span id="CallofDutyBOPSPC" style="display:none"><br><span class="game-comment"># Call of Duty BO - Playstation</span><br>add action=add-dst-to-address-list address-list="List-IP-Games" address-list-timeout=1d chain=prerouting comment="Call of Duty BO - Playstation" dst-address-list=!LOCAL-IP dst-port=80,443,1935,3478-3480 protocol=tcp<br>add action=add-dst-to-address-list address-list="List-IP-Games" address-list-timeout=1d chain=prerouting dst-address-list=!LOCAL-IP dst-port=3478-3479 protocol=udp</span><span id="CallofDutyBOXBoxPC" style="display:none"><br><span class="game-comment"># Call of Duty BO - XBox</span><br>add action=add-dst-to-address-list address-list="List-IP-Games" address-list-timeout=1d chain=prerouting comment="Call of Duty BO - XBox" dst-address-list=!LOCAL-IP dst-port=53,80,3074 protocol=tcp<br>add action=add-dst-to-address-list address-list="List-IP-Games" address-list-timeout=1d chain=prerouting dst-address-list=!LOCAL-IP dst-port=88,500,3074,3075,3544,4500 protocol=udp</span><span id="CallofDutyMWPCPC" style="display:none"><br><span class="game-comment"># Call of Duty MW - PC</span><br>add action=add-dst-to-address-list address-list="List-IP-Games" address-list-timeout=1d chain=prerouting comment="Call of Duty MW PC - PC" dst-address-list=!LOCAL-IP dst-port=3074,27014-27050 protocol=tcp<br>add action=add-dst-to-address-list address-list="List-IP-Games" address-list-timeout=1d chain=prerouting dst-address-list=!LOCAL-IP dst-port=3074,3478,4379-4380,27000-27031,27036 protocol=udp</span><span id="CallofDutyMWPSPC" style="display:none"><br><span class="game-comment"># Call of Duty MW - Playstation</span><br>add action=add-dst-to-address-list address-list="List-IP-Games" address-list-timeout=1d chain=prerouting comment="Call of Duty MW Playstation" dst-address-list=!LOCAL-IP dst-port=1935,3478-3480 protocol=tcp<br>add action=add-dst-to-address-list address-list="List-IP-Games" address-list-timeout=1d chain=prerouting dst-address-list=!LOCAL-IP dst-port=3074,3478-3479 protocol=udp</span><span id="CallofDutyMWXBoxPC" style="display:none"><br><span class="game-comment"># Call of Duty MW - XBox</span><br>add action=add-dst-to-address-list address-list="List-IP-Games" address-list-timeout=1d chain=prerouting comment="Call of Duty MW - XBox" dst-address-list=!LOCAL-IP dst-port=3074 protocol=tcp<br>add action=add-dst-to-address-list address-list="List-IP-Games" address-list-timeout=1d chain=prerouting dst-address-list=!LOCAL-IP dst-port=88,500,3074,3075,3544,4500 protocol=udp</span><span id="ClashofGodPC" style="display:none"><br><span class="game-comment"># Clash of God - PC</span><br>add action=add-dst-to-address-list address-list="List-IP-Games" address-list-timeout=1d chain=prerouting comment="Clash of God - PC" dst-address-list=!LOCAL-IP dst-port=9430-9450,5220-5230 protocol=tcp</span><span id="CSGOPlaystationPC" style="display:none"><br><span class="game-comment"># CSGO - Playstation</span><br>add action=add-dst-to-address-list address-list="List-IP-Games" address-list-timeout=1d chain=prerouting comment="CSGO - Playstation" dst-address-list=!LOCAL-IP dst-port=3478-3480,5223,8080 protocol=tcp<br>add action=add-dst-to-address-list address-list="List-IP-Games" address-list-timeout=1d chain=prerouting dst-address-list=!LOCAL-IP dst-port=3074,3478-3479,3658 protocol=udp</span><span id="CSGOSteamPC" style="display:none"><br><span class="game-comment"># CSGO Steam - PC</span><br>add action=add-dst-to-address-list address-list="List-IP-Games" address-list-timeout=1d chain=prerouting comment="CSGO Steam - PC" dst-address-list=!LOCAL-IP dst-port=27015-27030,27036-27037 protocol=tcp<br>add action=add-dst-to-address-list address-list="List-IP-Games" address-list-timeout=1d chain=prerouting dst-address-list=!LOCAL-IP dst-port=4380,27000-27031,27036 protocol=udp</span><span id="CSGOXboxPC" style="display:none"><br><span class="game-comment"># CSGO - Xbox</span><br>add action=add-dst-to-address-list address-list="List-IP-Games" address-list-timeout=1d chain=prerouting comment="CSGO - Xbox" dst-address-list=!LOCAL-IP dst-port=3074 protocol=tcp<br>add action=add-dst-to-address-list address-list="List-IP-Games" address-list-timeout=1d chain=prerouting dst-address-list=!LOCAL-IP dst-port=88,3074 protocol=udp</span><span id="CrossFireindonesiaPC" style="display:none"><br><span class="game-comment"># CrossFire Indonesia - PC</span><br>add action=add-dst-to-address-list address-list="List-IP-Games" address-list-timeout=1d chain=prerouting comment="Cross Fire Indonesia - PC" dst-address-list=!LOCAL-IP dst-port=10009,13008,16666,28012 protocol=tcp<br>add action=add-dst-to-address-list address-list="List-IP-Games" address-list-timeout=1d chain=prerouting dst-address-list=!LOCAL-IP dst-port=12020-12080,13000-13080 protocol=udp</span><span id="DiabloIIIPC" style="display:none"><br><span class="game-comment"># Diablo III - PC</span><br>add action=add-dst-to-address-list address-list="List-IP-Games" address-list-timeout=1d chain=prerouting comment="Diablo III - PC" dst-address-list=!LOCAL-IP dst-port=1119 protocol=tcp<br>add action=add-dst-to-address-list address-list="List-IP-Games" address-list-timeout=1d chain=prerouting dst-address-list=!LOCAL-IP dst-port=1119,6120 protocol=udp</span><span id="DiabloIIPC" style="display:none"><br><span class="game-comment"># Diablo II - PC</span><br>add action=add-dst-to-address-list address-list="List-IP-Games" address-list-timeout=1d chain=prerouting comment="Diablo II - PC" dst-address-list=!LOCAL-IP dst-port=6112,4000 protocol=tcp</span><span id="DiabloPC" style="display:none"><br><span class="game-comment"># Diablo I - PC</span><br>add action=add-dst-to-address-list address-list="List-IP-Games" address-list-timeout=1d chain=prerouting comment="Diablo - PC" dst-address-list=!LOCAL-IP dst-port=6112-6119 protocol=tcp<br>add action=add-dst-to-address-list address-list="List-IP-Games" address-list-timeout=1d chain=prerouting dst-address-list=!LOCAL-IP dst-port=6112-6119 protocol=udp</span><span id="Dota2SteamPC" style="display:none"><br><span class="game-comment"># DOTA2 Steam - PC</span><br>add action=add-dst-to-address-list address-list="List-IP-Games" address-list-timeout=1d chain=prerouting comment="Dota 2 Steam - PC" dst-address-list=!LOCAL-IP dst-port=9100-9200,8230-8250,8110-8120 protocol=tcp<br>add action=add-dst-to-address-list address-list="List-IP-Games" address-list-timeout=1d chain=prerouting dst-address-list=!LOCAL-IP dst-port=28010-28200,27010-27200,39000 protocol=udp</span><span id="DragonNestPC" style="display:none"><br><span class="game-comment"># Dragon Nest - PC</span><br>add action=add-dst-to-address-list address-list="List-IP-Games" address-list-timeout=1d chain=prerouting comment="Dragon Nest - PC" dst-address-list=!LOCAL-IP dst-port=14300-15512 protocol=tcp<br>add action=add-dst-to-address-list address-list="List-IP-Games" address-list-timeout=1d chain=prerouting dst-address-list=!LOCAL-IP dst-port=15000-15500 protocol=udp</span><span id="DragonaPC" style="display:none"><br><span class="game-comment"># Dragona - PC</span><br>add action=add-dst-to-address-list address-list="List-IP-Games" address-list-timeout=1d chain=prerouting comment="Dragona - PC" dst-address-list=!LOCAL-IP dst-port=10000-10030 protocol=tcp</span><span id="FifaOnline3PC" style="display:none"><br><span class="game-comment"># Fifa Online 3 - PC</span><br>add action=add-dst-to-address-list address-list="List-IP-Games" address-list-timeout=1d chain=prerouting comment="Fifa Online 3 - PC" dst-address-list=!LOCAL-IP dst-port=7770-7790 protocol=tcp<br>add action=add-dst-to-address-list address-list="List-IP-Games" address-list-timeout=1d chain=prerouting dst-address-list=!LOCAL-IP dst-port=16300-16350 protocol=udp</span><span id="FORTNITEEPICGAMESPC" style="display:none"><br><span class="game-comment"># FORTNITE EPIC GAMES - PC</span><br>add action=add-dst-to-address-list address-list="List-IP-Games" address-list-timeout=1d chain=prerouting comment="FORTNITE EPIC GAMES - PC" dst-address-list=!LOCAL-IP dst-port=9000-9100 protocol=udp</span><span id="LeagueofLegendPC" style="display:none"><br><span class="game-comment"># League of Legend - PC</span><br>add action=add-dst-to-address-list address-list="List-IP-Games" address-list-timeout=1d chain=prerouting comment="League of Legend - PC" dst-address-list=!LOCAL-IP dst-port=2080-2099 protocol=tcp<br>add action=add-dst-to-address-list address-list="List-IP-Games" address-list-timeout=1d chain=prerouting dst-address-list=!LOCAL-IP dst-port=5100 protocol=udp</span><span id="GrandChasePC" style="display:none"><br><span class="game-comment"># Grand Chase - PC</span><br>add action=add-dst-to-address-list address-list="List-IP-Games" address-list-timeout=1d chain=prerouting comment="Grand Chase - PC" dst-address-list=!LOCAL-IP dst-port=9300,9400,9700 protocol=tcp</span><span id="HearthstonePC" style="display:none"><br><span class="game-comment"># Hearthstone - PC</span><br>add action=add-dst-to-address-list address-list="List-IP-Games" address-list-timeout=1d chain=prerouting comment="Hearthstone - PC" dst-address-list=!LOCAL-IP dst-port=1119,3724 protocol=tcp<br>add action=add-dst-to-address-list address-list="List-IP-Games" address-list-timeout=1d chain=prerouting dst-address-list=!LOCAL-IP dst-port=1119,3724 protocol=udp</span><span id="HeroesoftheStormPC" style="display:none"><br><span class="game-comment"># Heroes of the Storm - PC</span><br>add action=add-dst-to-address-list address-list="List-IP-Games" address-list-timeout=1d chain=prerouting comment="Heroes of the Storm - PC" dst-address-list=!LOCAL-IP dst-port=1119-1120,3724,6113 protocol=tcp<br>add action=add-dst-to-address-list address-list="List-IP-Games" address-list-timeout=1d chain=prerouting dst-address-list=!LOCAL-IP dst-port=1119-1120,3478-3479,3724,5060,5062,6113,6250,12000-64000 protocol=udp</span><span id="HONHeroesofNewerthPC" style="display:none"><br><span class="game-comment"># HON Heroes of Newerth - PC</span><br>add action=add-dst-to-address-list address-list="List-IP-Games" address-list-timeout=1d chain=prerouting comment="HON Heroes of Newerth - PC" dst-address-list=!LOCAL-IP dst-port=9100-9200,11200-11500 protocol=udp</span><span id="HeroesofAtarsiaPC" style="display:none"><br><span class="game-comment"># Heroes of Atarsia - PC</span><br>add action=add-dst-to-address-list address-list="List-IP-Games" address-list-timeout=1d chain=prerouting comment="Heroes of Atarsia - PC" dst-address-list=!LOCAL-IP dst-port=7777,9400 protocol=tcp</span><span id="IdolStreetPC" style="display:none"><br><span class="game-comment"># Idol Street - PC</span><br>add action=add-dst-to-address-list address-list="List-IP-Games" address-list-timeout=1d chain=prerouting comment="Idol Street - PC" dst-address-list=!LOCAL-IP dst-port=2001-2010 protocol=tcp</span><span id="Left4Dead2SteamPC" style="display:none"><br><span class="game-comment"># Left4Dead 2 Steam - PC</span><br>add action=add-dst-to-address-list address-list="List-IP-Games" address-list-timeout=1d chain=prerouting comment="Left4Dead 2 Steam - PC" dst-address-list=!LOCAL-IP dst-port=4360-4390 protocol=udp</span><span id="Lineage2PC" style="display:none"><br><span class="game-comment"># Lineage 2 - PC</span><br>add action=add-dst-to-address-list address-list="List-IP-Games" address-list-timeout=1d chain=prerouting comment="Lineage 2 - PC" dst-address-list=!LOCAL-IP dst-port=7777,10000,11000,13000 protocol=tcp</span><span id="LostSagaPC" style="display:none"><br><span class="game-comment"># Lost Saga - PC</span><br>add action=add-dst-to-address-list address-list="List-IP-Games" address-list-timeout=1d chain=prerouting comment="Lost Saga - PC" dst-address-list=!LOCAL-IP dst-port=14000-14010 protocol=tcp<br>add action=add-dst-to-address-list address-list="List-IP-Games" address-list-timeout=1d chain=prerouting dst-address-list=!LOCAL-IP dst-port=14000-14010 protocol=udp</span><span id="LuneofedenPC" style="display:none"><br><span class="game-comment"># Lune of eden - PC</span><br>add action=add-dst-to-address-list address-list="List-IP-Games" address-list-timeout=1d chain=prerouting comment="Lune of eden - PC" dst-address-list=!LOCAL-IP dst-port=8400 protocol=tcp</span><span id="MercenaryopsPC" style="display:none"><br><span class="game-comment"># Mercenary ops - PC</span><br>add action=add-dst-to-address-list address-list="List-IP-Games" address-list-timeout=1d chain=prerouting comment="Mercenary ops - PC" dst-address-list=!LOCAL-IP dst-port=6000-6125 protocol=tcp</span><span id="MircovoltPC" style="display:none"><br><span class="game-comment"># Mircovolt - PC</span><br>add action=add-dst-to-address-list address-list="List-IP-Games" address-list-timeout=1d chain=prerouting comment="Mircovolt - PC" dst-address-list=!LOCAL-IP dst-port=13000 protocol=tcp</span><span id="ModoMarblePC" style="display:none"><br><span class="game-comment"># Modo Marble - PC</span><br>add action=add-dst-to-address-list address-list="List-IP-Games" address-list-timeout=1d chain=prerouting comment="Modo Marble - PC" dst-address-list=!LOCAL-IP dst-port=28900-28914 protocol=tcp</span><span id="OverwatchPC" style="display:none"><br><span class="game-comment"># Overwatch - PC</span><br>add action=add-dst-to-address-list address-list="List-IP-Games" address-list-timeout=1d chain=prerouting comment="Overwatch - PC" dst-address-list=!LOCAL-IP dst-port=1119,3724,6113 protocol=tcp<br>add action=add-dst-to-address-list address-list="List-IP-Games" address-list-timeout=1d chain=prerouting dst-address-list=!LOCAL-IP dst-port=3478-3479,5060,5062,6250,12000-64000 protocol=udp</span><span id="PaladinsHiRezPC" style="display:none"><br><span class="game-comment"># Paladins Hi-Rez - PC</span><br>add action=add-dst-to-address-list address-list="List-IP-Games" address-list-timeout=1d chain=prerouting comment="Paladins Hi-Rez - PC" dst-address-list=!LOCAL-IP dst-port=9000-9999 protocol=tcp<br>add action=add-dst-to-address-list address-list="List-IP-Games" address-list-timeout=1d chain=prerouting dst-address-list=!LOCAL-IP dst-port=9002-9999 protocol=udp</span><span id="PointBlankPC" style="display:none"><br><span class="game-comment"># Point Blank - PC</span><br>add action=add-dst-to-address-list address-list="List-IP-Games" address-list-timeout=1d chain=prerouting comment="Point Blank - PC" dst-address-list=!LOCAL-IP dst-port=39190-39200 protocol=tcp<br>add action=add-dst-to-address-list address-list="List-IP-Games" address-list-timeout=1d chain=prerouting dst-address-list=!LOCAL-IP dst-port=40000-40010 protocol=udp</span><span id="PUBGPC" style="display:none"><br><span class="game-comment"># PUBG Playerunknown Battlegrounds - PC</span><br>add action=add-dst-to-address-list address-list="List-IP-Games" address-list-timeout=1d chain=prerouting comment="PUBG Playerunknown Battlegrounds - PC" dst-address-list=!LOCAL-IP dst-port=7080-8000 protocol=udp</span><span id="Ragnarok2PC" style="display:none"><br><span class="game-comment"># Ragnarok 2 - PC</span><br>add action=add-dst-to-address-list address-list="List-IP-Games" address-list-timeout=1d chain=prerouting comment="Ragnarok 2 - PC" dst-address-list=!LOCAL-IP dst-port=7201-7210,7401-7410 protocol=tcp</span><span id="RFRisingForcePC" style="display:none"><br><span class="game-comment"># RF Rising Force - PC</span><br>add action=add-dst-to-address-list address-list="List-IP-Games" address-list-timeout=1d chain=prerouting comment="RF Rising Force - PC" dst-address-list=!LOCAL-IP dst-port=27780 protocol=tcp</span><span id="ROERingofElysiumPC" style="display:none"><br><span class="game-comment"># ROE Ring of Elysium - PC</span><br>add action=add-dst-to-address-list address-list="List-IP-Games" address-list-timeout=1d chain=prerouting comment="ROE Ring of Elysium - PC" dst-address-list=!LOCAL-IP dst-port=9002,10000-10015 protocol=tcp</span><span id="ROSRulesOfSurvivalPC" style="display:none"><br><span class="game-comment"># ROS Rules Of Survival - PC</span><br>add action=add-dst-to-address-list address-list="List-IP-Games" address-list-timeout=1d chain=prerouting comment="ROS Rules Of Survival - PC" dst-address-list=!LOCAL-IP dst-port=24000-24100 protocol=udp</span><span id="SealOnlinePC" style="display:none"><br><span class="game-comment"># Seal Online - PC</span><br>add action=add-dst-to-address-list address-list="List-IP-Games" address-list-timeout=1d chain=prerouting comment="Seal Online - PC" dst-address-list=!LOCAL-IP dst-port=1818 protocol=tcp</span><span id="SpecialForcePC" style="display:none"><br><span class="game-comment"># Special Force - PC</span><br>add action=add-dst-to-address-list address-list="List-IP-Games" address-list-timeout=1d chain=prerouting comment="Special Force - PC" dst-address-list=!LOCAL-IP dst-port=27920-27940 protocol=tcp<br>add action=add-dst-to-address-list address-list="List-IP-Games" address-list-timeout=1d chain=prerouting dst-address-list=!LOCAL-IP dst-port=30000-30030 protocol=udp</span><span id="StarCraftIIPC" style="display:none"><br><span class="game-comment"># StarCraft II - PC</span><br>add action=add-dst-to-address-list address-list="List-IP-Games" address-list-timeout=1d chain=prerouting comment="StarCraft II - PC" dst-address-list=!LOCAL-IP dst-port=1119,6113,1120,80,3724 protocol=tcp<br>add action=add-dst-to-address-list address-list="List-IP-Games" address-list-timeout=1d chain=prerouting dst-address-list=!LOCAL-IP dst-port=1119,6113,1120,80,3724 protocol=udp</span><span id="StarCraftPC" style="display:none"><br><span class="game-comment"># StarCraft - PC</span><br>add action=add-dst-to-address-list address-list="List-IP-Games" address-list-timeout=1d chain=prerouting comment="StarCraft - PC" dst-address-list=!LOCAL-IP dst-port=6112 protocol=tcp<br>add action=add-dst-to-address-list address-list="List-IP-Games" address-list-timeout=1d chain=prerouting dst-address-list=!LOCAL-IP dst-port=9401,9600,16440-16450 protocol=udp</span><span id="ValorantPC" style="display:none"><br><span class="game-comment"># Valorant - PC Games</span><br>add action=add-dst-to-address-list address-list="List-IP-Games" address-list-timeout=1d chain=prerouting comment="Valorant - PC Games" dst-address-list=!LOCAL-IP dst-port=2099,5222-5223,8088,8393-8400 protocol=tcp<br>add action=add-dst-to-address-list address-list="List-IP-Games" address-list-timeout=1d chain=prerouting dst-address-list=!LOCAL-IP dst-port=7000-7500,8088 protocol=udp</span><span id="WarcraftIIBattleNetPC" style="display:none"><br><span class="game-comment"># Warcraft II BattleNet - PC</span><br>add action=add-dst-to-address-list address-list="List-IP-Games" address-list-timeout=1d chain=prerouting comment="Warcraft II BattleNet - PC" dst-address-list=!LOCAL-IP dst-port=6112-6119 protocol=tcp<br>add action=add-dst-to-address-list address-list="List-IP-Games" address-list-timeout=1d chain=prerouting dst-address-list=!LOCAL-IP dst-port=6112-6119 protocol=udp</span><span id="WarcraftIIIPC" style="display:none"><br><span class="game-comment"># Warcraft III - PC</span><br>add action=add-dst-to-address-list address-list="List-IP-Games" address-list-timeout=1d chain=prerouting comment="Warcraft III - PC" dst-address-list=!LOCAL-IP dst-port=6112,6113-6119 protocol=tcp</span><span id="WarframePC" style="display:none"><br><span class="game-comment"># Warframe - PC</span><br>add action=add-dst-to-address-list address-list="List-IP-Games" address-list-timeout=1d chain=prerouting comment="Warframe - PC" dst-address-list=!LOCAL-IP dst-port=4950-4955 protocol=tcp<br>add action=add-dst-to-address-list address-list="List-IP-Games" address-list-timeout=1d chain=prerouting dst-address-list=!LOCAL-IP dst-port=6695-6699 protocol=udp</span><span id="WorldofTanksPC" style="display:none"><br><span class="game-comment"># World of Tanks - PC</span><br>add action=add-dst-to-address-list address-list="List-IP-Games" address-list-timeout=1d chain=prerouting comment="World of Tanks - PC" dst-address-list=!LOCAL-IP dst-port=20000-25000,8081,8088,32801,3280 protocol=tcp<br>add action=add-dst-to-address-list address-list="List-IP-Games" address-list-timeout=1d chain=prerouting dst-address-list=!LOCAL-IP dst-port=12000-29999,32801-32825,5060,5062,3478,3479,20014 protocol=udp</span><span id="WorldofWarcraftPC" style="display:none"><br><span class="game-comment"># World of Warcraft - PC</span><br>add action=add-dst-to-address-list address-list="List-IP-Games" address-list-timeout=1d chain=prerouting comment="World of Warcraft - PC" dst-address-list=!LOCAL-IP dst-port=3724,1119,6012 protocol=tcp<br>add action=add-dst-to-address-list address-list="List-IP-Games" address-list-timeout=1d chain=prerouting dst-address-list=!LOCAL-IP dst-port=3724,1119,6012 protocol=udp</span><span id="XshotIndonesiaPC" style="display:none"><br><span class="game-comment"># Xshot Indonesia - PC</span><br>add action=add-dst-to-address-list address-list="List-IP-Games" address-list-timeout=1d chain=prerouting comment="Xshot Indonesia - PC" dst-address-list=!LOCAL-IP dst-port=7320-7350 protocol=tcp<br>add action=add-dst-to-address-list address-list="List-IP-Games" address-list-timeout=1d chain=prerouting dst-address-list=!LOCAL-IP dst-port=7800-7850,30000 protocol=udp</span></div>
+        </div>
+
+        <div class="copy-bar">
+          <button id="copyscript" type="button" class="btn btn-primary" style="flex:0 0 auto; padding: 9px 18px;" onclick="copyMainScript()">Copy Script</button>
+          <span class="copy-hint">Copy-Paste to Terminal.</span>
+          <span id="copy-status" class="copy-status">Script berhasil disalin!</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer & Script Remover -->
+    <div id="remover-section" class="footer">
+      <div class="remover-header">
+        <span class="remover-title"># This Script for remove all Script from this Generator:</span>
+        <button type="button" class="btn-mini" onclick="copyRemoverScript()">Copy Remover</button>
+      </div>
+      <div class="remover-box" id="removerScript">/ip route remove [find comment="Routing Games by kaliwarunet.my.id"]<br>/ip firewall mangle remove [find comment="Routing Games by kaliwarunet.my.id"]<br>/ip firewall raw remove [find address-list="List-IP-Games"]<br>/ip firewall address-list remove [find list="List-IP-Games"]<br>/ip firewall address-list remove [find comment="Routing Games by kaliwarunet.my.id"]<br>/routing table remove [find comment="Routing Games by kaliwarunet.my.id"]</div>
+
+      <div class="copyright-bar">
+        <div>
+          &copy; Copyright <span id="year">2026</span> <a href="https://kaliwarunet.my.id" target="_blank" rel="noopener">KALIWARU.NET</a> (kaliwarunet.my.id) &mdash; All Rights Reserved.
+        </div>
+        <div>
+          MikroTik RouterOS Static Routing Games Generator
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * Format tanggal dan waktu saat ini untuk header script RouterOS
+     */
+    function updateDateTime() {
+      const now = new Date();
+      const pad = (n) => String(n).padStart(2, '0');
+      const formatted =
+        pad(now.getDate()) + '/' +
+        pad(now.getMonth() + 1) + '/' +
+        now.getFullYear() + ' ' +
+        pad(now.getHours()) + ':' +
+        pad(now.getMinutes()) + ':' +
+        pad(now.getSeconds());
+
+      const dateEl = document.getElementById('tanggalwaktu');
+      if (dateEl) dateEl.textContent = formatted;
+    }
+
+    /**
+     * Filter pencarian game pada tabel sidebar
+     */
+    function myFunctionGames() {
+      const input = document.getElementById('myInput');
+      const filter = input.value.toUpperCase();
+      const table = document.getElementById('myTable');
+      const rows = table.getElementsByTagName('tr');
+
+      for (let i = 0; i < rows.length; i++) {
+        if (rows[i].classList.contains('cat-row')) {
+          rows[i].style.display = filter === '' ? '' : 'none';
+          continue;
+        }
+        const label = rows[i].getElementsByTagName('label')[0];
+        if (label) {
+          const txtValue = label.textContent || label.innerText;
+          rows[i].style.display = txtValue.toUpperCase().indexOf(filter) > -1 ? '' : 'none';
+        }
+      }
+    }
+
+    /**
+     * Generate & perbarui tampilan script berdasarkan versi RouterOS, Gateway, dan game yang dicentang
+     */
+    function myFunction() {
+      updateDateTime();
+
+      // 1. RouterOS Version (v6 vs v7)
+      const rosVersion = document.getElementById('ros-list').value;
+      const routingTableBlock = document.getElementById('show-hide-routing-table');
+      const routingOptionEl = document.getElementById('routing-option');
+
+      if (rosVersion === 'ros7') {
+        routingTableBlock.style.display = 'inline';
+        routingOptionEl.textContent = 'routing-table';
+      } else {
+        routingTableBlock.style.display = 'none';
+        routingOptionEl.textContent = 'routing-mark';
+      }
+
+      // 2. Gateway Input
+      const gatewayVal = document.getElementById('ip-gateway-input').value.trim();
+      const gatewayTarget = document.getElementById('gateway-input');
+      gatewayTarget.textContent = gatewayVal !== '' ? gatewayVal : 'x.x.x.x';
+
+      // 3. Sinkronisasi Checkbox Game -> Span Output (ID tanpa tanda '-')
+      const checkboxes = document.querySelectorAll('#myTable input[type="checkbox"]');
+      let selectedCount = 0;
+
+      checkboxes.forEach((cb) => {
+        const targetId = cb.id.replace(/-/g, '');
+        const outputSpan = document.getElementById(targetId);
+        if (outputSpan) {
+          if (cb.checked) {
+            outputSpan.style.display = 'inline';
+            selectedCount++;
+          } else {
+            outputSpan.style.display = 'none';
+          }
+        }
+      });
+
+      // Update badge penghitung & teks petunjuk kosong
+      const counterBadge = document.getElementById('selected-counter');
+      const emptyHint = document.getElementById('empty-game-hint');
+      if (counterBadge) {
+        counterBadge.textContent = selectedCount + ' Game dipilih';
+      }
+      if (emptyHint) {
+        emptyHint.style.display = selectedCount === 0 ? 'inline' : 'none';
+      }
+    }
+
+    /**
+     * Pilih atau batalkan semua game sekaligus
+     */
+    function toggleAllGames(state) {
+      const checkboxes = document.querySelectorAll('#myTable input[type="checkbox"]');
+      checkboxes.forEach((cb) => {
+        cb.checked = state;
+      });
+      myFunction();
+    }
+
+    /**
+     * Shortcut untuk mencentang game populer (ML, FF, PUBG, Genshin, Valorant, DOTA 2)
+     */
+    function selectPopularGames() {
+      toggleAllGames(false);
+      const popularIds = [
+        'MobileLegends-Mobile',
+        'FreeFire-Mobile',
+        'PUBG-Mobile',
+        'GenshinImpact-Mobile',
+        'CODCallOfDuty-Mobile',
+        'Roblox-Mobile',
+        'Valorant-PC',
+        'Dota2Steam-PC',
+        'PointBlank-PC'
+      ];
+      popularIds.forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.checked = true;
+      });
+      myFunction();
+    }
+
+    /**
+     * Reset semua input dan pilihan game
+     */
+    function resetAll() {
+      document.getElementById('ros-list').value = 'ros6';
+      document.getElementById('ip-gateway-input').value = '';
+      document.getElementById('myInput').value = '';
+      myFunctionGames();
+      toggleAllGames(false);
+    }
+
+    /**
+     * Salin teks yang terlihat saja ke clipboard (mengabaikan span yang display:none)
+     */
+    function copyVisibleText(element, feedbackMessage) {
+      const selection = window.getSelection();
+      const range = document.createRange();
+      range.selectNodeContents(element);
+      selection.removeAllRanges();
+      selection.addRange(range);
+
+      try {
+        document.execCommand('copy');
+        const statusEl = document.getElementById('copy-status');
+        if (statusEl) {
+          statusEl.textContent = feedbackMessage;
+          statusEl.style.display = 'inline-block';
+          clearTimeout(window._copyTimer);
+          window._copyTimer = setTimeout(() => {
+            statusEl.style.display = 'none';
+          }, 2600);
+        }
+      } catch (err) {
+        console.error('Gagal menyalin teks:', err);
+      }
+
+      selection.removeAllRanges();
+    }
+
+    function copyMainScript() {
+      const scriptContainer = document.getElementById('showScript');
+      copyVisibleText(scriptContainer, 'Script berhasil disalin ke clipboard!');
+    }
+
+    function copyRemoverScript() {
+      const removerContainer = document.getElementById('removerScript');
+      copyVisibleText(removerContainer, 'Remover script berhasil disalin!');
+    }
+
+    // Inisialisasi saat halaman dimuat
+    window.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('year').textContent = new Date().getFullYear();
+      myFunction();
+    });
+  </script>
+</body>
+</html>

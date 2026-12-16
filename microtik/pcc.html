@@ -1,0 +1,1085 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MikroTik LB PCC Script Generator - KALIWARU.NET</title>
+  <meta name="description" content="MikroTik Load Balancing PCC (LB PCC) Script Generator untuk RouterOS v6 dan v7 by KALIWARU.NET (kaliwarunet.my.id)">
+  <meta name="keywords" content="mikrotik, load balancing, pcc, lb pcc, routeros v6, routeros v7, multi wan, kaliwarunet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    /* ==========================================================================
+       KALIWARU.NET - MikroTik LB PCC Script Generator
+       Theme: Crisp Blue & White (#0284c7 / #0369a1 / #f0f9ff / #ffffff)
+       ========================================================================== */
+    :root {
+      --primary: #0284c7;
+      --primary-dark: #0369a1;
+      --primary-light: #e0f2fe;
+      --primary-soft: #f0f9ff;
+      --bg-page: #f1f5f9;
+      --bg-card: #ffffff;
+      --border-color: #cbd5e1;
+      --border-subtle: #e2e8f0;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --text-light: #64748b;
+      --success: #059669;
+      --accent-orange: #ea580c;
+      --radius-md: 8px;
+      --radius-lg: 12px;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.08);
+      --shadow-md: 0 4px 12px rgba(2, 132, 199, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 14px;
+      color: var(--text-main);
+      background-color: var(--bg-page);
+      background-image: radial-gradient(#cbd5e1 0.75px, transparent 0.75px);
+      background-size: 20px 20px;
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    a {
+      color: var(--primary);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    a:hover {
+      color: var(--primary-dark);
+      text-decoration: underline;
+    }
+
+    #wrap {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 16px 12px 32px;
+    }
+
+    /* Top Navigation Bar */
+    .mymenu {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 10px 16px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none !important;
+    }
+
+    .brand-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 16px;
+      box-shadow: 0 2px 6px rgba(2, 132, 199, 0.3);
+      flex-shrink: 0;
+    }
+
+    .brand-text {
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text-main);
+    }
+
+    .brand-text span {
+      color: var(--primary);
+    }
+
+    .brand-sub {
+      display: block;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-light);
+      margin-top: -2px;
+    }
+
+    .mymenu ul {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .mymenu ul li a {
+      display: inline-block;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-light);
+      border-radius: 6px;
+      transition: all 0.2s ease;
+    }
+
+    .mymenu ul li a:hover {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+      text-decoration: none;
+    }
+
+    /* Header Banner */
+    .header {
+      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+      color: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 16px 20px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .header h1 {
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      color: #ffffff;
+    }
+
+    .header h1 span {
+      color: #bae6fd;
+    }
+
+    .header-tag {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    /* Main Two-Column Layout */
+    .main-wrap {
+      display: flex;
+      align-items: stretch;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+    }
+
+    .sidebar {
+      width: 37%;
+      background-color: var(--primary-soft);
+      border-right: 1px solid var(--border-subtle);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .content {
+      width: 63%;
+      background: var(--bg-card);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .form-group {
+      margin-bottom: 11px;
+    }
+
+    label.field-label {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--primary-dark);
+      margin-bottom: 4px;
+    }
+
+    input[type=text],
+    select {
+      width: 100%;
+      padding: 7px 10px;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      background-color: #ffffff;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 13px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    input[type=text]:focus,
+    select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15);
+    }
+
+    input[type=text]:disabled {
+      background-color: #e2e8f0;
+      color: #94a3b8;
+      cursor: not-allowed;
+    }
+
+    .helper-box {
+      background: #ffffff;
+      border: 1px solid #bae6fd;
+      border-left: 3px solid var(--primary);
+      border-radius: 6px;
+      padding: 8px 10px;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+      line-height: 1.45;
+    }
+
+    .helper-box code {
+      font-family: 'JetBrains Mono', monospace;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      padding: 1px 4px;
+      border-radius: 4px;
+      font-size: 11px;
+    }
+
+    /* WAN Table Styling */
+    .wan-table-wrap {
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 8px;
+      margin-bottom: 12px;
+    }
+
+    .wan-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .wan-table th {
+      text-align: left;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--primary-dark);
+      padding: 4px 4px 6px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .wan-table td {
+      padding: 5px 3px;
+      vertical-align: middle;
+    }
+
+    .wan-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--primary-dark);
+      background: var(--primary-light);
+      padding: 4px 7px;
+      border-radius: 5px;
+      white-space: nowrap;
+    }
+
+    .wan-row.disabled-row .wan-badge {
+      background: #e2e8f0;
+      color: #94a3b8;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 8px;
+      margin-top: auto;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      border-radius: var(--radius-md);
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: #ffffff;
+      flex: 1;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--primary-dark);
+    }
+
+    .btn-secondary {
+      background-color: #ffffff;
+      color: var(--text-muted);
+      border-color: var(--border-color);
+      flex: 1;
+    }
+
+    .btn-secondary:hover {
+      background-color: #e2e8f0;
+      color: var(--text-main);
+    }
+
+    /* Output Area */
+    .output-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .output-title {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--primary-dark);
+    }
+
+    .selected-badge {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      border: 1px solid #bae6fd;
+    }
+
+    .list-output-content {
+      border-radius: var(--radius-md);
+      height: 550px;
+      background: #f8fafc;
+      overflow: auto;
+      width: 100%;
+      padding: 14px;
+      border: 1px solid var(--border-color);
+      white-space: pre;
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12.2px;
+      line-height: 1.55;
+      color: #1e293b;
+    }
+
+    .c-banner {
+      color: var(--primary-dark);
+      font-weight: 600;
+    }
+
+    .c-sec {
+      color: #0f172a;
+      font-weight: 700;
+    }
+
+    .c-note {
+      color: var(--accent-orange);
+      font-weight: 600;
+    }
+
+    .c-ok {
+      color: var(--success);
+      font-weight: 600;
+    }
+
+    .copy-bar {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .copy-hint {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .copy-status {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--success);
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      padding: 5px 10px;
+      border-radius: 6px;
+      display: none;
+    }
+
+    /* Footer & Remover Script */
+    .footer {
+      margin-top: 16px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      font-size: 13px;
+      color: var(--text-muted);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .remover-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .remover-title {
+      color: var(--primary-dark);
+      font-weight: 700;
+      font-size: 13px;
+    }
+
+    .btn-mini {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      border: 1px solid #bae6fd;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .btn-mini:hover {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .remover-box {
+      background: #f8fafc;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: #334155;
+      overflow-x: auto;
+      white-space: pre;
+      line-height: 1.6;
+    }
+
+    .copyright-bar {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      color: var(--text-light);
+    }
+
+    @media screen and (max-width: 820px) {
+      .main-wrap {
+        flex-direction: column;
+      }
+
+      .sidebar,
+      .content {
+        width: 100%;
+      }
+
+      .sidebar {
+        border-right: none;
+        border-bottom: 1px solid var(--border-subtle);
+      }
+
+      .list-output-content {
+        height: 400px;
+      }
+
+      .header h1 {
+        font-size: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="wrap">
+    <!-- Top Menu -->
+    <div id="mymenu" class="mymenu">
+      <a href="https://kaliwarunet.my.id" target="_blank" rel="noopener" class="brand-link">
+        <div class="brand-badge">K</div>
+        <div>
+          <div class="brand-text"><span>KALIWARU</span>.NET</div>
+          <span class="brand-sub">kaliwarunet.my.id &bull; MikroTik LB PCC Generator</span>
+        </div>
+      </a>
+      <ul>
+        <li><a href="https://kaliwarunet.my.id" target="_blank" rel="noopener">HOME</a></li>
+        <li><a href="#mymenu" onclick="applyPreset4Wan(); return false;">PRESET 4 WAN</a></li>
+        <li><a href="#remover-section">REMOVE SCRIPT</a></li>
+        <li><a href="#mymenu" onclick="resetForm(); return false;">RESET</a></li>
+      </ul>
+    </div>
+
+    <!-- Header -->
+    <div class="header">
+      <h1>MIKROTIK <span>LOAD BALANCING PCC</span> SCRIPT GENERATOR</h1>
+      <span class="header-tag">RouterOS v6 &amp; v7 &bull; 2 to 6 WAN</span>
+    </div>
+
+    <!-- Main Container -->
+    <div class="main-wrap">
+      <!-- Left Sidebar -->
+      <div class="sidebar">
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label class="field-label" for="wan-count">Your Line WAN ISP</label>
+            <select id="wan-count" onchange="handleWanCountChange()">
+              <option value="2" selected>2 Line WAN ISP</option>
+              <option value="3">3 Line WAN ISP</option>
+              <option value="4">4 Line WAN ISP</option>
+              <option value="5">5 Line WAN ISP</option>
+              <option value="6">6 Line WAN ISP</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="field-label" for="ros-version">RouterOS Version</label>
+            <select id="ros-version" onchange="generatePccScript()">
+              <option value="ros6">RouterOS v6.xx</option>
+              <option value="ros7" selected>RouterOS v7.xx</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label class="field-label" for="local-target">Local Target</label>
+            <select id="local-target" onchange="handleLocalTargetChange()">
+              <option value="address-list" selected>IP Address List</option>
+              <option value="in-interface">In. Interface</option>
+              <option value="in-interface-list">In. Interface List</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="field-label" for="pcc-classifier">PCC Classifier</label>
+            <select id="pcc-classifier" onchange="generatePccScript()">
+              <option value="both-addresses-and-ports" selected>both-addresses-and-ports</option>
+              <option value="both-addresses">both-addresses</option>
+              <option value="src-address-and-port">src-address-and-port</option>
+              <option value="src-address">src-address</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group" id="interface-target-group" style="display:none;">
+          <label class="field-label" for="interface-target-input" id="interface-target-label">In. Interface Name</label>
+          <input type="text" id="interface-target-input" value="bridge-lan" oninput="generatePccScript()" placeholder="ex: bridge-lan atau ether5-LAN">
+        </div>
+
+        <div class="form-group">
+          <label class="field-label" for="check-gateway">Failover Check Gateway</label>
+          <select id="check-gateway" onchange="generatePccScript()">
+            <option value="ping" selected>check-gateway=ping (Auto Failover)</option>
+            <option value="arp">check-gateway=arp</option>
+            <option value="none">Tanpa check-gateway</option>
+          </select>
+        </div>
+
+        <div class="helper-box">
+          <strong>Info Gateway:</strong> Untuk gateway IP yang sama antar modem, gunakan format <code>192.168.1.1%ether1</code>. Untuk PPPoE Client, isi langsung nama interface seperti <code>pppoe-out1</code>.
+        </div>
+
+        <!-- WAN ISP 1 - 6 Inputs -->
+        <div class="wan-table-wrap">
+          <table class="wan-table">
+            <thead>
+              <tr>
+                <th style="width:62px;">Line</th>
+                <th>WAN Interface</th>
+                <th>Gateway ISP</th>
+              </tr>
+            </thead>
+            <tbody id="wan-rows-body">
+              <tr class="wan-row" id="row-wan-1">
+                <td><span class="wan-badge">ISP-1</span></td>
+                <td><input type="text" id="wan-if-1" value="ether1" oninput="generatePccScript()" placeholder="ether1"></td>
+                <td><input type="text" id="wan-gw-1" value="192.168.1.1" oninput="generatePccScript()" placeholder="192.168.1.1"></td>
+              </tr>
+              <tr class="wan-row" id="row-wan-2">
+                <td><span class="wan-badge">ISP-2</span></td>
+                <td><input type="text" id="wan-if-2" value="ether2" oninput="generatePccScript()" placeholder="ether2"></td>
+                <td><input type="text" id="wan-gw-2" value="192.168.2.1" oninput="generatePccScript()" placeholder="192.168.2.1"></td>
+              </tr>
+              <tr class="wan-row" id="row-wan-3">
+                <td><span class="wan-badge">ISP-3</span></td>
+                <td><input type="text" id="wan-if-3" value="ether3" oninput="generatePccScript()" placeholder="ether3"></td>
+                <td><input type="text" id="wan-gw-3" value="192.168.3.1" oninput="generatePccScript()" placeholder="192.168.3.1"></td>
+              </tr>
+              <tr class="wan-row" id="row-wan-4">
+                <td><span class="wan-badge">ISP-4</span></td>
+                <td><input type="text" id="wan-if-4" value="ether4" oninput="generatePccScript()" placeholder="ether4"></td>
+                <td><input type="text" id="wan-gw-4" value="192.168.4.1" oninput="generatePccScript()" placeholder="192.168.4.1"></td>
+              </tr>
+              <tr class="wan-row" id="row-wan-5">
+                <td><span class="wan-badge">ISP-5</span></td>
+                <td><input type="text" id="wan-if-5" value="ether5" oninput="generatePccScript()" placeholder="ether5"></td>
+                <td><input type="text" id="wan-gw-5" value="192.168.5.1" oninput="generatePccScript()" placeholder="192.168.5.1"></td>
+              </tr>
+              <tr class="wan-row" id="row-wan-6">
+                <td><span class="wan-badge">ISP-6</span></td>
+                <td><input type="text" id="wan-if-6" value="ether6" oninput="generatePccScript()" placeholder="ether6"></td>
+                <td><input type="text" id="wan-gw-6" value="192.168.6.1" oninput="generatePccScript()" placeholder="192.168.6.1"></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary" onclick="generatePccScript()">Generate</button>
+          <button type="button" class="btn btn-secondary" onclick="resetForm()">Clear All</button>
+        </div>
+      </div>
+
+      <!-- Right Content Area -->
+      <div class="content">
+        <div class="output-header">
+          <span class="output-title">Script Generator Result</span>
+          <span class="selected-badge" id="summary-badge">2 Line WAN &bull; RouterOS v7</span>
+        </div>
+
+        <div class="list-output-content">
+          <div id="showScript"></div>
+        </div>
+
+        <div class="copy-bar">
+          <button id="copyscript" type="button" class="btn btn-primary" style="flex:0 0 auto; padding: 9px 18px;" onclick="copyMainScript()">Copy Script</button>
+          <button type="button" class="btn btn-secondary" style="flex:0 0 auto; padding: 9px 14px;" onclick="downloadRscFile()">Download .rsc</button>
+          <span class="copy-hint">Copy-Paste to Terminal.</span>
+          <span id="copy-status" class="copy-status">Script berhasil disalin!</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer & Script Remover -->
+    <div id="remover-section" class="footer">
+      <div class="remover-header">
+        <span class="remover-title"># This Script for remove all LB PCC Script from this Generator:</span>
+        <button type="button" class="btn-mini" onclick="copyRemoverScript()">Copy Remover</button>
+      </div>
+      <div class="remover-box" id="removerScript">/ip route remove [find comment="LB PCC by kaliwarunet.my.id"]
+/ip firewall mangle remove [find comment="LB PCC by kaliwarunet.my.id"]
+/ip firewall nat remove [find comment="LB PCC by kaliwarunet.my.id"]
+/ip firewall address-list remove [find list="LOCAL-IP"]
+/routing table remove [find comment="LB PCC by kaliwarunet.my.id"]</div>
+
+      <div class="copyright-bar">
+        <div>
+          &copy; Copyright <span id="year">2026</span> <a href="https://kaliwarunet.my.id" target="_blank" rel="noopener">KALIWARU.NET</a> (kaliwarunet.my.id) &mdash; All Rights Reserved.
+        </div>
+        <div>
+          MikroTik Load Balancing PCC Generator
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const COMMENT_TAG = 'LB PCC by kaliwarunet.my.id';
+
+    /**
+     * Format tanggal & waktu untuk header banner script
+     */
+    function getFormattedDateTime() {
+      const now = new Date();
+      const pad = (n) => String(n).padStart(2, '0');
+      return (
+        pad(now.getDate()) + '/' +
+        pad(now.getMonth() + 1) + '/' +
+        now.getFullYear() + ' ' +
+        pad(now.getHours()) + ':' +
+        pad(now.getMinutes()) + ':' +
+        pad(now.getSeconds())
+      );
+    }
+
+    /**
+     * Escape karakter HTML agar aman dirender di dalam #showScript
+     */
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    /**
+     * Mengatur aktif/nonaktif baris input WAN 1..6 sesuai pilihan jumlah Line WAN
+     */
+    function handleWanCountChange() {
+      const count = parseInt(document.getElementById('wan-count').value, 10);
+      for (let i = 1; i <= 6; i++) {
+        const row = document.getElementById('row-wan-' + i);
+        const ifInput = document.getElementById('wan-if-' + i);
+        const gwInput = document.getElementById('wan-gw-' + i);
+        const isActive = i <= count;
+
+        ifInput.disabled = !isActive;
+        gwInput.disabled = !isActive;
+        if (isActive) {
+          row.classList.remove('disabled-row');
+          row.style.opacity = '1';
+        } else {
+          row.classList.add('disabled-row');
+          row.style.opacity = '0.55';
+        }
+      }
+      generatePccScript();
+    }
+
+    /**
+     * Menampilkan input Interface Target jika Local Target bukan IP Address List
+     */
+    function handleLocalTargetChange() {
+      const targetType = document.getElementById('local-target').value;
+      const targetGroup = document.getElementById('interface-target-group');
+      const targetLabel = document.getElementById('interface-target-label');
+      const targetInput = document.getElementById('interface-target-input');
+
+      if (targetType === 'address-list') {
+        targetGroup.style.display = 'none';
+      } else if (targetType === 'in-interface') {
+        targetGroup.style.display = 'block';
+        targetLabel.textContent = 'In. Interface (LAN)';
+        targetInput.placeholder = 'ex: bridge-lan atau ether-LAN';
+      } else {
+        targetGroup.style.display = 'block';
+        targetLabel.textContent = 'In. Interface List (LAN)';
+        targetInput.placeholder = 'ex: LAN-LIST';
+      }
+      generatePccScript();
+    }
+
+    /**
+     * Membuat teks script MikroTik PCC lengkap (v6 / v7)
+     */
+    function buildPccLines() {
+      const wanCount = parseInt(document.getElementById('wan-count').value, 10);
+      const rosVersion = document.getElementById('ros-version').value;
+      const localTarget = document.getElementById('local-target').value;
+      const classifier = document.getElementById('pcc-classifier').value;
+      const checkGw = document.getElementById('check-gateway').value;
+      const ifaceTargetVal = (document.getElementById('interface-target-input').value.trim() || 'bridge-lan');
+
+      const wans = [];
+      for (let i = 1; i <= wanCount; i++) {
+        const wanIf = document.getElementById('wan-if-' + i).value.trim() || ('ether' + i);
+        const wanGw = document.getElementById('wan-gw-' + i).value.trim() || ('192.168.' + i + '.1');
+        wans.push({
+          index: i,
+          pccRemainder: i - 1,
+          iface: wanIf,
+          gateway: wanGw,
+          connMark: 'ISP' + i + '_conn',
+          routeTable: 'to_ISP' + i
+        });
+      }
+
+      // Parameter filter target lokal pada mangle prerouting
+      let localMatcher = '';
+      if (localTarget === 'address-list') {
+        localMatcher = 'dst-address-list=!LOCAL-IP src-address-list=LOCAL-IP';
+      } else if (localTarget === 'in-interface') {
+        localMatcher = 'in-interface="' + ifaceTargetVal + '" dst-address-type=!local';
+      } else {
+        localMatcher = 'in-interface-list="' + ifaceTargetVal + '" dst-address-type=!local';
+      }
+
+      const checkGwParam = checkGw !== 'none' ? ' check-gateway=' + checkGw : '';
+      const lines = [];
+
+      // Header Banner
+      lines.push({ type: 'banner', text: '##############################################################' });
+      lines.push({ type: 'banner', text: '# MikroTik Load Balancing PCC Script Generator By KALIWARU.NET' });
+      lines.push({ type: 'banner', text: '# Date/Time: ' + getFormattedDateTime() });
+      lines.push({ type: 'banner', text: '# Created By: KALIWARU.NET - kaliwarunet.my.id' });
+      lines.push({ type: 'banner', text: '# Config: ' + wanCount + ' WAN | ' + (rosVersion === 'ros7' ? 'RouterOS v7' : 'RouterOS v6') + ' | ' + classifier });
+      lines.push({ type: 'banner', text: '##############################################################' });
+
+      // 1. Address List (jika menggunakan IP Address List)
+      if (localTarget === 'address-list') {
+        lines.push({ type: 'sec', text: '/ip firewall address-list' });
+        lines.push({ type: 'cmd', text: 'add list=LOCAL-IP address=10.0.0.0/8 comment="' + COMMENT_TAG + '"' });
+        lines.push({ type: 'cmd', text: 'add list=LOCAL-IP address=172.16.0.0/12 comment="' + COMMENT_TAG + '"' });
+        lines.push({ type: 'cmd', text: 'add list=LOCAL-IP address=192.168.0.0/16 comment="' + COMMENT_TAG + '"' });
+      }
+
+      // 2. NAT Masquerade untuk tiap WAN
+      lines.push({ type: 'sec', text: '/ip firewall nat' });
+      wans.forEach((w) => {
+        lines.push({
+          type: 'cmd',
+          text: 'add action=masquerade chain=srcnat out-interface="' + w.iface + '" comment="' + COMMENT_TAG + '"'
+        });
+      });
+
+      // 3. Routing Table (Khusus RouterOS v7)
+      if (rosVersion === 'ros7') {
+        lines.push({ type: 'sec', text: '/routing table' });
+        wans.forEach((w) => {
+          lines.push({
+            type: 'cmd',
+            text: 'add name=' + w.routeTable + ' fib comment="' + COMMENT_TAG + '"'
+          });
+        });
+      }
+
+      // 4. IP Route (Policy Routing + Failover Default Gateway)
+      lines.push({ type: 'sec', text: '/ip route' });
+      const routeParamName = rosVersion === 'ros7' ? 'routing-table' : 'routing-mark';
+
+      lines.push({ type: 'note', text: '# Policy Routing tiap jalur WAN' });
+      wans.forEach((w) => {
+        lines.push({
+          type: 'cmd',
+          text: 'add dst-address=0.0.0.0/0 gateway=' + w.gateway + checkGwParam + ' distance=1 ' + routeParamName + '=' + w.routeTable + ' comment="' + COMMENT_TAG + '"'
+        });
+      });
+
+      lines.push({ type: 'note', text: '# Default Route & Failover bertingkat' });
+      wans.forEach((w) => {
+        lines.push({
+          type: 'cmd',
+          text: 'add dst-address=0.0.0.0/0 gateway=' + w.gateway + checkGwParam + ' distance=' + w.index + ' comment="' + COMMENT_TAG + '"'
+        });
+      });
+
+      // 5. IP Firewall Mangle (Input, Output, PCC Prerouting, Mark Routing)
+      lines.push({ type: 'sec', text: '/ip firewall mangle' });
+
+      if (localTarget === 'address-list') {
+        lines.push({ type: 'note', text: '# Bypass trafik antar jaringan lokal' });
+        lines.push({
+          type: 'cmd',
+          text: 'add action=accept chain=prerouting dst-address-list=LOCAL-IP src-address-list=LOCAL-IP comment="' + COMMENT_TAG + '"'
+        });
+      }
+
+      lines.push({ type: 'note', text: '# Tandai koneksi masuk dari masing-masing WAN (Input)' });
+      wans.forEach((w) => {
+        lines.push({
+          type: 'cmd',
+          text: 'add action=mark-connection chain=input in-interface="' + w.iface + '" new-connection-mark=' + w.connMark + ' passthrough=yes comment="' + COMMENT_TAG + '"'
+        });
+      });
+
+      lines.push({ type: 'note', text: '# Arahkan balasan koneksi router keluar lewat WAN asal (Output)' });
+      wans.forEach((w) => {
+        lines.push({
+          type: 'cmd',
+          text: 'add action=mark-routing chain=output connection-mark=' + w.connMark + ' new-routing-mark=' + w.routeTable + ' passthrough=no comment="' + COMMENT_TAG + '"'
+        });
+      });
+
+      lines.push({ type: 'note', text: '# Pembagian beban trafik klien menggunakan PCC (' + classifier + ')' });
+      wans.forEach((w) => {
+        lines.push({
+          type: 'cmd',
+          text: 'add action=mark-connection chain=prerouting ' + localMatcher + ' connection-mark=no-mark per-connection-classifier=' + classifier + ':' + wanCount + '/' + w.pccRemainder + ' new-connection-mark=' + w.connMark + ' passthrough=yes comment="' + COMMENT_TAG + '"'
+        });
+      });
+
+      lines.push({ type: 'note', text: '# Routing paket klien ke masing-masing tabel rute WAN' });
+      wans.forEach((w) => {
+        lines.push({
+          type: 'cmd',
+          text: 'add action=mark-routing chain=prerouting ' + localMatcher + ' connection-mark=' + w.connMark + ' new-routing-mark=' + w.routeTable + ' passthrough=no comment="' + COMMENT_TAG + '"'
+        });
+      });
+
+      lines.push({ type: 'ok', text: '# End of LB PCC Script - KALIWARU.NET' });
+
+      return { lines, wanCount, rosVersion };
+    }
+
+    /**
+     * Render script ke area #showScript
+     */
+    function generatePccScript() {
+      const { lines, wanCount, rosVersion } = buildPccLines();
+      const outputEl = document.getElementById('showScript');
+      const badgeEl = document.getElementById('summary-badge');
+
+      const html = lines
+        .map((item) => {
+          const safe = escapeHtml(item.text);
+          if (item.type === 'banner') return '<span class="c-banner">' + safe + '</span>';
+          if (item.type === 'sec') return '<span class="c-sec">' + safe + '</span>';
+          if (item.type === 'note') return '<span class="c-note">' + safe + '</span>';
+          if (item.type === 'ok') return '<span class="c-ok">' + safe + '</span>';
+          return safe;
+        })
+        .join('\n');
+
+      outputEl.innerHTML = html;
+      badgeEl.textContent = wanCount + ' Line WAN • ' + (rosVersion === 'ros7' ? 'RouterOS v7' : 'RouterOS v6');
+    }
+
+    /**
+     * Preset cepat 4 Line WAN (contoh gateway identik menggunakan %interface)
+     */
+    function applyPreset4Wan() {
+      document.getElementById('wan-count').value = '4';
+      document.getElementById('ros-version').value = 'ros7';
+      document.getElementById('local-target').value = 'address-list';
+      document.getElementById('pcc-classifier').value = 'both-addresses-and-ports';
+      document.getElementById('check-gateway').value = 'ping';
+
+      const presetData = [
+        { ifName: 'ether1-ISP1', gw: '192.168.1.1%ether1-ISP1' },
+        { ifName: 'ether2-ISP2', gw: '192.168.1.1%ether2-ISP2' },
+        { ifName: 'ether3-ISP3', gw: '192.168.1.1%ether3-ISP3' },
+        { ifName: 'ether4-ISP4', gw: '192.168.1.1%ether4-ISP4' }
+      ];
+
+      presetData.forEach((item, idx) => {
+        const n = idx + 1;
+        document.getElementById('wan-if-' + n).value = item.ifName;
+        document.getElementById('wan-gw-' + n).value = item.gw;
+      });
+
+      handleLocalTargetChange();
+      handleWanCountChange();
+    }
+
+    /**
+     * Reset seluruh form ke kondisi awal (2 WAN)
+     */
+    function resetForm() {
+      document.getElementById('wan-count').value = '2';
+      document.getElementById('ros-version').value = 'ros7';
+      document.getElementById('local-target').value = 'address-list';
+      document.getElementById('pcc-classifier').value = 'both-addresses-and-ports';
+      document.getElementById('check-gateway').value = 'ping';
+      document.getElementById('interface-target-input').value = 'bridge-lan';
+
+      for (let i = 1; i <= 6; i++) {
+        document.getElementById('wan-if-' + i).value = 'ether' + i;
+        document.getElementById('wan-gw-' + i).value = '192.168.' + i + '.1';
+      }
+
+      handleLocalTargetChange();
+      handleWanCountChange();
+    }
+
+    /**
+     * Salin teks dari elemen target menggunakan execCommand('copy')
+     */
+    function copyElementText(element, msg) {
+      const selection = window.getSelection();
+      const range = document.createRange();
+      range.selectNodeContents(element);
+      selection.removeAllRanges();
+      selection.addRange(range);
+
+      try {
+        document.execCommand('copy');
+        const statusEl = document.getElementById('copy-status');
+        statusEl.textContent = msg;
+        statusEl.style.display = 'inline-block';
+        clearTimeout(window._pccCopyTimer);
+        window._pccCopyTimer = setTimeout(() => {
+          statusEl.style.display = 'none';
+        }, 2600);
+      } catch (err) {
+        console.error('Copy gagal:', err);
+      }
+
+      selection.removeAllRanges();
+    }
+
+    function copyMainScript() {
+      copyElementText(document.getElementById('showScript'), 'Script LB PCC berhasil disalin!');
+    }
+
+    function copyRemoverScript() {
+      copyElementText(document.getElementById('removerScript'), 'Remover script berhasil disalin!');
+    }
+
+    /**
+     * Unduh hasil script sebagai file .rsc siap import ke MikroTik
+     */
+    function downloadRscFile() {
+      const { lines, wanCount, rosVersion } = buildPccLines();
+      const rawText = lines.map((l) => l.text).join('\r\n');
+      const blob = new Blob([rawText], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'kaliwarunet-lb-pcc-' + wanCount + 'wan-' + rosVersion + '.rsc';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    // Inisialisasi saat halaman dimuat
+    window.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('year').textContent = new Date().getFullYear();
+      handleLocalTargetChange();
+      handleWanCountChange();
+    });
+  </script>
+</body>
+</html>

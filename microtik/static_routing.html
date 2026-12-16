@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MikroTik Static Routing Generator - KALIWARU.NET</title>
+  <meta name="description" content="MikroTik Static Routing (YouTube, TikTok, Facebook, WhatsApp, dll.) Script Generator untuk RouterOS v6 dan v7 - KALIWARU.NET">
+  <meta name="keywords" content="Static Routing, YouTube, TikTok, Facebook, WhatsApp, MikroTik, RouterOS, Winbox, Terminal, RSC, PBR">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* Menggunakan font Inter sebagai tipografi utama */
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    /* Menjaga format baris terminal RouterOS agar rapi dan dapat di-scroll horizontal di layar sempit */
+    .terminal-box {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      white-space: nowrap;
+      overflow-x: auto;
+    }
+  </style>
+</head>
+<body class="bg-sky-50 text-slate-900 min-h-screen py-6 px-3 sm:px-6 antialiased">
+  <div class="max-w-4xl mx-auto space-y-4">
+    <!-- Header Navigasi Bertema Biru-Putih KALIWARU.NET -->
+    <header class="bg-gradient-to-r from-sky-800 via-sky-700 to-sky-600 text-white rounded-xl p-5 sm:p-6 shadow-md border border-sky-900/10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <div class="flex items-start sm:items-center gap-3.5">
+        <div class="bg-white/15 border border-white/30 text-white font-bold text-xs sm:text-sm px-3 py-2 rounded-lg tracking-wide shrink-0">
+          KALIWARU.NET
+        </div>
+        <div>
+          <h1 class="text-lg sm:text-xl font-bold leading-snug">
+            MikroTik Static Routing Generator
+          </h1>
+          <p class="text-xs sm:text-sm text-sky-100 mt-0.5">
+            YouTube, TikTok, Facebook, WhatsApp, Streaming &amp; IP List (RouterOS v6 / v7)
+          </p>
+        </div>
+      </div>
+
+      <nav aria-label="Navigasi Portal" class="flex items-center gap-2 self-start sm:self-center">
+        <a href="https://kaliwarunet.my.id" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold bg-white/15 hover:bg-white/25 text-white px-3.5 py-2 rounded-lg border border-white/25 transition">
+          Portal
+        </a>
+        <a href="https://kaliwarunet.my.id/isolir.html" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold bg-white text-sky-800 hover:bg-sky-50 px-3.5 py-2 rounded-lg transition shadow-sm">
+          Isolir
+        </a>
+      </nav>
+    </header>
+
+    <!-- Kartu Utama Konfigurasi & Output Script -->
+    <main class="bg-white rounded-xl p-5 sm:p-6 shadow-sm border border-sky-200/80 space-y-6">
+      <div class="border-b border-slate-200 pb-3 flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-base font-bold text-sky-900">
+          Konfigurasi Routing &amp; Script Terminal
+        </h2>
+        <span class="text-xs font-medium bg-sky-100 text-sky-800 px-2.5 py-1 rounded-full">
+          kaliwarunet.my.id
+        </span>
+      </div>
+
+      <!-- Grid Input Konfigurasi -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <!-- Dropdown Routing Options -->
+        <div class="flex flex-col">
+          <label for="routing-list" class="text-sm font-semibold text-slate-800 mb-1.5">
+            Routing Options
+          </label>
+          <select id="routing-list" onchange="generateRoutingScript()" class="w-full px-3.5 py-2.5 text-sm bg-sky-50/70 focus:bg-white text-slate-900 border border-slate-300 focus:border-sky-600 rounded-lg outline-none focus:ring-2 focus:ring-sky-500/20 transition">
+            <option disabled value="">----------- Streaming</option>
+            <option value="Youtube" selected>Youtube</option>
+            <option value="Tiktok">Tiktok</option>
+            <option value="Vidio">Vidio</option>
+            <option value="Iflix">Iflix</option>
+            <option value="Netflix">Netflix</option>
+            <option disabled value="">----------- Social Media</option>
+            <option value="Facebook">Facebook</option>
+            <option value="Instagram">Instagram</option>
+            <option value="WhatsApp">WhatsApp</option>
+            <option value="Twitter">Twitter</option>
+            <option value="Telegram">Telegram</option>
+            <option value="Threads">Threads</option>
+            <option disabled value="">----------- E-Commerce</option>
+            <option value="Shopee">Shopee</option>
+            <option value="Tokopedia">Tokopedia</option>
+            <option value="Bukalapak">Bukalapak</option>
+            <option value="Lazada">Lazada</option>
+            <option disabled value="">----------- Video Conference</option>
+            <option value="Zoom">Zoom Meeting</option>
+            <option value="Teams">Microsoft Teams</option>
+            <option value="Meet">Google Meet</option>
+            <option disabled value="">----------- Other List IP</option>
+            <option value="Meta">Meta</option>
+            <option value="Google">Google</option>
+            <option value="Speedtest">Speedtest</option>
+            <option value="GGC">GGC (Google Global Cache)</option>
+            <option value="NICE-OIXP">Nice IIX or OIXP (Indonesia)</option>
+            <option value="Bank-Indonesia">All Indonesian Bank</option>
+          </select>
+        </div>
+
+        <!-- Dropdown ROS Version -->
+        <div class="flex flex-col">
+          <label for="ros-list" class="text-sm font-semibold text-slate-800 mb-1.5">
+            ROS Version
+          </label>
+          <select id="ros-list" onchange="toggleRosVersion(); generateRoutingScript();" class="w-full px-3.5 py-2.5 text-sm bg-sky-50/70 focus:bg-white text-slate-900 border border-slate-300 focus:border-sky-600 rounded-lg outline-none focus:ring-2 focus:ring-sky-500/20 transition">
+            <option value="ros6" selected>RouterOS v6.xx</option>
+            <option value="ros7">RouterOS v7.xx</option>
+          </select>
+        </div>
+
+        <!-- Input ISP Gateway -->
+        <div class="flex flex-col">
+          <label for="gateway-option" class="text-sm font-semibold text-slate-800 mb-1.5">
+            ISP Gateway
+          </label>
+          <input type="text" id="gateway-option" value="0.0.0.0" placeholder="ex: 192.168.2.1" oninput="generateRoutingScript()" class="w-full px-3.5 py-2.5 text-sm bg-sky-50/70 focus:bg-white text-slate-900 border border-slate-300 focus:border-sky-600 rounded-lg outline-none focus:ring-2 focus:ring-sky-500/20 transition">
+        </div>
+
+        <!-- Input Routing Mark -->
+        <div class="flex flex-col">
+          <label for="routing-mark" class="text-sm font-semibold text-slate-800 mb-1.5">
+            Routing Mark
+          </label>
+          <input type="text" id="routing-mark" value="To-ISP-1" placeholder="ex: To-ISP-1" oninput="generateRoutingScript()" class="w-full px-3.5 py-2.5 text-sm bg-sky-50/70 focus:bg-white text-slate-900 border border-slate-300 focus:border-sky-600 rounded-lg outline-none focus:ring-2 focus:ring-sky-500/20 transition">
+        </div>
+      </div>
+
+      <!-- Tombol Generate & Notifikasi Status Salin -->
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+        <button type="button" id="bt" onclick="generateRoutingScript()" class="bg-sky-700 hover:bg-sky-800 active:bg-sky-900 text-white text-sm font-semibold px-5 py-2.5 rounded-lg shadow-sm transition cursor-pointer">
+          Generate Script
+        </button>
+        <div id="copy-status" role="status" aria-live="polite" class="text-xs sm:text-sm font-semibold text-sky-700 min-h-[20px]"></div>
+      </div>
+
+      <!-- STEP 1 -->
+      <section class="space-y-2 pt-2">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-sm font-bold text-sky-900">
+            STEP 1 — Download Address List RSC
+          </h3>
+          <button type="button" onclick="copyStep('list-output-content', 'STEP 1')" class="bg-sky-100 hover:bg-sky-200 text-sky-900 border border-sky-300 text-xs font-semibold px-3.5 py-2 rounded-lg transition cursor-pointer">
+            Copy STEP 1
+          </button>
+        </div>
+        <div id="list-output-content" class="terminal-box bg-slate-900 text-slate-100 text-xs sm:text-[13px] leading-relaxed p-4 rounded-xl border border-slate-800">
+          <span class="text-sky-400 font-semibold">## STEP 1 - Copy Paste to Terminal</span><br>
+          /file remove "<span class="text-sky-300">Mikrotik-<span id="remove1">Youtube</span>.rsc</span>"<br>
+          /tool fetch url="https://raw.githubusercontent.com/buananetpbun/buananetpbun.github.io/main/mikrotik/mikrotik-routeros-rsc/<span class="text-sky-300">Mikrotik-<span id="tool-fetch">Youtube</span>.rsc</span>" dst-path="<span class="text-sky-300">Mikrotik-<span id="dst-path">Youtube</span>.rsc</span>"
+        </div>
+      </section>
+
+      <!-- STEP 2 -->
+      <section class="space-y-2 pt-2">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-sm font-bold text-sky-900">
+            STEP 2 — Import &amp; Apply Route / Mangle
+          </h3>
+          <button type="button" onclick="copyStep('list-output-content2', 'STEP 2')" class="bg-sky-100 hover:bg-sky-200 text-sky-900 border border-sky-300 text-xs font-semibold px-3.5 py-2 rounded-lg transition cursor-pointer">
+            Copy STEP 2
+          </button>
+        </div>
+        <div id="list-output-content2" class="terminal-box bg-slate-900 text-slate-100 text-xs sm:text-[13px] leading-relaxed p-4 rounded-xl border border-slate-800">
+          <span class="text-sky-400 font-semibold">## STEP 2 - Copy Paste to Terminal</span><br>
+          /import file-name="<span class="text-sky-300">Mikrotik-<span id="import-file">Youtube</span>.rsc</span>"<br>
+          /file remove "<span class="text-sky-300">Mikrotik-<span id="remove2">Youtube</span>.rsc</span>"<br>
+          <span id="rule-ros6">
+            /ip route add check-gateway=ping distance=1 gateway="<span class="text-sky-300" id="ip-gateway1">0.0.0.0</span>" routing-mark="<span class="text-sky-300" id="ip-routing1">To-ISP-1</span>" comment="<span class="text-sky-300">Route by kaliwarunet.my.id</span>"<br>
+          </span>
+          <span id="rule-ros7" style="display:none">
+            /routing table add name="<span class="text-sky-300" id="routing-table">To-ISP-1</span>" fib comment="<span class="text-sky-300">Route by kaliwarunet.my.id</span>"<br>
+            /ip route add check-gateway=ping distance=1 gateway="<span class="text-sky-300" id="ip-gateway2">0.0.0.0</span>" routing-table="<span class="text-sky-300" id="ip-routing2">To-ISP-1</span>" comment="<span class="text-sky-300">Route by kaliwarunet.my.id</span>"<br>
+          </span>
+          /ip firewall mangle rem [find comment="<span class="text-sky-300"><span id="comment1">Youtube</span> - kaliwarunet.my.id</span>"]<br>
+          /ip firewall mangle add action=mark-routing chain=prerouting src-address-list=<span class="text-sky-300">LOCAL-IP</span> dst-address-list="<span class="text-sky-300">Mikrotik-<span id="add-list">Youtube</span></span>" new-routing-mark="<span class="text-sky-300" id="new-routing-mark">To-ISP-1</span>" comment="<span class="text-sky-300"><span id="comment2">Youtube</span> - kaliwarunet.my.id</span>" passthrough=no place-before=*0<br>
+          /ip firewall address-list add address=<span class="text-sky-300">192.168.0.0/16</span> list=<span class="text-sky-300">LOCAL-IP</span> comment="<span class="text-sky-300">LOCAL IP - kaliwarunet.my.id</span>"<br>
+          /ip firewall address-list add address=<span class="text-sky-300">172.16.0.0/12</span> list=<span class="text-sky-300">LOCAL-IP</span> comment="<span class="text-sky-300">LOCAL IP - kaliwarunet.my.id</span>"<br>
+          /ip firewall address-list add address=<span class="text-sky-300">10.0.0.0/8</span> list=<span class="text-sky-300">LOCAL-IP</span> comment="<span class="text-sky-300">LOCAL IP - kaliwarunet.my.id</span>"
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="text-center text-xs text-slate-600 py-2">
+      &copy; <span id="year">2026</span> <a href="https://kaliwarunet.my.id" target="_blank" rel="noopener noreferrer" class="text-sky-800 font-semibold hover:underline">KALIWARU.NET</a> &mdash; MikroTik RouterOS Static Routing Utility
+    </footer>
+  </div>
+
+  <script>
+    // Mengatur tahun berjalan secara otomatis pada footer
+    try {
+      document.getElementById("year").textContent = String(new Date().getFullYear());
+    } catch (err) {
+      // Fallback tahun statis tetap tersedia di HTML
+    }
+
+    // Mengalihkan blok rule routing antara RouterOS v6 (routing-mark) dan RouterOS v7 (/routing table + routing-table)
+    function toggleRosVersion() {
+      try {
+        const ros = document.getElementById("ros-list").value;
+        const ros6El = document.getElementById("rule-ros6");
+        const ros7El = document.getElementById("rule-ros7");
+
+        if (ros === "ros7") {
+          ros6El.style.display = "none";
+          ros7El.style.display = "inline";
+        } else {
+          ros6El.style.display = "inline";
+          ros7El.style.display = "none";
+        }
+      } catch (err) {
+        showCopyStatus("Gagal mengubah mode versi RouterOS.");
+      }
+    }
+
+    // Memperbarui seluruh placeholder script berdasarkan pilihan Routing, Gateway, dan Routing Mark
+    function generateRoutingScript() {
+      try {
+        const routingSelect = document.getElementById("routing-list");
+        const routing = routingSelect.value || "Youtube";
+        const gatewayRaw = document.getElementById("gateway-option").value.trim();
+        const markRaw = document.getElementById("routing-mark").value.trim();
+
+        const gateway = gatewayRaw !== "" ? gatewayRaw : "0.0.0.0";
+        const mark = markRaw !== "" ? markRaw : "To-ISP-1";
+
+        const routingTargets = [
+          "remove1",
+          "tool-fetch",
+          "dst-path",
+          "import-file",
+          "remove2",
+          "comment1",
+          "add-list",
+          "comment2"
+        ];
+
+        routingTargets.forEach(function (id) {
+          const el = document.getElementById(id);
+          if (el) {
+            el.textContent = routing;
+          }
+        });
+
+        ["ip-gateway1", "ip-gateway2"].forEach(function (id) {
+          const el = document.getElementById(id);
+          if (el) {
+            el.textContent = gateway;
+          }
+        });
+
+        ["ip-routing1", "routing-table", "ip-routing2", "new-routing-mark"].forEach(function (id) {
+          const el = document.getElementById(id);
+          if (el) {
+            el.textContent = mark;
+          }
+        });
+      } catch (err) {
+        showCopyStatus("Terjadi kesalahan saat memperbarui script.");
+      }
+    }
+
+    // Menampilkan pesan status penyalinan tanpa menggunakan alert()
+    function showCopyStatus(message) {
+      const statusEl = document.getElementById("copy-status");
+      if (statusEl) {
+        statusEl.textContent = message;
+      }
+    }
+
+    // Menyalin isi blok STEP 1 atau STEP 2 ke clipboard dengan fallback execCommand
+    function copyStep(elementId, stepName) {
+      try {
+        const el = document.getElementById(elementId);
+        if (!el) return;
+
+        const text = el.innerText.trim();
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+          navigator.clipboard.writeText(text).then(function () {
+            showCopyStatus(stepName + " berhasil disalin ke clipboard.");
+          }).catch(function () {
+            fallbackCopy(text, stepName);
+          });
+        } else {
+          fallbackCopy(text, stepName);
+        }
+      } catch (err) {
+        fallbackCopy("", stepName);
+      }
+    }
+
+    // Metode cadangan penyalinan teks menggunakan textarea + document.execCommand('copy')
+    function fallbackCopy(text, stepName) {
+      let ta = null;
+      try {
+        const sourceEl = document.getElementById(stepName === "STEP 1" ? "list-output-content" : "list-output-content2");
+        const contentToCopy = text || (sourceEl ? sourceEl.innerText.trim() : "");
+
+        ta = document.createElement("textarea");
+        ta.value = contentToCopy;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+
+        const ok = document.execCommand("copy");
+        if (ok) {
+          showCopyStatus(stepName + " berhasil disalin ke clipboard.");
+        } else {
+          showCopyStatus("Gagal menyalin otomatis, silakan salin manual dari kotak terminal.");
+        }
+      } catch (err) {
+        showCopyStatus("Gagal menyalin otomatis, silakan salin manual dari kotak terminal.");
+      } finally {
+        if (ta && ta.parentNode) {
+          ta.parentNode.removeChild(ta);
+        }
+      }
+    }
+
+    // Inisialisasi tampilan awal saat halaman dimuat
+    window.addEventListener("DOMContentLoaded", function () {
+      toggleRosVersion();
+      generateRoutingScript();
+    });
+  </script>
+</body>
+</html>

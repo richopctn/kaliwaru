@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KALIWARUNET - MikroTik Burst Limit Calculator</title>
+    <!-- Memuat Tailwind CSS untuk utilitas responsif & tata letak modern -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+      body {
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+        background-color: #ffffff;
+        color: #1e293b;
+        margin: 0;
+        padding: 0;
+      }
+      input[type="text"]:focus {
+        outline: none;
+        border-color: #0284c7;
+        box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15);
+      }
+    </style>
+  </head>
+  <body class="min-h-screen bg-white text-slate-800 antialiased">
+    <!-- Bar Navigasi Atas Putih Bersih dengan Logo KALIWARUNET -->
+    <nav class="w-full bg-white border-b border-slate-200 sticky top-0 z-10">
+      <div class="max-w-[960px] mx-auto px-4 py-3.5 flex flex-col sm:flex-row items-center justify-between gap-2">
+        <!-- Logo & Nama Brand -->
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-sky-50 border border-sky-200 flex items-center justify-center shadow-xs">
+            <!-- Ikon Jaringan / Router SVG -->
+            <svg class="w-6 h-6 text-sky-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="14" width="20" height="6" rx="2" />
+              <path d="M6 14V9a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v5" />
+              <path d="M12 7V3" />
+              <circle cx="12" cy="3" r="1" fill="currentColor" />
+              <line x1="6" y1="17" x2="6.01" y2="17" />
+              <line x1="10" y1="17" x2="10.01" y2="17" />
+              <line x1="14" y1="17" x2="18" y2="17" />
+            </svg>
+          </div>
+          <div>
+            <div class="flex items-center gap-1.5">
+              <span class="text-xl font-extrabold tracking-tight text-slate-900">KALIWARU<span class="text-sky-600">NET</span></span>
+              <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-sky-50 text-sky-700 border border-sky-200">KALIWARU.NET</span>
+            </div>
+            <p class="text-xs text-slate-500 font-medium">Network Tools &amp; RouterOS Utility</p>
+          </div>
+        </div>
+
+        <!-- Badge Informasi RouterOS -->
+        <div class="flex items-center gap-2 text-xs font-semibold text-slate-600 bg-slate-50 border border-slate-200 px-3 py-1.5 rounded-lg">
+          <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+          <span>RouterOS v6 / v7 Ready</span>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Kontainer Utama -->
+    <div class="max-w-[960px] mx-auto px-4 py-6 sm:py-8">
+      <!-- Header Judul Kalkulator -->
+      <header class="mb-6 text-center">
+        <h1 class="text-slate-900 text-xl sm:text-2xl font-extrabold tracking-tight">
+          MIKROTIK <span class="text-sky-600">BURST LIMIT</span> CALCULATOR
+        </h1>
+        <p class="text-xs sm:text-sm text-slate-500 mt-1">
+          Hitung otomatis parameter Queue Simple, Queue Tree, Hotspot, dan PPPoE Rate Limit
+        </p>
+      </header>
+
+      <!-- Layout Dua Kolom Responsif -->
+      <main class="flex flex-col lg:flex-row gap-5 items-stretch">
+        <!-- Panel Kiri: Input Upload & Download + Rumus -->
+        <section class="w-full lg:w-[53%] bg-white border border-slate-200 rounded-xl p-4 sm:p-5 shadow-sm flex flex-col justify-between">
+          <div class="flex flex-col md:flex-row gap-4">
+            <!-- Kolom Target Upload -->
+            <div class="w-full md:w-1/2 md:border-r md:border-slate-200 md:pr-4 pb-4 md:pb-0 border-b md:border-b-0 border-slate-200">
+              <div class="border-b border-slate-200 pb-2 mb-3 flex items-center justify-between">
+                <span class="font-bold text-xs sm:text-sm text-slate-800 tracking-wide uppercase">TARGET UPLOAD</span>
+                <span class="text-[11px] font-semibold text-sky-600 bg-sky-50 px-2 py-0.5 rounded">TX</span>
+              </div>
+
+              <label for="up-max-limit" class="block text-xs sm:text-sm font-medium text-slate-600 pt-1 pb-1">
+                Max Limit (K/M)
+              </label>
+              <input
+                type="text"
+                id="up-max-limit"
+                value="512K"
+                placeholder="512K"
+                oninput="handleInput(this)"
+                class="w-full px-3 py-2 border border-slate-300 rounded-lg font-bold text-sm bg-white text-emerald-700 mb-2 transition"
+              >
+
+              <label for="up-speed-bonus" class="block text-xs sm:text-sm font-medium text-slate-600 pt-1 pb-1">
+                Burst Limit (K/M)
+              </label>
+              <input
+                type="text"
+                id="up-speed-bonus"
+                value="1M"
+                placeholder="1M"
+                oninput="handleInput(this)"
+                class="w-full px-3 py-2 border border-slate-300 rounded-lg font-bold text-sm bg-white text-sky-600 mb-2 transition"
+              >
+
+              <label for="up-interval-bonus" class="block text-xs sm:text-sm font-medium text-slate-600 pt-1 pb-1">
+                Actual Burst Time (s)
+              </label>
+              <input
+                type="text"
+                id="up-interval-bonus"
+                value="6"
+                placeholder="6"
+                oninput="handleInput(this)"
+                class="w-full px-3 py-2 border border-slate-300 rounded-lg font-bold text-sm bg-white text-rose-600 mb-2.5 transition"
+              >
+
+              <!-- Kotak Ringkasan Durasi Burst Aktual Upload -->
+              <div class="mt-2 text-xs border border-sky-200 bg-sky-50/70 p-3 font-semibold rounded-lg text-slate-700">
+                <div class="text-slate-800 font-bold">Actual Burst Time Duration:</div>
+                <div class="mt-1">
+                  ( <span id="for-up-burst-threshold" class="text-indigo-700 font-bold">384K</span> *
+                  <span id="for-up-burst-time" class="text-purple-700 font-bold">16s</span> ) /
+                  <span id="for-up-burst-limit" class="text-sky-600 font-bold">1M</span> =
+                  <span id="for-up-burst-duration" class="text-rose-600 font-bold">6</span> sec.
+                </div>
+                <div class="mt-2 pt-2 border-t border-sky-200/80">
+                  Burst <span id="new-burst-up" class="text-emerald-700 font-bold">512K</span> to
+                  <span id="for-up-burst-limit2" class="text-sky-600 font-bold">1M</span> for
+                  <span id="for-up-burst-duration2" class="text-rose-600 font-bold">6</span> sec.
+                </div>
+              </div>
+            </div>
+
+            <!-- Kolom Target Download -->
+            <div class="w-full md:w-1/2">
+              <div class="border-b border-slate-200 pb-2 mb-3 flex items-center justify-between">
+                <span class="font-bold text-xs sm:text-sm text-slate-800 tracking-wide uppercase">TARGET DOWNLOAD</span>
+                <span class="text-[11px] font-semibold text-blue-600 bg-blue-50 px-2 py-0.5 rounded">RX</span>
+              </div>
+
+              <label for="down-max-limit" class="block text-xs sm:text-sm font-medium text-slate-600 pt-1 pb-1">
+                Max Limit (K/M)
+              </label>
+              <input
+                type="text"
+                id="down-max-limit"
+                value="1M"
+                placeholder="1M"
+                oninput="handleInput(this)"
+                class="w-full px-3 py-2 border border-slate-300 rounded-lg font-bold text-sm bg-white text-emerald-700 mb-2 transition"
+              >
+
+              <label for="down-speed-bonus" class="block text-xs sm:text-sm font-medium text-slate-600 pt-1 pb-1">
+                Burst Limit (K/M)
+              </label>
+              <input
+                type="text"
+                id="down-speed-bonus"
+                value="2M"
+                placeholder="2M"
+                oninput="handleInput(this)"
+                class="w-full px-3 py-2 border border-slate-300 rounded-lg font-bold text-sm bg-white text-sky-600 mb-2 transition"
+              >
+
+              <label for="down-interval-bonus" class="block text-xs sm:text-sm font-medium text-slate-600 pt-1 pb-1">
+                Actual Burst Time (s)
+              </label>
+              <input
+                type="text"
+                id="down-interval-bonus"
+                value="6"
+                placeholder="6"
+                oninput="handleInput(this)"
+                class="w-full px-3 py-2 border border-slate-300 rounded-lg font-bold text-sm bg-white text-rose-600 mb-2.5 transition"
+              >
+
+              <!-- Kotak Ringkasan Durasi Burst Aktual Download -->
+              <div class="mt-2 text-xs border border-sky-200 bg-sky-50/70 p-3 font-semibold rounded-lg text-slate-700">
+                <div class="text-slate-800 font-bold">Actual Burst Time Duration:</div>
+                <div class="mt-1">
+                  ( <span id="for-down-burst-threshold" class="text-indigo-700 font-bold">768K</span> *
+                  <span id="for-down-burst-time" class="text-purple-700 font-bold">16s</span> ) /
+                  <span id="for-down-burst-limit" class="text-sky-600 font-bold">2M</span> =
+                  <span id="for-down-burst-duration" class="text-rose-600 font-bold">6</span> sec.
+                </div>
+                <div class="mt-2 pt-2 border-t border-sky-200/80">
+                  Burst <span id="new-burst-down" class="text-emerald-700 font-bold">1M</span> to
+                  <span id="for-down-burst-limit2" class="text-sky-600 font-bold">2M</span> for
+                  <span id="for-down-burst-duration2" class="text-rose-600 font-bold">6</span> sec.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Kotak Penjelasan Rumus -->
+          <div class="mt-4 rounded-lg bg-slate-50 p-3 text-[11px] font-semibold text-slate-700 border border-slate-200">
+            <div class="font-bold text-slate-900 mb-1">Actual Burst Time Formula (RouterOS):</div>
+            <div>
+              Actual Burst Time = ( Burst Threshold * Burst Time ) / Burst Limit
+            </div>
+            <div class="mt-1.5 flex flex-wrap gap-x-3 gap-y-0.5">
+              <span>Burst Threshold = <span class="text-sky-600 font-bold">Max Limit * 3/4</span></span>
+              <span class="text-slate-300">|</span>
+              <span>Limit At = <span class="text-sky-600 font-bold">Max Limit * 1/2</span></span>
+            </div>
+            <div class="mt-1">
+              K = <span class="text-sky-600 font-bold">Kbps</span> / M = <span class="text-sky-600 font-bold">Mbps</span> (1M = 1000K di MikroTik)
+            </div>
+          </div>
+        </section>
+
+        <!-- Panel Kanan: Tabel Hasil Queue & Rate Limit -->
+        <section class="w-full lg:w-[47%] bg-white border border-slate-200 rounded-xl p-4 sm:p-5 shadow-sm flex flex-col justify-between">
+          <div class="h-full flex flex-col justify-between">
+            <div>
+              <!-- Tabel 1: Queue Simple / Queue Tree -->
+              <div class="overflow-x-auto rounded-lg border border-slate-200">
+                <table class="w-full border-collapse text-xs sm:text-[13px]">
+                  <thead>
+                    <tr class="bg-slate-100 border-b border-slate-200">
+                      <th colspan="4" class="p-2.5 text-left font-bold text-slate-800">
+                        BURST LIMIT FOR <span class="text-sky-600">QUEUE SIMPLE</span> OR <span class="text-sky-600">QUEUE TREE</span>
+                      </th>
+                    </tr>
+                    <tr class="bg-slate-50 border-b border-slate-200">
+                      <th colspan="2" class="p-2 text-left bg-white font-bold text-slate-800 border-r border-slate-200">TAB GENERAL</th>
+                      <th class="p-2 text-left font-bold text-slate-700 border-r border-slate-200">UPLOAD</th>
+                      <th class="p-2 text-left font-bold text-slate-700">DOWNLOAD</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-200">
+                    <tr>
+                      <th colspan="2" class="p-2 text-left bg-slate-50/70 font-medium text-slate-600 border-r border-slate-200">Max Limit</th>
+                      <td id="result-up-max-limit" class="p-2 font-bold text-emerald-700 border-r border-slate-200">512K</td>
+                      <td id="result-down-max-limit" class="p-2 font-bold text-emerald-700">1M</td>
+                    </tr>
+                    <tr>
+                      <th colspan="2" class="p-2 text-left bg-slate-50/70 font-medium text-slate-600 border-r border-slate-200">Burst Limit</th>
+                      <td id="result-up-burst-limit" class="p-2 font-bold text-sky-600 border-r border-slate-200">1M</td>
+                      <td id="result-down-burst-limit" class="p-2 font-bold text-sky-600">2M</td>
+                    </tr>
+                    <tr>
+                      <th colspan="2" class="p-2 text-left bg-slate-50/70 font-medium text-slate-600 border-r border-slate-200">Burst Threshold</th>
+                      <td id="result-up-burst-threshold" class="p-2 font-bold text-indigo-700 border-r border-slate-200">384K</td>
+                      <td id="result-down-burst-threshold" class="p-2 font-bold text-indigo-700">768K</td>
+                    </tr>
+                    <tr>
+                      <th colspan="2" class="p-2 text-left bg-slate-50/70 font-medium text-slate-600 border-r border-slate-200">Burst Time</th>
+                      <td id="result-up-burst-time" class="p-2 font-bold text-purple-700 border-r border-slate-200">16</td>
+                      <td id="result-down-burst-time" class="p-2 font-bold text-purple-700">16</td>
+                    </tr>
+                    <tr class="bg-slate-50">
+                      <th colspan="2" class="p-2 text-left bg-white font-bold text-slate-800 border-r border-slate-200">TAB ADVANCED</th>
+                      <td class="p-2 font-bold text-slate-700 border-r border-slate-200">UPLOAD</td>
+                      <td class="p-2 font-bold text-slate-700">DOWNLOAD</td>
+                    </tr>
+                    <tr>
+                      <th colspan="2" class="p-2 text-left bg-slate-50/70 font-medium text-slate-600 border-r border-slate-200">Limit At</th>
+                      <td id="result-up-limit-at" class="p-2 font-bold text-rose-700 border-r border-slate-200">256K</td>
+                      <td id="result-down-limit-at" class="p-2 font-bold text-rose-700">512K</td>
+                    </tr>
+                    <tr>
+                      <th colspan="2" class="p-2 text-left bg-slate-50/70 font-medium text-slate-600 border-r border-slate-200">Priority</th>
+                      <td class="p-2 font-bold text-teal-700 border-r border-slate-200">8</td>
+                      <td class="p-2 font-bold text-teal-700">8</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <!-- Tabel 2: Rate Limit Hotspot / PPPoE -->
+              <div class="mt-4 overflow-x-auto rounded-lg border border-slate-200">
+                <table id="mytable" class="w-full border-collapse text-xs sm:text-[13px]">
+                  <thead>
+                    <tr class="bg-slate-100 border-b border-slate-200">
+                      <th class="p-2.5 text-left font-bold text-slate-800">
+                        RATE LIMIT FOR <span class="text-sky-600">HOTSPOT</span> OR <span class="text-sky-600">PPPOE</span>
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr class="text-sm font-bold">
+                      <td class="p-3 bg-slate-50/60">
+                        <div id="result" class="text-center break-words tracking-wide font-mono text-[13px] sm:text-sm">
+                          <span id="rate-up-max-limit" class="text-emerald-700">512K</span>/<span id="rate-down-max-limit" class="text-emerald-700">1M</span>
+                          <span id="rate-up-burst-limit" class="text-sky-600">1M</span>/<span id="rate-down-burst-limit" class="text-sky-600">2M</span>
+                          <span id="rate-up-burst-threshold" class="text-indigo-700">384K</span>/<span id="rate-down-burst-threshold" class="text-indigo-700">768K</span>
+                          <span id="rate-up-burst-time" class="text-purple-700">16</span>/<span id="rate-down-burst-time" class="text-purple-700">16</span>
+                          <span class="text-teal-700">8</span>
+                          <span id="rate-up-limit-at" class="text-rose-700">256K</span>/<span id="rate-down-limit-at" class="text-rose-700">512K</span>
+                        </div>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Tombol Salin Rate Limit -->
+            <div class="mt-4 text-center">
+              <button
+                type="button"
+                onclick="copyRateLimit()"
+                class="w-full sm:w-auto bg-sky-600 hover:bg-sky-700 active:scale-[0.99] text-white font-bold text-xs sm:text-[13px] px-6 py-2.5 rounded-lg cursor-pointer transition shadow-xs"
+              >
+                Copy Rate Limit
+              </button>
+              <div id="copy-status" class="mt-2 text-xs text-emerald-700 font-semibold min-h-[18px]"></div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- Footer -->
+      <footer class="mt-8 pt-4 border-t border-slate-200 text-xs sm:text-[13px] text-center text-slate-500">
+        &copy; <span id="year"></span> <strong>KALIWARUNET</strong> - MikroTik Burst Limit Calculator
+      </footer>
+    </div>
+
+    <script>
+      /**
+       * Mengonversi teks bandwidth (misal "512K", "1M", "1.5M") menjadi nilai numerik dalam Kbps.
+       * Mengikuti standar MikroTik RouterOS: 1M = 1000K.
+       */
+      function parseBandwidthToKbps(rawValue) {
+        if (!rawValue) return 0;
+        const cleaned = String(rawValue).trim().replace(/\s+/g, "").toUpperCase();
+        const match = cleaned.match(/^(\d+(?:\.\d+)?)([KM])?$/);
+        if (!match) return 0;
+        const num = parseFloat(match[1]);
+        const unit = match[2] || "K";
+        return unit === "M" ? num * 1000 : num;
+      }
+
+      /**
+       * Memformat angka Kbps kembali menjadi string satuan K atau M yang bersih.
+       */
+      function formatKbps(kbps) {
+        if (!isFinite(kbps) || kbps <= 0) return "0K";
+        if (kbps >= 1000 && kbps % 1000 === 0) {
+          return (kbps / 1000) + "M";
+        }
+        return Math.round(kbps * 100) / 100 + "K";
+      }
+
+      /**
+       * Menangani input pengguna: otomatis huruf kapital, hapus spasi, lalu hitung ulang.
+       */
+      function handleInput(inputEl) {
+        const cursorPos = inputEl.selectionStart;
+        const upper = inputEl.value.replace(/\s+/g, "").toUpperCase();
+        if (inputEl.value !== upper) {
+          inputEl.value = upper;
+          if (typeof cursorPos === "number") {
+            inputEl.setSelectionRange(cursorPos, cursorPos);
+          }
+        }
+        calculateBurst();
+      }
+
+      /**
+       * Menghitung parameter Burst Limit untuk sisi Upload ('up') atau Download ('down').
+       */
+      function calculateSide(prefix) {
+        const maxRaw = document.getElementById(prefix + "-max-limit").value;
+        const burstRaw = document.getElementById(prefix + "-speed-bonus").value;
+        const actualTimeRaw = document.getElementById(prefix + "-interval-bonus").value;
+
+        const maxKbps = parseBandwidthToKbps(maxRaw);
+        const burstKbps = parseBandwidthToKbps(burstRaw);
+        const actualTime = Math.max(1, parseFloat(actualTimeRaw) || 1);
+
+        // Rumus standar Burst Threshold (3/4 Max Limit) & Limit At (1/2 Max Limit)
+        const thresholdKbps = maxKbps * 0.75;
+        const limitAtKbps = maxKbps * 0.5;
+
+        // Rumus RouterOS:
+        // actual_burst_time = (burst_threshold * burst_time) / burst_limit
+        // => burst_time = (actual_burst_time * burst_limit) / burst_threshold
+        let burstTimeSec = 1;
+        if (burstKbps > 0 && thresholdKbps > 0) {
+          burstTimeSec = Math.max(1, Math.ceil((actualTime * burstKbps) / thresholdKbps));
+        }
+
+        // Hitung durasi aktual efektif setelah pembulatan burst-time ke bilangan bulat detik
+        const effectiveActualTime = (burstKbps > 0 && burstTimeSec > 0)
+          ? Math.round(((thresholdKbps * burstTimeSec) / burstKbps) * 10) / 10
+          : 0;
+
+        const maxText = maxRaw.trim() ? maxRaw.trim().toUpperCase() : formatKbps(maxKbps);
+        const burstText = burstRaw.trim() ? burstRaw.trim().toUpperCase() : formatKbps(burstKbps);
+        const thresholdText = formatKbps(thresholdKbps);
+        const limitAtText = formatKbps(limitAtKbps);
+
+        // Perbarui kotak ringkasan durasi burst aktual
+        document.getElementById("for-" + prefix + "-burst-threshold").textContent = thresholdText;
+        document.getElementById("for-" + prefix + "-burst-time").textContent = burstTimeSec + "s";
+        document.getElementById("for-" + prefix + "-burst-limit").textContent = burstText;
+        document.getElementById("for-" + prefix + "-burst-duration").textContent = effectiveActualTime;
+
+        document.getElementById("new-burst-" + prefix).textContent = maxText;
+        document.getElementById("for-" + prefix + "-burst-limit2").textContent = burstText;
+        document.getElementById("for-" + prefix + "-burst-duration2").textContent = effectiveActualTime;
+
+        // Perbarui tabel Queue Simple / Queue Tree
+        document.getElementById("result-" + prefix + "-max-limit").textContent = maxText;
+        document.getElementById("result-" + prefix + "-burst-limit").textContent = burstText;
+        document.getElementById("result-" + prefix + "-burst-threshold").textContent = thresholdText;
+        document.getElementById("result-" + prefix + "-burst-time").textContent = burstTimeSec;
+        document.getElementById("result-" + prefix + "-limit-at").textContent = limitAtText;
+
+        // Perbarui string Rate Limit Hotspot / PPPoE
+        document.getElementById("rate-" + prefix + "-max-limit").textContent = maxText;
+        document.getElementById("rate-" + prefix + "-burst-limit").textContent = burstText;
+        document.getElementById("rate-" + prefix + "-burst-threshold").textContent = thresholdText;
+        document.getElementById("rate-" + prefix + "-burst-time").textContent = burstTimeSec;
+        document.getElementById("rate-" + prefix + "-limit-at").textContent = limitAtText;
+      }
+
+      function calculateBurst() {
+        calculateSide("up");
+        calculateSide("down");
+      }
+
+      /**
+       * Menyalin hasil Rate Limit ke clipboard dengan fallback execCommand agar kompatibel di iframe.
+       */
+      function copyRateLimit() {
+        const text = document.getElementById("result").textContent.trim().replace(/\s+/g, " ");
+        const statusEl = document.getElementById("copy-status");
+        fallbackCopy(text, statusEl);
+      }
+
+      function fallbackCopy(text, statusEl) {
+        try {
+          const temp = document.createElement("textarea");
+          temp.value = text;
+          temp.style.position = "fixed";
+          temp.style.opacity = "0";
+          document.body.appendChild(temp);
+          temp.select();
+          document.execCommand("copy");
+          document.body.removeChild(temp);
+          statusEl.textContent = "Tersalin: " + text;
+        } catch (err) {
+          statusEl.textContent = "Gagal menyalin otomatis, silakan salin manual.";
+        }
+      }
+
+      // Inisialisasi saat halaman dimuat
+      window.addEventListener("DOMContentLoaded", function () {
+        document.getElementById("year").textContent = new Date().getFullYear();
+        calculateBurst();
+      });
+    </script>
+  </body>
+</html>
