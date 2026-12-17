@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Jadwal Speed (Jam Padat) - MikroTik Script Generator</title>
+  <meta name="description" content="Generator script RouterOS untuk mengatur kecepatan berdasarkan jam: saat jam padat kembali normal, saat jam sepi bisa boost sampai 100M." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <symbol id="i-vpn" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><circle cx="12" cy="10" r="2"/><path d="M12 12v4"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+    <symbol id="i-router" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="9" rx="2"/><path d="M7 11V7m10 4V7"/><path d="M7 16h.01M11 16h.01"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+    <symbol id="i-gauge" viewBox="0 0 24 24"><path d="M3 15a9 9 0 1 1 18 0"/><path d="m12 15 4-5"/><circle cx="12" cy="15" r="1.5"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-network" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="6" rx="2"/><rect x="2" y="14" width="20" height="6" rx="2"/><path d="M6 7h.01M6 17h.01M10 7h8M10 17h8"/></symbol>
+    <symbol id="i-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M14 4l-4 16"/></symbol>
+    <symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v12"/><path d="m7 11 5 5 5-5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4M12 17h.01"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></symbol>
+  </svg>
+
+  <header>
+    <a class="header-brand" href="index.html">
+      <span class="brand-mark"><svg class="icon"><use href="#i-router"/></svg></span>
+      <span class="brand-name">Kaliwarunet<small>MikroTik Script Generator</small></span>
+    </a>
+    <div class="header-actions">
+      <a class="pill" href="https://monitoring.kaliwarunet.my.id">&#8592; Kembali ke Monitoring</a>
+    </div>
+  </header>
+
+  <div class="layout">
+    <nav aria-label="Navigasi generator">
+      <div class="nav-label">Generator</div>
+      <a href="index.html" data-page="index.html" data-tone="blue"><svg class="icon"><use href="#i-grid"/></svg><span>Dashboard</span></a>
+      <a href="pppoe.html" data-page="pppoe.html" data-tone="cyan"><svg class="icon"><use href="#i-users"/></svg><span>PPPoE Secret</span></a>
+      <a href="hotspot.html" data-page="hotspot.html" data-tone="purple"><svg class="icon"><use href="#i-lock"/></svg><span>Hotspot User</span></a>
+      <a href="queue.html" data-page="queue.html" data-tone="amber"><svg class="icon"><use href="#i-gauge"/></svg><span>Simple Queue</span></a>
+      <a href="firewall.html" data-page="firewall.html" data-tone="rose"><svg class="icon"><use href="#i-shield"/></svg><span>Firewall &amp; NAT</span></a>
+      <a href="vlan.html" data-page="vlan.html" data-tone="indigo"><svg class="icon"><use href="#i-network"/></svg><span>VLAN &amp; DHCP</span></a>
+      <a href="backup.html" data-page="backup.html" data-tone="green"><svg class="icon"><use href="#i-database"/></svg><span>Backup &amp; Monitor</span></a>
+      <a href="jadwal_speed.html" data-page="jadwal_speed.html" data-tone="amber"><svg class="icon"><use href="#i-clock"/></svg><span>Jadwal Speed</span></a>
+      <div class="nav-label">Utilitas lain</div>
+      <a href="burst_limit_calculator.html" data-page="burst_limit_calculator.html" data-tone="cyan"><svg class="icon"><use href="#i-gauge"/></svg><span>Burst Limit Calculator</span></a>
+      <a href="pcc.html" data-page="pcc.html" data-tone="blue"><svg class="icon"><use href="#i-network"/></svg><span>Load Balance PCC</span></a>
+      <a href="static_routing.html" data-page="static_routing.html" data-tone="purple"><svg class="icon"><use href="#i-code"/></svg><span>Static Routing</span></a>
+      <a href="static_routing_games.html" data-page="static_routing_games.html" data-tone="amber"><svg class="icon"><use href="#i-shield"/></svg><span>Routing Games</span></a>
+      <a href="routing_to_vpn.html" data-page="routing_to_vpn.html" data-tone="green"><svg class="icon"><use href="#i-vpn"/></svg><span>Routing to VPN</span></a>
+      <div class="nav-foot">RouterOS v6 / v7 � Generator lokal</div>
+    </nav>
+
+    <main>
+      <section class="panel hero">
+        <span class="eyebrow">Bandwidth &amp; Jadwal</span>
+        <h1>Jadwal Speed (Jam Padat / Sepi)</h1>
+        <p>Atur kecepatan berdasarkan jam. Saat <strong>jam padat</strong> speed kembali normal, saat <strong>jam sepi</strong> bisa boost sampai 100M (atau sesuai kebutuhan). Script membuat Simple Queue + Scheduler otomatis.</p>
+      </section>
+
+      <div class="workspace">
+        <section class="panel">
+          <div class="panel-head"><h2><svg class="icon"><use href="#i-clock"/></svg> Parameter jadwal</h2><p>Isi target dan jam padat/sepi.</p></div>
+          <div class="panel-body">
+            <div class="form-grid">
+              <div class="field"><label for="qname">Nama queue</label><input id="qname" type="text" value="CLIENT-01" /><span class="hint">Nama simple queue yang dibuat/diupdate.</span></div>
+              <div class="field"><label for="target">Target IP / subnet</label><input id="target" type="text" value="192.168.10.10/32" /><span class="hint">Contoh: 192.168.10.10/32 atau 192.168.10.0/24</span></div>
+              <div class="field"><label for="normal">Speed normal (jam padat)</label><input id="normal" type="text" value="20M/20M" /><span class="hint">Format upload/download. Contoh: 20M/20M</span></div>
+              <div class="field"><label for="boost">Speed boost (jam sepi)</label><input id="boost" type="text" value="100M/100M" /><span class="hint">Contoh: 100M/100M (100 Mbps).</span></div>
+              <div class="field"><label for="busyStart">Mulai jam padat</label><input id="busyStart" type="time" value="18:00" /><span class="hint">Speed akan turun ke normal.</span></div>
+              <div class="field"><label for="busyEnd">Selesai jam padat (mulai sepi)</label><input id="busyEnd" type="time" value="23:00" /><span class="hint">Speed akan naik ke boost.</span></div>
+              <div class="field full"><label for="commentTag">Comment</label><input id="commentTag" type="text" value="jadwal-speed-kaliwarunet" /></div>
+            </div>
+            <div class="btn-row">
+              <button class="btn primary" id="btn-generate"><svg class="icon"><use href="#i-zap"/></svg> Generate Script</button>
+              <button class="btn" id="btn-example" type="button">Contoh</button>
+            </div>
+            <div class="note" style="margin-top:14px">
+              <strong>Catatan:</strong> Script ini berdasarkan <em>jadwal jam</em> (bukan beban real-time) dan menganggap jam padat <strong>tidak melewati tengah malam</strong> (mis. 18:00-23:00). Pastikan jam &amp; timezone router sudah benar (<code>/system clock print</code>). <code>100M</code> = 100 Mbps.
+            </div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head"><h2><svg class="icon"><use href="#i-code"/></svg> Script RouterOS</h2><p>Salin lalu paste di Terminal.</p></div>
+          <div class="panel-body">
+            <div class="output-head">
+              <span class="pill"><svg class="icon"><use href="#i-code"/></svg> output .rsc</span>
+              <span class="pill" id="line-count">0 baris</span>
+            </div>
+            <div class="code-wrap"><pre><code id="script-out"># Klik "Generate Script" untuk membuat perintah.</code></pre></div>
+            <div class="btn-row">
+              <button class="btn primary" id="btn-copy"><svg class="icon"><use href="#i-copy"/></svg> Salin</button>
+              <button class="btn" id="btn-download"><svg class="icon"><use href="#i-download"/></svg> Download .rsc</button>
+              <button class="btn" id="btn-clear">Bersihkan</button>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div class="alert" style="margin-top:16px">
+        <svg class="icon"><use href="#i-alert"/></svg>
+        <div><strong>Butuh mode otomatis (bukan jam)?</strong><p>Gunakan <em>burst limit</em> di Simple Queue agar speed bisa 100M saat pemakaian rendah dan otomatis turun ke normal saat pemakaian terus-terusan. Lihat menu <a href="burst_limit_calculator.html">Burst Limit Calculator</a>.</p></div>
+      </div>
+    </main>
+  </div>
+
+  <footer>c 2026 kaliwaru.net - <a href="https://kaliwarunet.my.id">kaliwarunet.my.id</a> - Generator ini berjalan sepenuhnya di browser.</footer>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+  <script>
+  (function () {
+    "use strict";
+    function val(id) { return (document.getElementById(id).value || "").trim(); }
+    function esc(s) { return String(s).replace(/\\/g, "\\\\").replace(/"/g, '\\"'); }
+    function toHHMMSS(t) {
+      if (!t) return "00:00:00";
+      var p = t.split(":");
+      return (p[0]||"00") + ":" + (p[1]||"00") + ":" + (p[2]||"00");
+    }
+
+    function generate() {
+      var qName = val("qname") || "CLIENT-01";
+      var target = val("target");
+      var normal = val("normal") || "20M/20M";
+      var boost = val("boost") || "100M/100M";
+      var busyStart = toHHMMSS(val("busyStart") || "18:00");
+      var busyEnd = toHHMMSS(val("busyEnd") || "23:00");
+      var commentTag = val("commentTag") || "jadwal-speed-kaliwarunet";
+
+      if (!target) { window.toast("Target IP / subnet wajib diisi.", true); return; }
+      if (!/^([0-9]{1,3}\.){3}[0-9]{1,3}(\/[0-9]{1,2})?$/.test(target)) {
+        window.toast("Format target tidak valid. Contoh: 192.168.10.10/32", true); return;
+      }
+      if (busyStart >= busyEnd) {
+        window.toast("Jam mulai padat harus lebih kecil dari jam selesai (script ini tidak melewati tengah malam).", true);
+        return;
+      }
+
+      var s = [];
+      s.push("# ===========================================");
+      s.push("# Jadwal Speed: Padat = Normal, Sepi = Boost");
+      s.push("# RouterOS v6/v7 - dibuat oleh Kaliwarunet Generator");
+      s.push("# ===========================================");
+      s.push("");
+      s.push("# --- VARIABEL ---");
+      s.push(":local qName \"" + esc(qName) + "\"");
+      s.push(":local target \"" + esc(target) + "\"");
+      s.push(":local normal \"" + esc(normal) + "\"");
+      s.push(":local boost \"" + esc(boost) + "\"");
+      s.push(":local busyStart \"" + esc(busyStart) + "\"");
+      s.push(":local busyEnd \"" + esc(busyEnd) + "\"");
+      s.push(":local commentTag \"" + esc(commentTag) + "\"");
+      s.push("");
+      s.push("# --- BUAT/UPDATE SIMPLE QUEUE ---");
+      s.push(":if ([:len [/queue simple find name=$qName]] = 0) do={");
+      s.push("  /queue simple add name=$qName target=$target max-limit=$normal comment=$commentTag");
+      s.push("} else={");
+      s.push("  /queue simple set [find name=$qName] target=$target comment=$commentTag");
+      s.push("}");
+      s.push("");
+      s.push("# --- HAPUS SCHEDULER LAMA (biar tidak dobel) ---");
+      s.push("/system scheduler remove [find name=(\"speed-padat-\" . $qName)]");
+      s.push("/system scheduler remove [find name=(\"speed-sepi-\" . $qName)]");
+      s.push("");
+      s.push("# --- JAM PADAT: kembali ke normal ---");
+      s.push("/system scheduler add name=(\"speed-padat-\" . $qName) start-time=$busyStart interval=1d \\");
+      s.push("  on-event=(\"/queue simple set [find name=\\\"\" . $qName . \"\\\"] max-limit=\" . $normal) \\");
+      s.push("  comment=$commentTag");
+      s.push("");
+      s.push("# --- JAM SEPI: boost ---");
+      s.push("/system scheduler add name=(\"speed-sepi-\" . $qName) start-time=$busyEnd interval=1d \\");
+      s.push("  on-event=(\"/queue simple set [find name=\\\"\" . $qName . \"\\\"] max-limit=\" . $boost) \\");
+      s.push("  comment=$commentTag");
+      s.push("");
+      s.push("# --- TERAPKAN KONDISI SESUAI JAM SEKARANG ---");
+      s.push(":local cur [/system clock get time]");
+      s.push(":if ($cur >= $busyStart and $cur < $busyEnd) do={");
+      s.push("  /queue simple set [find name=$qName] max-limit=$normal");
+      s.push("  :log info (\"$qName: jam padat, limit $normal\")");
+      s.push("} else={");
+      s.push("  /queue simple set [find name=$qName] max-limit=$boost");
+      s.push("  :log info (\"$qName: jam sepi, limit $boost\")");
+      s.push("}");
+      s.push("");
+      s.push("# Selesai. Cek: /queue simple print   /system scheduler print");
+
+      window.setCode(s.join("\n"));
+      window.toast("Script jadwal speed berhasil dibuat.");
+    }
+
+    document.getElementById("btn-generate").addEventListener("click", generate);
+    document.getElementById("btn-copy").addEventListener("click", function () { window.copyCode(); });
+    document.getElementById("btn-download").addEventListener("click", function () { window.downloadCode("jadwal-speed-" + (val("qname")||"client") + ".rsc"); });
+    document.getElementById("btn-clear").addEventListener("click", function () { window.clearCode(); window.toast("Output dibersihkan."); });
+    document.getElementById("btn-example").addEventListener("click", function () {
+      document.getElementById("qname").value = "Pelanggan-01";
+      document.getElementById("target").value = "192.168.10.10/32";
+      document.getElementById("normal").value = "20M/20M";
+      document.getElementById("boost").value = "100M/100M";
+      document.getElementById("busyStart").value = "18:00";
+      document.getElementById("busyEnd").value = "23:00";
+      generate();
+    });
+
+    generate();
+  })();
+  </script>
+</body>
+</html>

@@ -26,6 +26,7 @@
     <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></symbol>
     <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
     <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></symbol>
   </svg>
 
   <header>
@@ -48,6 +49,7 @@
       <a href="firewall.html" data-page="firewall.html" data-tone="rose"><svg class="icon"><use href="#i-shield"/></svg><span>Firewall &amp; NAT</span></a>
       <a href="vlan.html" data-page="vlan.html" data-tone="indigo"><svg class="icon"><use href="#i-network"/></svg><span>VLAN &amp; DHCP</span></a>
       <a href="backup.html" data-page="backup.html" data-tone="green"><svg class="icon"><use href="#i-database"/></svg><span>Backup &amp; Monitor</span></a>
+      <a href="jadwal_speed.html" data-page="jadwal_speed.html" data-tone="amber"><svg class="icon"><use href="#i-clock"/></svg><span>Jadwal Speed</span></a>
       <div class="nav-label">Utilitas lain</div>
       <a href="burst_limit_calculator.html" data-page="burst_limit_calculator.html" data-tone="cyan"><svg class="icon"><use href="#i-gauge"/></svg><span>Burst Limit Calculator</span></a>
       <a href="pcc.html" data-page="pcc.html" data-tone="blue"><svg class="icon"><use href="#i-network"/></svg><span>Load Balance PCC</span></a>
@@ -71,7 +73,7 @@
       </section>
 
       <div class="grid" style="margin-top:16px">
-        <div class="stat"><div class="stat-icon"><svg class="icon"><use href="#i-code"/></svg></div><span>Generator tersedia</span><strong>10</strong></div>
+        <div class="stat"><div class="stat-icon"><svg class="icon"><use href="#i-code"/></svg></div><span>Generator tersedia</span><strong>11</strong></div>
         <div class="stat"><div class="stat-icon cyan"><svg class="icon"><use href="#i-zap"/></svg></div><span>Proses di perangkat</span><strong>Instan</strong></div>
         <div class="stat"><div class="stat-icon green"><svg class="icon"><use href="#i-lock"/></svg></div><span>Data dikirim</span><strong>0</strong></div>
         <div class="stat"><div class="stat-icon amber"><svg class="icon"><use href="#i-router"/></svg></div><span>Kompatibilitas</span><strong>v6 / v7</strong></div>
@@ -93,6 +95,11 @@
           <div class="tool-head"><span class="tool-icon amber"><svg class="icon"><use href="#i-gauge"/></svg></span><h3>Simple Queue</h3></div>
           <p>Buat queue bandwidth per IP atau rentang IP, lengkap dengan burst dan limit upload/download.</p>
           <div class="tool-foot"><span>Buka generator</span><span class="badge blue">Bandwidth</span></div>
+        </a>
+        <a class="card tool" href="jadwal_speed.html">
+          <div class="tool-head"><span class="tool-icon amber"><svg class="icon"><use href="#i-clock"/></svg></span><h3>Jadwal Speed</h3></div>
+          <p>Atur speed berdasarkan jam: saat padat kembali normal, saat sepi bisa boost sampai 100M. Otomatis buat queue + scheduler.</p>
+          <div class="tool-foot"><span>Buka generator</span><span class="badge blue">Jadwal</span></div>
         </a>
         <a class="card tool" href="firewall.html">
           <div class="tool-head"><span class="tool-icon" style="background:var(--rose-soft);color:#e11d48"><svg class="icon"><use href="#i-shield"/></svg></span><h3>Firewall &amp; NAT</h3></div>
